@@ -38,3 +38,4 @@ design-block-lib-table
 
 # Simulation netlists and decks written by hardware/sim/check.py
 build/
+_gate_out/
