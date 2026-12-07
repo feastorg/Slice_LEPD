@@ -542,7 +542,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Module:Arduino_Nano"
+	(footprint "KMLib_Boards_Modules:Arduino_Nano_Headers"
 		(locked yes)
 		(layer "F.Cu")
 		(uuid "00000000-0000-0000-0000-00005fcaad23")
@@ -550,12 +550,12 @@
 		(descr "Arduino Nano, http://www.mouser.com/pdfdocs/Gravitech_Arduino_Nano3_0.pdf")
 		(tags "Arduino Nano")
 		(property "Reference" "A1"
-			(at -0.035 -2.06 0)
+			(at 7.62 -5.08 0)
 			(layer "F.SilkS")
-			(uuid "1a795e47-3615-4480-8d92-c795f5d947b7")
+			(uuid "838e338d-dc1d-4a6d-bb19-05b83c42113b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -563,7 +563,7 @@
 		(property "Value" "Arduino_Nano_v3.x"
 			(at 8.89 19.05 90)
 			(layer "F.Fab")
-			(uuid "7a24a401-3afb-4cd0-8b8b-322d36c38563")
+			(uuid "80e17e09-6fe8-4ea1-b7fb-8affbbb33bb7")
 			(effects
 				(font
 					(size 1 1)
@@ -576,7 +576,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fc93d442-8c7f-48b9-a569-affe0cafa905")
+			(uuid "3ba8c790-496c-4a41-85f7-aece5bfa5bea")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -589,7 +589,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8601ca98-e6c4-431f-8192-81eac9c56966")
+			(uuid "6c839676-95e1-4e5d-87d2-f602f9d5d78f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -611,7 +611,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "739318b2-3006-4899-9d10-1a4edb1f7fc7")
+			(uuid "4c193cf2-7fb3-4d18-955f-317b6464ee93")
 		)
 		(fp_line
 			(start -1.4 1.27)
@@ -621,7 +621,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c179762a-4e4e-4241-bc1a-55c455d0efa2")
+			(uuid "4cb8769d-50f2-4d97-adc7-d75eeb0222c2")
 		)
 		(fp_line
 			(start -1.4 39.5)
@@ -631,7 +631,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "665e013a-c725-4cba-a9aa-c735a102d66b")
+			(uuid "cf013802-dcc6-429f-81ff-b64367468921")
 		)
 		(fp_line
 			(start 1.27 -1.27)
@@ -641,7 +641,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fe6cba56-7d24-46f1-b04e-11b9d7343277")
+			(uuid "1595583d-ae2f-4384-8793-8cdef7c8e77d")
 		)
 		(fp_line
 			(start 1.27 1.27)
@@ -651,7 +651,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "86b51840-0e3f-4b40-8a04-f2e8904a0e7f")
+			(uuid "a75d19f6-49a4-4202-89a6-0ad7cf05a980")
 		)
 		(fp_line
 			(start 1.27 1.27)
@@ -661,7 +661,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1985c82a-d9d4-4558-94fe-434ee759ec63")
+			(uuid "7fd4f1de-22ed-4f2b-b468-a6571202e978")
 		)
 		(fp_line
 			(start 1.27 1.27)
@@ -671,7 +671,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "41d26b1d-01d9-4471-9584-286a8f131b20")
+			(uuid "9f10f7cd-ae09-4b08-8d28-3fab39865e86")
 		)
 		(fp_line
 			(start 1.27 36.83)
@@ -681,7 +681,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cc907bf6-d0ad-4c4a-8726-5deb02f2dc4d")
+			(uuid "7c708107-95c5-46f7-bb80-c2d07449c7db")
 		)
 		(fp_line
 			(start 3.68 31.62)
@@ -691,7 +691,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ad402ca7-de5c-4da7-bd95-eab351ee5628")
+			(uuid "73e5ff14-5482-4f1f-8df8-0e69035ef4c3")
 		)
 		(fp_line
 			(start 3.68 42.04)
@@ -701,7 +701,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6139053a-2cff-4c6c-b61c-9d506793b111")
+			(uuid "0d308df9-4d63-4d90-bf95-21766ad17c29")
 		)
 		(fp_line
 			(start 11.56 31.62)
@@ -711,7 +711,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c3a0ceb8-078d-4d3d-ab6c-c3677312c48c")
+			(uuid "dac44fc8-0794-40e6-9b7a-b0c21b12a2c2")
 		)
 		(fp_line
 			(start 11.56 42.04)
@@ -721,7 +721,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fecf8215-4b74-46e5-85d7-405cdeedca59")
+			(uuid "a351c6ac-3aa2-4328-8ce1-aa5d3b93ce70")
 		)
 		(fp_line
 			(start 13.97 -1.27)
@@ -731,7 +731,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "dcffaad2-234b-4ea9-a141-7598a27c5b2e")
+			(uuid "a1d59e6e-ca5c-4d1e-8dc9-0e6537646a0a")
 		)
 		(fp_line
 			(start 13.97 -1.27)
@@ -741,7 +741,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d535b96a-04a1-4452-9946-356d19f7ada5")
+			(uuid "bf6a84ed-52d7-4fb7-b857-9cf9e3bf83a5")
 		)
 		(fp_line
 			(start 13.97 36.83)
@@ -751,7 +751,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "810ac789-d813-4f98-960e-772c1916e96c")
+			(uuid "40b1cc96-b0f6-4269-afac-ecc21d2b6246")
 		)
 		(fp_line
 			(start 16.64 -3.94)
@@ -761,7 +761,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d3f398e3-ddf7-4570-b2ab-e7d5172eef2b")
+			(uuid "b75ce8a3-0823-46b1-8fed-ce9cb8161e2d")
 		)
 		(fp_line
 			(start 16.64 39.5)
@@ -771,7 +771,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5690838b-18f8-4185-8bbd-9ae9a95b890a")
+			(uuid "8859faba-646e-4771-b026-9e42354279c7")
 		)
 		(fp_line
 			(start 16.64 39.5)
@@ -781,7 +781,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f3f5b02f-4261-484f-8e80-2a3320b1fb4f")
+			(uuid "322d0141-4f21-4ff0-a266-589228471444")
 		)
 		(fp_line
 			(start -1.53 -4.06)
@@ -791,7 +791,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d721ee29-8fcc-4a56-8863-51d4396a46b4")
+			(uuid "b33a3af1-9769-43d1-bfd6-59c18dda2e78")
 		)
 		(fp_line
 			(start -1.53 -4.06)
@@ -801,7 +801,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "23a369e0-e086-45d5-9b57-60379b625ab1")
+			(uuid "10c842f4-79e4-422c-a7fa-32a977e73cb2")
 		)
 		(fp_line
 			(start 16.75 42.16)
@@ -811,7 +811,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "8391c4ef-0515-410a-8e19-368444023234")
+			(uuid "bbcc5d7c-0646-4f97-a2da-355c6c6bb307")
 		)
 		(fp_line
 			(start 16.75 42.16)
@@ -821,7 +821,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "662d0687-d549-46b6-8552-b1b8933818da")
+			(uuid "b70a9636-2d29-457c-afca-7d10b4359faa")
 		)
 		(fp_line
 			(start -1.27 -2.54)
@@ -831,7 +831,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "29ad455c-fbcc-4027-b8b3-ef57c8f8ae6e")
+			(uuid "1cf804d4-b5eb-4b66-9a28-f04efb8f89a1")
 		)
 		(fp_line
 			(start -1.27 39.37)
@@ -841,7 +841,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "d6561754-4f2f-4950-9c29-810ad476a13a")
+			(uuid "34e68eba-1f55-4a43-a12c-982c45bce7cb")
 		)
 		(fp_line
 			(start 0 -3.81)
@@ -851,7 +851,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "c3e68ea3-b094-4c39-a621-c57ab7d51ee4")
+			(uuid "77f85e10-4aa8-45b7-92cc-7c417756fc04")
 		)
 		(fp_line
 			(start 3.81 31.75)
@@ -861,7 +861,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "65a94c2c-b4d7-45e5-b233-ffb85a172147")
+			(uuid "30830053-53a1-4d59-b05e-e7a6348e214c")
 		)
 		(fp_line
 			(start 3.81 41.91)
@@ -871,7 +871,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "72094279-8789-4eaf-b0e2-454562a25729")
+			(uuid "e6fa5990-b0a8-4a50-b450-2fce61978172")
 		)
 		(fp_line
 			(start 11.43 31.75)
@@ -881,7 +881,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "360312d4-b666-46e6-a1a0-515a74cb90bf")
+			(uuid "61001162-8e8c-4ce1-a67b-f4282ffb028f")
 		)
 		(fp_line
 			(start 11.43 41.91)
@@ -891,7 +891,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "8646ab24-a41f-48ad-a0a0-455141bd0ca2")
+			(uuid "f42c4388-9254-4b3b-a496-3af4519262c8")
 		)
 		(fp_line
 			(start 16.51 -3.81)
@@ -901,7 +901,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "4fc9ef01-c163-4c82-8443-0625292e9e49")
+			(uuid "4227f6a3-54e8-40d4-b1b7-beedd620c4db")
 		)
 		(fp_line
 			(start 16.51 39.37)
@@ -911,13 +911,13 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "dff6a95e-5392-47ff-8078-b4b6ced9ac51")
+			(uuid "eeb19ccc-78a1-4188-b843-f940b0aa39f4")
 		)
 		(fp_text user "USB"
 			(at 7.62 35.56 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(uuid "3778e4b4-3115-4039-ae9b-d7e82128e631")
+			(uuid "6f46f322-5dcd-4876-8ac9-347b001e2faa")
 			(effects
 				(font
 					(size 1 1)
@@ -928,7 +928,7 @@
 		(fp_text user "${REFERENCE}"
 			(at 6.35 19.05 90)
 			(layer "F.Fab")
-			(uuid "2514b35e-a275-43f7-b3fc-082a21855aab")
+			(uuid "154f95d9-4b79-4e05-b331-6d244c832e75")
 			(effects
 				(font
 					(size 1 1)
@@ -945,7 +945,7 @@
 			(net "unconnected-(A1-D1{slash}TX-Pad1)")
 			(pinfunction "D1/TX")
 			(pintype "bidirectional+no_connect")
-			(uuid "c13e167b-61fb-451d-b98b-2daf82ed6b0b")
+			(uuid "3b8843e6-40db-493e-917c-bbcff53712b6")
 		)
 		(pad "2" thru_hole oval
 			(at 0 2.54)
@@ -956,7 +956,7 @@
 			(net "unconnected-(A1-D0{slash}RX-Pad2)")
 			(pinfunction "D0/RX")
 			(pintype "bidirectional+no_connect")
-			(uuid "3277da1e-0e2a-4cda-8af2-91d29f7f49a8")
+			(uuid "3da70c87-ad3a-40e1-bfda-dd7aa931f8f6")
 		)
 		(pad "3" thru_hole oval
 			(at 0 5.08)
@@ -967,7 +967,7 @@
 			(net "unconnected-(A1-~{RESET}-Pad3)")
 			(pinfunction "~{RESET}")
 			(pintype "input+no_connect")
-			(uuid "80f25775-7ccf-4783-a78c-61fd941f337a")
+			(uuid "ac104d9a-58a8-4030-a97b-6947089186a6")
 		)
 		(pad "4" thru_hole oval
 			(at 0 7.62)
@@ -978,8 +978,7 @@
 			(net "GND")
 			(pinfunction "GND")
 			(pintype "power_in")
-			(thermal_bridge_angle 45)
-			(uuid "db07fc2e-b15a-47fe-b4e4-bd7a243296be")
+			(uuid "5391802e-7647-49e7-b2c8-45146eda8632")
 		)
 		(pad "5" thru_hole oval
 			(at 0 10.16)
@@ -990,7 +989,7 @@
 			(net "/ESTOP")
 			(pinfunction "D2")
 			(pintype "bidirectional")
-			(uuid "db284715-ccee-4738-9a79-dabd3ac3feec")
+			(uuid "52a1fe0e-eb2a-4b41-ade7-8dd85a5ea273")
 		)
 		(pad "6" thru_hole oval
 			(at 0 12.7)
@@ -1001,7 +1000,7 @@
 			(net "/INT")
 			(pinfunction "D3")
 			(pintype "bidirectional")
-			(uuid "882ec23a-e9cc-41ce-9803-ab868aa3e57d")
+			(uuid "ba49deb0-ae5e-4684-9aa2-cd8e13bb347c")
 		)
 		(pad "7" thru_hole oval
 			(at 0 15.24)
@@ -1012,7 +1011,7 @@
 			(net "/SYNC")
 			(pinfunction "D4")
 			(pintype "bidirectional")
-			(uuid "5a006cad-6a89-4dac-826e-b57397bf7a18")
+			(uuid "bdbd4c68-5f79-47e2-8a59-a995e3c14446")
 		)
 		(pad "8" thru_hole oval
 			(at 0 17.78)
@@ -1023,7 +1022,7 @@
 			(net "/LED")
 			(pinfunction "D5")
 			(pintype "bidirectional")
-			(uuid "c187b77e-0b6e-4a89-9af3-4f410bdaf535")
+			(uuid "93dce127-cb25-41e5-bfde-9c76bbdb2de4")
 		)
 		(pad "9" thru_hole oval
 			(at 0 20.32)
@@ -1033,8 +1032,8 @@
 			(remove_unused_layers no)
 			(net "/PWM1")
 			(pinfunction "D6")
-			(pintype "bidirectional")
-			(uuid "aa0ca9eb-6d49-46cc-b833-e633655b4913")
+			(pintype "bidirectional+no_connect")
+			(uuid "bf7ac5c7-a86f-4137-8385-45807d62393f")
 		)
 		(pad "10" thru_hole oval
 			(at 0 22.86)
@@ -1045,7 +1044,7 @@
 			(net "unconnected-(A1-D7-Pad10)")
 			(pinfunction "D7")
 			(pintype "bidirectional+no_connect")
-			(uuid "c952ff89-4d21-47c4-a08f-12d778d2ee34")
+			(uuid "67755572-82a3-4644-9a93-8b6c85c0b9a1")
 		)
 		(pad "11" thru_hole oval
 			(at 0 25.4)
@@ -1056,7 +1055,7 @@
 			(net "unconnected-(A1-D8-Pad11)")
 			(pinfunction "D8")
 			(pintype "bidirectional+no_connect")
-			(uuid "93d2043b-7423-407c-a7fe-8001b54cdece")
+			(uuid "c8755f43-7e63-4930-82cf-ca1b283e080e")
 		)
 		(pad "12" thru_hole oval
 			(at 0 27.94)
@@ -1066,8 +1065,8 @@
 			(remove_unused_layers no)
 			(net "/PWM2")
 			(pinfunction "D9")
-			(pintype "bidirectional")
-			(uuid "d234f92b-9213-4f7c-92c3-db20ba054630")
+			(pintype "bidirectional+no_connect")
+			(uuid "f04783e5-3112-46ec-891c-597e5f104ebd")
 		)
 		(pad "13" thru_hole oval
 			(at 0 30.48)
@@ -1077,8 +1076,8 @@
 			(remove_unused_layers no)
 			(net "/PWM3")
 			(pinfunction "D10")
-			(pintype "bidirectional")
-			(uuid "4cc56b3e-1180-4b06-bd88-c4c3d74377a6")
+			(pintype "bidirectional+no_connect")
+			(uuid "53595761-208f-4c36-a65a-80ac0cea7946")
 		)
 		(pad "14" thru_hole oval
 			(at 0 33.02)
@@ -1088,8 +1087,8 @@
 			(remove_unused_layers no)
 			(net "/PWM4")
 			(pinfunction "D11")
-			(pintype "bidirectional")
-			(uuid "45e210f7-16e3-43a9-934a-c1f0f7113e4c")
+			(pintype "bidirectional+no_connect")
+			(uuid "b1c64b73-a04d-4e31-9e6c-b646f143951d")
 		)
 		(pad "15" thru_hole oval
 			(at 0 35.56)
@@ -1100,7 +1099,7 @@
 			(net "unconnected-(A1-D12-Pad15)")
 			(pinfunction "D12")
 			(pintype "bidirectional+no_connect")
-			(uuid "06965dc4-a65f-4ca6-a58a-a6a24952bd60")
+			(uuid "39fdb2ca-e0cf-4747-80f8-3f8b2889485c")
 		)
 		(pad "16" thru_hole oval
 			(at 15.24 35.56)
@@ -1111,7 +1110,7 @@
 			(net "unconnected-(A1-D13-Pad16)")
 			(pinfunction "D13")
 			(pintype "bidirectional+no_connect")
-			(uuid "d6ac1d99-abf5-4815-a713-f4a7d8675cd4")
+			(uuid "1ad89777-8ca9-46a5-91b3-155350fb1344")
 		)
 		(pad "17" thru_hole oval
 			(at 15.24 33.02)
@@ -1122,7 +1121,7 @@
 			(net "unconnected-(A1-3V3-Pad17)")
 			(pinfunction "3V3")
 			(pintype "power_out+no_connect")
-			(uuid "492a8aad-82ec-4cbb-a644-03751f358ad4")
+			(uuid "a7d71f44-5cb1-42f8-bac1-831a50fa5baa")
 		)
 		(pad "18" thru_hole oval
 			(at 15.24 30.48)
@@ -1133,7 +1132,7 @@
 			(net "unconnected-(A1-AREF-Pad18)")
 			(pinfunction "AREF")
 			(pintype "input+no_connect")
-			(uuid "6c237f9c-6dce-416a-a4a7-ef2424c21cee")
+			(uuid "cc785c89-bed5-402e-816d-bf24ed34d750")
 		)
 		(pad "19" thru_hole oval
 			(at 15.24 27.94)
@@ -1143,8 +1142,8 @@
 			(remove_unused_layers no)
 			(net "/PD1")
 			(pinfunction "A0")
-			(pintype "bidirectional")
-			(uuid "7b8fd6cc-11f8-4cbf-ac3d-740e88f61ddc")
+			(pintype "bidirectional+no_connect")
+			(uuid "760f1159-85cd-4da0-a88f-afb8eccfe1d3")
 		)
 		(pad "20" thru_hole oval
 			(at 15.24 25.4)
@@ -1154,8 +1153,8 @@
 			(remove_unused_layers no)
 			(net "/PD2")
 			(pinfunction "A1")
-			(pintype "bidirectional")
-			(uuid "83b96715-6516-4bb0-b13f-70295a2b27eb")
+			(pintype "bidirectional+no_connect")
+			(uuid "13474680-bc54-4477-829a-42effe4f8bd0")
 		)
 		(pad "21" thru_hole oval
 			(at 15.24 22.86)
@@ -1166,7 +1165,7 @@
 			(net "unconnected-(A1-A2-Pad21)")
 			(pinfunction "A2")
 			(pintype "bidirectional+no_connect")
-			(uuid "88a6e0db-848a-4129-a24d-d2dcf69ba0bf")
+			(uuid "35cb8af3-569b-4a30-a8b6-b36cec99c9dc")
 		)
 		(pad "22" thru_hole oval
 			(at 15.24 20.32)
@@ -1177,7 +1176,7 @@
 			(net "unconnected-(A1-A3-Pad22)")
 			(pinfunction "A3")
 			(pintype "bidirectional+no_connect")
-			(uuid "eb6c6c88-7998-4616-8caa-632ba630bbe1")
+			(uuid "25f38d0a-2f81-4f83-a15a-d09a01b7364e")
 		)
 		(pad "23" thru_hole oval
 			(at 15.24 17.78)
@@ -1188,7 +1187,7 @@
 			(net "/I2C_DAT")
 			(pinfunction "A4")
 			(pintype "bidirectional")
-			(uuid "4e283cbf-7934-47e5-bdc9-487de142e5e7")
+			(uuid "4e857c89-b5fb-4f06-bfa9-3a803a68648b")
 		)
 		(pad "24" thru_hole oval
 			(at 15.24 15.24)
@@ -1199,7 +1198,7 @@
 			(net "/I2C_CLK")
 			(pinfunction "A5")
 			(pintype "bidirectional")
-			(uuid "3dd37439-e4c3-42c0-861d-94a7221c53a1")
+			(uuid "b3b5b56b-ea33-4b57-bde4-92030dbf8c64")
 		)
 		(pad "25" thru_hole oval
 			(at 15.24 12.7)
@@ -1210,7 +1209,7 @@
 			(net "unconnected-(A1-A6-Pad25)")
 			(pinfunction "A6")
 			(pintype "bidirectional+no_connect")
-			(uuid "7fb04267-ccc7-4ed2-96b7-2fd647558828")
+			(uuid "c0b6c676-bba8-488f-bc3b-46dc437aac94")
 		)
 		(pad "26" thru_hole oval
 			(at 15.24 10.16)
@@ -1221,7 +1220,7 @@
 			(net "unconnected-(A1-A7-Pad26)")
 			(pinfunction "A7")
 			(pintype "bidirectional+no_connect")
-			(uuid "a1b63af7-e04a-42b1-9219-cb1798278bd4")
+			(uuid "273570aa-1510-464a-b249-bd4f97c2a4ce")
 		)
 		(pad "27" thru_hole oval
 			(at 15.24 7.62)
@@ -1232,7 +1231,7 @@
 			(net "+5V")
 			(pinfunction "+5V")
 			(pintype "power_out")
-			(uuid "bf146ef0-91b0-4670-9e45-b2be22016228")
+			(uuid "1d527461-0dcb-4db2-96d9-1d4b0970b3da")
 		)
 		(pad "28" thru_hole oval
 			(at 15.24 5.08)
@@ -1243,7 +1242,7 @@
 			(net "unconnected-(A1-~{RESET}-Pad28)")
 			(pinfunction "~{RESET}")
 			(pintype "input+no_connect")
-			(uuid "5befbae7-a728-4a69-8e5b-d224e60feb2a")
+			(uuid "e8a9c60e-ea82-4992-a15a-be38b02043d8")
 		)
 		(pad "29" thru_hole oval
 			(at 15.24 2.54)
@@ -1254,8 +1253,7 @@
 			(net "GND")
 			(pinfunction "GND")
 			(pintype "power_in")
-			(thermal_bridge_angle 45)
-			(uuid "3db2dc9a-b076-414c-96fd-6069a4cfc351")
+			(uuid "66ea6eb9-2fcb-417a-9b50-74453dc2184d")
 		)
 		(pad "30" thru_hole oval
 			(at 15.24 0)
@@ -1265,19 +1263,19 @@
 			(remove_unused_layers no)
 			(net "unconnected-(A1-VIN-Pad30)")
 			(pinfunction "VIN")
-			(pintype "power_in+no_connect")
-			(uuid "3063e3ff-8c4c-47be-b5dc-dbb5463c1b49")
+			(pintype "power_in")
+			(uuid "3a415f66-204e-45d9-8656-152ad72bad0c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Module.3dshapes/Arduino_Nano_WithMountingHoles.wrl"
+		(model "${KMLIB_LOCAL}/3dmodels/Boards_Modules.3dshapes/arduino_nano_v3+female_headers.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -1.3 4.1 12.5)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 90 -0 90)
 			)
 		)
 	)
