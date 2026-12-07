@@ -2602,7 +2602,7 @@
 				)
 			)
 		)
-		(property "Value" "10n X7R"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "d05654df-2b53-4c49-a7fd-4533aa42749a")
@@ -3920,7 +3920,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "99c475b5-76c8-4958-9d96-84c3d4d40e60")
@@ -4132,7 +4132,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(uuid "dee922da-30b8-404a-bad4-e1d0ac3edc3f")
@@ -5048,7 +5048,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "03277799-e70c-446b-a93c-c65102207a2f")
@@ -5248,7 +5248,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "9deb1a12-7809-4b6c-aa90-1ea26eb4a00f")
@@ -6439,7 +6439,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "ea0915ab-fe29-4a7d-b510-6970be154b1f")
@@ -8888,7 +8888,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "001fe99f-5e3e-4753-811b-d8a421bb3216")
@@ -10138,7 +10138,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "303c27e1-d8ef-4953-8150-23ccd2050ab4")
@@ -11384,7 +11384,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "1c0a91d5-886e-48fc-ab1b-26983b9ba035")
@@ -13900,7 +13900,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "959dcddc-128b-4bdb-b3f8-9c099c73e6ac")
@@ -14358,7 +14358,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "2fcc7cc4-0f5d-479f-9e41-44c376c82354")
@@ -15570,7 +15570,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V X5R"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "5eb0c006-9e77-4f30-94c5-a0c6ab330cbb")
@@ -15970,7 +15970,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "2c95a270-299b-43dc-9030-1c3325c1b7ef")
@@ -17111,7 +17111,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "b9073c5b-ab14-4ecc-8e24-3e94daf0ff2b")
@@ -17311,7 +17311,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "ff6ccbb1-3d60-4987-86e4-a270590a9bb3")
@@ -17768,7 +17768,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "003d27a7-e3d6-4271-97ea-a3654656edc8")
@@ -17968,7 +17968,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "82809102-4ccb-434b-8f97-84760ae579d7")
@@ -18168,7 +18168,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "93a97645-0d86-4f64-927d-f1b9a2157df1")
@@ -18721,7 +18721,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "cb18c8c1-e134-4a5e-8459-b5adab825cc8")
@@ -19522,7 +19522,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 16V X7R"
 			(at 0 1.85 0)
 			(layer "F.Fab")
 			(uuid "77deab1b-e553-43ce-b868-6ac0eb1a1b21")
@@ -23482,7 +23482,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "6722a1a7-ba31-4e7a-8310-0a5420e85fe4")
@@ -24398,7 +24398,7 @@
 				)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 25V X7R"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "b44ed428-0da7-4d30-8350-07d216978a33")
@@ -25802,7 +25802,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "2bbc6c68-5a06-4579-bd05-a2b48b646ad1")
@@ -26744,7 +26744,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V X5R"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "77aa4eb5-4e45-4b7f-a5e2-3d7b92089951")
@@ -28291,7 +28291,7 @@
 				)
 			)
 		)
-		(property "Value" "10n X7R"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "a3a1cb3d-4702-46ba-9b5d-e03be5faa687")
@@ -28491,7 +28491,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "cd59cd62-fc20-4b10-a311-9473bb4fa096")
@@ -29693,7 +29693,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n X7R"
+		(property "Value" "100n 16V X7R"
 			(at 0 -1.5 0)
 			(layer "B.Fab")
 			(uuid "87817944-3d46-4f37-8832-d79e700b1915")
@@ -29853,7 +29853,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n X7R"
+		(property "Value" "100n 16V X7R"
 			(at 0 -1.5 0)
 			(layer "B.Fab")
 			(uuid "d760cd05-cf77-4599-ad7a-c5af5be256b2")
@@ -31155,7 +31155,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n X7R"
+		(property "Value" "100n 16V X7R"
 			(at 0 -1.5 0)
 			(layer "B.Fab")
 			(uuid "537f93a4-ab39-4021-b9fe-fa77b011f3af")
@@ -31316,7 +31316,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 10V X7R"
 			(at 0 -1.75 0)
 			(layer "B.Fab")
 			(uuid "5b87feef-509c-4f19-abd0-0d417feb4638")
@@ -31632,7 +31632,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n X7R"
+		(property "Value" "100n 16V X7R"
 			(at 0 -1.5 180)
 			(layer "B.Fab")
 			(uuid "bf6bd040-7409-483b-89e0-84811e84f4a0")
@@ -32413,7 +32413,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100n X7R"
+		(property "Value" "100n 16V X7R"
 			(at 0 -1.5 0)
 			(layer "B.Fab")
 			(uuid "57b91f97-6ae2-4d5a-822d-27874ce6d225")
