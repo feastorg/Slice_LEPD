@@ -12219,7 +12219,7 @@
 			(uuid "9ec04ccf-3de0-4006-a7af-bac2980b357b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/DGN0008G.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/DGN0008G.stp"
 			(offset
 				(xyz 0 0 0)
 			)
