@@ -1,14 +1,32 @@
-# Photometer Slice
+# LED-Photodiode Photometer (LEPD)
 
-Photometer using LED and photodiode slice for BREAD.
+LEPD measures optical density: it drives up to four LEDs at a set
+constant current and reads two photodiodes through transimpedance
+amplifiers. Each LED channel turns a filtered Nano PWM signal into a
+current set point for a BSS806 MOSFET with a 15.0 Ω sense resistor
+(MCP6242 loop, LM339 comparator and BC858 bypass); each photodiode feeds
+a TIA into a Nano analog input. The parts it was drawn for are the
+INL-5AMIR15 IR LED and the SFH 213 FA photodiode; the circuit is
+described in [`documentation/README.md`](documentation/README.md).
 
-## Introduction
+**Board:** S, 70 × 100 mm · **MCU:** Arduino Nano ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-[Short introduction on the project.]
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_LEPD/)
 
-## Usage
+## Connections
 
-[Explain how to use the project. Include examples and screenshots if applicable.]
+Six Molex PicoBlade (1.25 mm, 2 pin) sockets on the right-hand edge, top
+to bottom:
+
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J2 | LED1 | LED channel 1: pin 1 LED cathode (current sink), pin 2 +5V (anode) |
+| J3 | LED2 | LED channel 2: pin 1 cathode, pin 2 +5V |
+| J4 | LED3 | LED channel 3: pin 1 cathode, pin 2 +5V |
+| J5 | LED4 | LED channel 4: pin 1 cathode, pin 2 +5V |
+| J7 | PD2 | photodiode 2, to A1: pin 1 anode, pin 2 cathode |
+| J6 | PD1 | photodiode 1, to A0: pin 1 anode, pin 2 cathode |
 
 ### Photodiode connectors (J6, J7)
 
@@ -30,15 +48,41 @@ comparator hysteresis), 0.27 A for all four. The INL-5AMIR15's absolute maximum 
 (1.26 V at 10 mA, 1.47 V at 20 mA, about 2.15 V at 80 mA, 2.29 V at 100 mA) gives about 2.03 V
 at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
 
-## Documentation
+## Nano pin map
 
-Please refer to the [docs](/docs) for more info.
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP through R56 (1k), 100k pull-down R57 |
+| D3 | INT | bus INT |
+| D4 | SYNC | bus SYNC |
+| D5 | LED | WS2812B status LED |
+| D6 | PWM1 | LED channel 1 current set point (J2) |
+| D9 | PWM2 | LED channel 2 current set point (J3) |
+| D10 | PWM3 | LED channel 3 current set point (J4) |
+| D11 | PWM4 | LED channel 4 current set point (J5) |
+| A0 | PD1 | photodiode 1 TIA output (J6) |
+| A1 | PD2 | photodiode 2 TIA output (J7) |
+| A4 / A5 | I2C_DAT / I2C_CLK | bus I2C |
 
----
+## Status
 
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
+- Built: not yet built. The silkscreen title reads
+  `BREAD Slice / Photometer / SLC_LEPD / G3 r1 11-2026`.
+- Tested: no bench records yet. The front end is checked in simulation
+  only: `python3 hardware/sim/check.py` from the repo root, with
+  `kicad-cli` and `ngspice` on PATH.
+- Known issues:
+  [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (firmware: LED
+  duty cap, low-duty off, 31 kHz PWM, and the bench checks still owed),
+  [#7](https://github.com/feastorg/Slice_LEPD/issues/7) (core v1
+  follow-ups: buck values, TIA feedback dielectric, input parts, 0805
+  lands and part numbers).
+
+## Use
+
+Firmware: none yet (`firmware/` holds a placeholder;
+[#2](https://github.com/feastorg/Slice_LEPD/issues/2) lists what it must
+do). A sketch must read the e-stop (D2 on a Nano) with no internal
+pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board.
