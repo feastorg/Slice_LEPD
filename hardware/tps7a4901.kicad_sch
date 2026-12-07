@@ -1428,7 +1428,7 @@
 		(dnp no)
 		(uuid "280979d7-7960-4673-869c-4b207aeaf2ce")
 		(property "Reference" "C25"
-			(at 104.14 104.902 0)
+			(at 104.14 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1438,8 +1438,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u X7R"
-			(at 106.426 107.442 0)
+		(property "Value" "10u 25V X7R"
+			(at 104.14 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1509,25 +1509,23 @@
 		(dnp no)
 		(uuid "3e14ef30-eb25-481b-9a30-053d20837e9a")
 		(property "Reference" "C28"
-			(at 194.31 88.9 0)
+			(at 197.485 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "10u X7R"
-			(at 192.278 91.186 0)
+		(property "Value" "10u 16V X7R"
+			(at 195.58 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
@@ -1670,23 +1668,25 @@
 		(dnp no)
 		(uuid "aff9ee13-adcd-4d62-baeb-1ff2de4e7f4b")
 		(property "Reference" "C26"
-			(at 111.252 94.234 90)
+			(at 106.0 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "10n X7R"
-			(at 111.506 96.52 90)
+		(property "Value" "10n 50V X7R"
+			(at 106.0 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
@@ -1933,25 +1933,23 @@
 		(fields_autoplaced yes)
 		(uuid "bdf47267-f8cb-49d4-8516-471cecb1a2c9")
 		(property "Reference" "C27"
-			(at 167.64 81.2735 0)
+			(at 170.815 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "10n X7R"
-			(at 167.64 83.8135 0)
+		(property "Value" "10n 50V X7R"
+			(at 168.91 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
