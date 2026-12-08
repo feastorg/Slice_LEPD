@@ -3525,6 +3525,17 @@
 				)
 			)
 		)
+		(property "MPN" "C2012X5R1C106K085AC"
+			(at 219.71 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "dc5cf99a-6963-48a8-a955-d287e92ced6e")
 		)
@@ -4257,6 +4268,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 219.71 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C2012X5R1C106K085AC"
 			(at 219.71 149.86 0)
 			(hide yes)
 			(show_name no)

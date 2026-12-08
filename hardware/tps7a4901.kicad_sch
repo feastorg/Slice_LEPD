@@ -1482,6 +1482,17 @@
 				)
 			)
 		)
+		(property "MPN" "C3216X7R1E106K160AB"
+			(at 106.68 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ebf37f6e-878f-4c8f-ac78-bb054213045c")
 		)
@@ -1552,6 +1563,17 @@
 		)
 		(property "Description" ""
 			(at 191.77 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X7R1C106K160AC"
+			(at 191.77 88.9 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
