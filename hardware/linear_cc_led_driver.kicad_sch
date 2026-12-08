@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "4be4354f-7d4e-4dca-87e0-487417d9bf2f")
 	(paper "A2")
+	(title_block
+		(title "SLC_LEPD G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6002-xSN"
 			(pin_names
