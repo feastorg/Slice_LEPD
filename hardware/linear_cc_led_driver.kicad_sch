@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "4be4354f-7d4e-4dca-87e0-487417d9bf2f")
 	(paper "A2")
+	(title_block
+		(title "SLC_LEPD G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6002-xSN"
 			(pin_names
@@ -8219,6 +8224,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07430RL"
+			(at 142.24 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ae91a56f-88c4-49a3-9d7e-c438453dc272")
 		)
@@ -8613,6 +8629,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07200KL"
+			(at 407.67 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a981ec46-6c43-4ca2-898d-88592aff2eac")
 		)
@@ -8683,6 +8710,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 384.81 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB103"
 			(at 384.81 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -9471,6 +9509,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R8BB224"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cfdc551b-cc3e-45d3-955a-e086a10ae415")
 		)
@@ -10165,6 +10214,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 427.99 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "af771fb7-9469-4a21-b0a5-d61a2fe8d7c8")
 		)
@@ -10236,6 +10296,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 332.74 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07825RL"
 			(at 332.74 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -10679,6 +10750,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB103"
+			(at 154.94 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0f510d49-4113-44b5-85e9-e1055e327647")
 		)
@@ -10750,6 +10832,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 198.12 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
 			(at 198.12 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -11176,6 +11269,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07200KL"
+			(at 177.8 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d5637697-e492-4cc8-9732-ce60377ec192")
 		)
@@ -11246,6 +11350,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 325.12 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-073K3L"
+			(at 325.12 285.75 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11416,6 +11531,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-073K3L"
+			(at 95.25 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bf7a832f-8e62-462b-9684-4cdbda06de3f")
 		)
@@ -11486,6 +11612,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 212.09 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 212.09 271.78 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11643,6 +11780,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 427.99 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
 			(at 427.99 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -11975,6 +12123,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 217.17 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 217.17 307.34 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12318,6 +12477,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 441.96 271.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fdaedb05-0130-4f5c-8181-c90d7b04f872")
 		)
@@ -12496,6 +12666,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07430RL"
+			(at 372.11 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "42906347-0bb8-4fdd-a1c6-36843fba7b2d")
 		)
@@ -12567,6 +12748,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 332.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07825RL"
 			(at 332.74 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -12812,6 +13004,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 447.04 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 447.04 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13221,6 +13424,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R8BB224"
+			(at 355.6 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7bdff821-7afe-4bf6-90f6-9fa3cc0e98af")
 		)
@@ -13291,6 +13505,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 177.8 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07200KL"
+			(at 177.8 132.08 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13467,6 +13692,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0764K9L"
+			(at 142.24 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eba5258d-ce02-4b39-9846-d698abfc1b62")
 		)
@@ -13537,6 +13773,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 212.09 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 212.09 118.11 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13617,6 +13864,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 142.24 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07430RL"
 			(at 142.24 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -14030,6 +14288,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB103"
+			(at 384.81 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "fa3cd42e-459a-4c41-8c66-c5e0f66616a2")
 		)
@@ -14100,6 +14369,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 407.67 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07200KL"
+			(at 407.67 285.75 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14180,6 +14460,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 198.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
 			(at 198.12 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14605,6 +14896,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0764K9L"
+			(at 372.11 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c5caa4af-529a-40a4-8742-0f32aee7f312")
 		)
@@ -14752,6 +15054,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 154.94 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB103"
 			(at 154.94 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -14948,6 +15261,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 441.96 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 441.96 118.11 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15203,6 +15527,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R8BB224"
+			(at 125.73 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "af51213c-0a51-4420-975f-ad911a82c595")
 		)
@@ -15273,6 +15608,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 325.12 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-073K3L"
+			(at 325.12 132.08 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15361,6 +15707,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-073K3L"
+			(at 95.25 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a9275c2f-be5c-4b9a-908c-90e695a40226")
 		)
@@ -15430,6 +15787,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 125.73 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R8BB224"
 			(at 125.73 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -15763,6 +16131,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07825RL"
+			(at 102.87 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ad4b6d68-364d-4e5a-9beb-602fcd96262c")
 		)
@@ -15844,6 +16223,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07825RL"
+			(at 102.87 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3260b019-35de-4186-ac22-212aeca6ba1f")
 		)
@@ -15915,6 +16305,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 372.11 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07430RL"
 			(at 372.11 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16081,6 +16482,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 447.04 307.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "401ab832-ea91-4838-a6d3-b82ed4e80e2e")
 		)
@@ -16151,6 +16563,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 142.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0764K9L"
 			(at 142.24 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -16357,6 +16780,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0764K9L"
+			(at 372.11 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "982debff-e678-459e-a254-1660db84de13")
 		)
@@ -16427,6 +16861,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 217.17 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 217.17 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16741,6 +17186,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 172.72 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "74bd0265-42e4-43cf-b9b0-8f3292a654a4")
 		)
@@ -16963,6 +17419,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 172.72 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 172.72 321.31 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17203,6 +17670,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 402.59 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f942ea82-e17f-46df-b2dc-4454e48807d6")
 		)
@@ -17425,6 +17903,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 402.59 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 402.59 321.31 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
