@@ -3912,7 +3912,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 221.488 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5197,7 +5197,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 221.488 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -8488,7 +8488,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "344f855a-94df-4115-8653-d5ee93691841")
@@ -9088,7 +9088,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "fc7db1c6-89ff-4e77-b5a0-8b823fd35846")
