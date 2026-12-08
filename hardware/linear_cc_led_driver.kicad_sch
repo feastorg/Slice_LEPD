@@ -8967,6 +8967,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 466.09 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e6471ee1-fffd-4669-864a-c054c74462d7")
 		)
@@ -10399,6 +10410,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 236.22 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "acdac1eb-4498-45a1-a0cf-fe9114072033")
 		)
@@ -11442,6 +11464,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 236.22 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1210FR-0715RL"
 			(at 236.22 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -14044,6 +14077,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 466.09 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1210FR-0715RL"
 			(at 466.09 173.99 0)
 			(hide yes)
 			(show_name no)

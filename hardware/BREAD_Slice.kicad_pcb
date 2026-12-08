@@ -4371,6 +4371,18 @@
 				)
 			)
 		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28598f40-d147-4383-8a44-aacb7f47f6c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/90b4483d-6b39-4313-b183-b0f1c023a5be/a3b83a0a-b72c-41f3-8d9a-d063a2d5a7e1")
 		(sheetname "/Linear Constant‐Current LED Driver x4/")
@@ -14805,6 +14817,18 @@
 				)
 			)
 		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3682cb6-d8e9-4309-9b73-575de14cc823")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/90b4483d-6b39-4313-b183-b0f1c023a5be/4a9a48db-9f9e-4653-b979-435f814751dd")
 		(sheetname "/Linear Constant‐Current LED Driver x4/")
@@ -20223,6 +20247,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ae591147-2d9f-4f15-a6b6-46e44377c55b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7ac1b19-1119-4dff-8050-f67f7211b305")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26413,6 +26449,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2f307b90-52fc-48e1-b5db-cfd04309356e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC1210FR-0715RL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc0471f9-7cce-4eba-9ab6-60c9547886d2")
 			(effects
 				(font
 					(size 1.27 1.27)
