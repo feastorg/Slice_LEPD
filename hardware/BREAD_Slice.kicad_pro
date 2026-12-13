@@ -667,5 +667,7 @@
       "TPS7A4901-VAA"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {
+    "SOURCE_STAMP": "UNSTAMPED"
+  }
 }
