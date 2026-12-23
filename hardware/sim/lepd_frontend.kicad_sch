@@ -5390,7 +5390,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n X7R"
+		(property "Value" "10n 50V X7R"
 			(at 95.25 63.50 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5538,7 +5538,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 16V X7R"
 			(at 111.76 63.50 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6100,7 +6100,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 62.23 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6307,7 +6307,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 78.74 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6366,7 +6366,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.22u"
+		(property "Sim.Params" "c=220n"
 			(at 78.74 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7017,7 +7017,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 144.78 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7808,7 +7808,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 210.82 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9480,7 +9480,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 62.23 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9687,7 +9687,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 78.74 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9746,7 +9746,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.22u"
+		(property "Sim.Params" "c=220n"
 			(at 78.74 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -10397,7 +10397,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 144.78 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11188,7 +11188,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 210.82 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12860,7 +12860,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 62.23 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13067,7 +13067,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 78.74 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13126,7 +13126,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.22u"
+		(property "Sim.Params" "c=220n"
 			(at 78.74 152.40 0)
 			(hide yes)
 			(show_name no)
@@ -13777,7 +13777,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 144.78 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14568,7 +14568,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 210.82 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16240,7 +16240,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u X5R"
+		(property "Value" "10u 10V X5R"
 			(at 62.23 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16447,7 +16447,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "220n 25V X7R"
 			(at 78.74 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16506,7 +16506,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.22u"
+		(property "Sim.Params" "c=220n"
 			(at 78.74 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -17157,7 +17157,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 144.78 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17948,7 +17948,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 210.82 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22886,7 +22886,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V X5R"
 			(at 111.76 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23093,7 +23093,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 128.27 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23152,7 +23152,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.1u"
+		(property "Sim.Params" "c=100n"
 			(at 128.27 274.32 0)
 			(hide yes)
 			(show_name no)
@@ -23736,7 +23736,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 177.80 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24032,7 +24032,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 210.82 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24091,7 +24091,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.1u"
+		(property "Sim.Params" "c=100n"
 			(at 210.82 274.32 0)
 			(hide yes)
 			(show_name no)
@@ -25650,7 +25650,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 16V X5R"
 			(at 111.76 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25857,7 +25857,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 128.27 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25916,7 +25916,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.1u"
+		(property "Sim.Params" "c=100n"
 			(at 128.27 304.80 0)
 			(hide yes)
 			(show_name no)
@@ -26500,7 +26500,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V C0G"
 			(at 177.80 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26796,7 +26796,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 210.82 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26855,7 +26855,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "c=0.1u"
+		(property "Sim.Params" "c=100n"
 			(at 210.82 304.80 0)
 			(hide yes)
 			(show_name no)
@@ -27577,7 +27577,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 342.90 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27875,7 +27875,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 342.90 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28173,7 +28173,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 342.90 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28471,7 +28471,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 342.90 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28769,7 +28769,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 144.78 215.90 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29067,7 +29067,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 177.80 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
