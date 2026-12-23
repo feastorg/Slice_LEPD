@@ -8299,7 +8299,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 260.35 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11679,7 +11679,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 260.35 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15059,7 +15059,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 260.35 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18439,7 +18439,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 260.35 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19573,7 +19573,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 62.23 215.90 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21062,7 +21062,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 95.25 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22243,7 +22243,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 62.23 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25007,7 +25007,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 62.23 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
