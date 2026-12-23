@@ -1487,7 +1487,18 @@
 				)
 			)
 		)
-		(property "MPN" "C3216X7R1E106K160AB"
+		(property "MPN" "1206B106K250CT"
+			(at 106.68 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2443257"
 			(at 106.68 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -1577,8 +1588,19 @@
 				)
 			)
 		)
-		(property "MPN" "C3216X7R1C106K160AC"
+		(property "MPN" "1206B106K250CT"
 			(at 191.77 88.9 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2443257"
+			(at 191.77 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1668,7 +1690,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 177.8 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 177.8 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1760,8 +1793,19 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
 			(at 116.84 97.79 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 116.84 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1851,7 +1895,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07300KL"
+		(property "MPN" "0603WAF3003T5E"
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23024"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -1921,7 +1976,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TPS7A4901DGNR"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a49.pdf"
 			(at 160.02 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1934,6 +1989,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 180.34 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS7A4901DGNR"
+			(at 180.34 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C16430"
 			(at 180.34 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2045,8 +2122,19 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
 			(at 165.1 82.55 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 165.1 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2136,7 +2224,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0722KL"
+		(property "MPN" "0603WAF2202T5E"
+			(at 177.8 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C31850"
 			(at 177.8 87.63 0)
 			(hide yes)
 			(show_name no)
