@@ -1,7 +1,7 @@
 # Expected behaviour of the LEPD LED driver and photodiode TIA, worked by hand from the schematic.
 #
 # LED driver, channel 1 (hardware/linear_cc_led_driver.kicad_sch; x4, all four the same):
-# PWM1 (Nano D6, 0/5 V) -> R1 3.3k -> DAC_1, with R3 825 to GND and C5 10u || C7 0.22u.
+# PWM1 (Nano D6, 0/5 V) -> R1 3.3k -> DAC_1, with R3 825 to GND and C5 10u || C35 220n (C7 here).
 # DAC_1 drives U2A + (MCP6242) and U3A + (LM339B). U2A -> R15 10k -> Q2 (BSS806N) gate;
 # Q2 source = FEEDBACK_1 -> R52 10k -> U2A - (INN_1), with C36 2.2n from U2A out to U2A -;
 # FEEDBACK_1 -> RS1 15.0 ohm -> GND; Q2 drain = LED_CATHODE_1 = J2.1.
@@ -9,7 +9,7 @@
 # (RS 15.0 ohm derates the INL-5AMIR15 below its 100 mA absolute maximum and 160 mW Pd).
 # U3A: - = COMP_REF_1 = 5 V x 430 / 65.33k = 32.910 mV (R5 64.9k, R6 430, C9 10n); open
 # collector with R11 1k to +5V and R9 200k back to DAC_1 (hysteresis); out -> R13 10k ->
-# Q1 (BC858) base, Q1 collector on +5V, emitter on the LED cathode: with U3A low, Q1
+# Q1 (BC857) base, Q1 collector on +5V, emitter on the LED cathode: with U3A low, Q1
 # conducts in inverse mode and shorts the LED.
 # DAC: Thevenin of R1/R3 = 660 ohm, 0.2 x 5 V x duty; R9 to COMP_OUT makes
 #   DAC = k x duty + kv x V(COMP_OUT),  k = 200k / 200.66k = 0.996711 (V per unit duty),
@@ -30,17 +30,17 @@
 # Infineon's BSS806N_L1 (OptiMOS2 20 V library, version 100320). STAND-INS, not vendor
 # models: U2/U5 (MCP6242, from the DS21882D typicals; Microchip's MCP6241 macro model, rev D,
 # also covers the MCP6242),
-# Q1 (BC858, reverse beta assumed 3), the LEDs, the photodiode junction, U7 (ideal error amp).
+# Q1 (BC857, reverse beta assumed 3), the LEDs, the photodiode junction, U7 (ideal error amp).
 
-mirrors = ["R1", "R3", "C5", "C7", "R9", "R5", "R6", "C9", "U3", "R11", "R13", "Q1", "U2", "R15",
+mirrors = ["R1", "R3", "C5", "C7=C35", "R9", "R5", "R6", "C9", "U3", "R11", "R13", "Q1", "U2", "R15",
            "Q2", "RS1", "R52", "C36",
            "R252=R52", "C236=C36", "R352=R52", "C336=C36", "R452=R52", "C436=C36",
            "R552=R52", "C536=C36", "R652=R52", "C636=C36",
-           "R201=R1", "R203=R3", "C205=C5", "C207=C7", "R209=R9", "R205=R5", "R206=R6", "C209=C9",
+           "R201=R1", "R203=R3", "C205=C5", "C207=C35", "R209=R9", "R205=R5", "R206=R6", "C209=C9",
            "U203=U3", "R211=R11", "R213=R13", "Q201=Q1", "U202=U2", "R215=R15", "Q202=Q2", "RS201=RS1",
-           "R301=R1", "R303=R3", "C305=C5", "C307=C7", "R309=R9", "R305=R5", "R306=R6", "C309=C9",
+           "R301=R1", "R303=R3", "C305=C5", "C307=C35", "R309=R9", "R305=R5", "R306=R6", "C309=C9",
            "U303=U3", "R311=R11", "R313=R13", "Q301=Q1", "U302=U2", "R315=R15", "Q302=Q2", "RS301=RS1",
-           "R401=R1", "R403=R3", "C405=C5", "C407=C7", "R409=R9", "R405=R5", "R406=R6", "C409=C9",
+           "R401=R1", "R403=R3", "C405=C5", "C407=C35", "R409=R9", "R405=R5", "R406=R6", "C409=C9",
            "U403=U3", "R411=R11", "R413=R13", "Q401=Q1", "U402=U2", "R415=R15", "Q402=Q2", "RS401=RS1",
            "U502=U2", "R515=R15", "Q502=Q2", "RS501=RS1",
            "R601=R1", "R603=R3", "U602=U2", "R615=R15", "Q602=Q2", "RS601=RS1",
@@ -134,7 +134,7 @@ rtol = 0.12
 
 # Informational: LED current just below the threshold (duty 3.0 %, sink asks 2.0 mA). Q1 can
 # pass only ~(BR + 1) x 0.40 mA in inverse mode, the rest goes through the LED; BR = 3 is the
-# stand-in's assumption, not a BC858 datasheet value.
+# stand-in's assumption, not a BC857 datasheet value.
 [[measure]]
 name = "iled_duty3"
 analysis = "dc"
@@ -402,7 +402,7 @@ meas = "find vm(/feedback_500) at=31.37k"
 # Copies x200 / x300 / x400: channel 1 driven by a 0/5 V PWM at 50 % from t = 0, DAC from 0 V;
 # by 80 ms (11.9 tau) the start-up error is under 4 uV. Ripple over 80 .. 100 ms.
 # Filter: Rth = R1 || R3 || R9 = 657.83 ohm, swing 5 V x 657.83 / 3300 = 0.99671 V,
-# C = C5 + C7 = 10.22 uF, tau = 6.7230 ms. A 50 % square wave of period T gives
+# C = C5 + C35 = 10.22 uF, tau = 6.7230 ms. A 50 % square wave of period T gives
 #   DAC ripple = 0.99671 x tanh(T / (4 tau)) peak to peak; LED ripple = DAC ripple / 15.0 ohm.
 # Timer1/Timer2 (D9, D10, D11) default 16 MHz / 64 / 510 = 490.20 Hz; Timer0 (D6, PWM1)
 # 16 MHz / 64 / 256 = 976.56 Hz; Timer1/2 at prescaler 1, 16 MHz / 510 = 31372.5 Hz.
