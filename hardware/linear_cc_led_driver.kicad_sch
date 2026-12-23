@@ -8627,7 +8627,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 257.81 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -9190,7 +9190,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 176.53 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9405,7 +9405,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 406.4 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9877,7 +9877,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 375.92 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -10001,7 +10001,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 233.68 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -10108,7 +10108,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 146.05 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10786,7 +10786,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10852,7 +10852,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 239.268 278.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10899,7 +10899,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 233.68 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -10910,7 +10910,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 233.68 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -11019,7 +11019,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 463.55 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11329,7 +11329,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 406.4 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11530,7 +11530,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 487.68 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -12475,7 +12475,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 406.4 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12930,7 +12930,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 146.05 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -13150,7 +13150,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 176.53 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -13480,7 +13480,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 463.55 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -14244,7 +14244,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 469.138 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14291,7 +14291,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 463.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14302,7 +14302,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 463.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14659,7 +14659,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 469.138 278.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14706,7 +14706,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 463.55 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -14717,7 +14717,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 463.55 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -15467,7 +15467,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 487.68 308.61 0)
 			(hide yes)
 			(show_name no)
@@ -15573,7 +15573,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 257.81 308.61 0)
 			(hide yes)
 			(show_name no)
@@ -16057,7 +16057,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 176.53 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -17037,7 +17037,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -17731,7 +17731,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 406.4 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -18018,7 +18018,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at 239.268 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18065,7 +18065,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 233.68 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -18076,7 +18076,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 233.68 118.11 0)
 			(hide yes)
 			(show_name no)

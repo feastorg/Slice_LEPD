@@ -3913,7 +3913,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 143.51 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -4300,7 +4300,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 143.51 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -5270,7 +5270,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 143.51 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -5734,7 +5734,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 91.44 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -5975,7 +5975,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 177.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -6273,7 +6273,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 177.8 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -7230,7 +7230,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 143.51 34.29 0)
 			(hide yes)
 			(show_name no)

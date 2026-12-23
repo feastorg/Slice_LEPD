@@ -37,9 +37,9 @@ Purpose: we want the LED to emit a set light level with high accuracy (known) an
    - **Output:**
      - Uses an open-collector configuration with a pull-up resistor (1 kΩ) to the +5 V rail.
      - A 200 kΩ resistor from the output back to the DAC input provides hysteresis.
-     - The comparator output drives the base of the BC858 PNP transistor through a 10 kΩ resistor.
+     - The comparator output drives the base of the BC857 PNP transistor through a 10 kΩ resistor.
 
-3. **BC858 PNP Transistor (Top Switch)**
+3. **BC857 PNP Transistor (Top Switch)**
 
    - **Collector:** Connected directly to the +5 V rail.
    - **Base:** Driven by the LM339 comparator output (via a 10 kΩ resistor).
@@ -55,14 +55,14 @@ Purpose: we want the LED to emit a set light level with high accuracy (known) an
 
 5. **BSS806 N-Channel MOSFET (Bottom Switch)**
 
-   - **Drain:** Tied to the common output node (also the emitter of the BC858).
+   - **Drain:** Tied to the common output node (also the emitter of the BC857).
    - **Source:** Connects to a 15.0 Ω resistor that goes to ground. This resistor acts as a current-sense element.
    - **Function:** Controlled by the op amp to regulate the voltage at the source, and hence the current through the LED.
 
 6. **LED and 15.0 Ω Sense Resistor**
 
    - **LED Anode:** Connected to the +5 V rail.
-   - **LED Cathode:** Connected to the common node (junction of BC858 emitter and MOSFET drain).
+   - **LED Cathode:** Connected to the common node (junction of BC857 emitter and MOSFET drain).
    - **Current Path:** +5 V → LED → common node → MOSFET → 15.0 Ω resistor → Ground.
    - **Sensing:** The voltage across the 15.0 Ω resistor is used by the op amp for current regulation.
 
@@ -87,7 +87,7 @@ Purpose: we want the LED to emit a set light level with high accuracy (known) an
 
    - The LM339 comparator monitors the DAC voltage against a reference (from the +5 V supply).
    - Through its open-collector output (with hysteresis via the 200 kΩ resistor), it determines if the operating condition is within the desired range.
-   - The comparator’s output drives the BC858 PNP transistor, which can provide an alternate current path or act as a switch to either enable or limit the LED current based on threshold conditions.
+   - The comparator’s output drives the BC857 PNP transistor, which can provide an alternate current path or act as a switch to either enable or limit the LED current based on threshold conditions.
 
 4. **Combined Regulation and Protection:**
    - **Current Flow:** The LED current flows from the +5 V rail through the LED, into the common node, through the MOSFET, and finally through the 15.0 Ω resistor to ground.

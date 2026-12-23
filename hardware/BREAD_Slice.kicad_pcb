@@ -3629,7 +3629,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4782,7 +4782,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6286,7 +6286,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6663,7 +6663,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7367,7 +7367,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7969,7 +7969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8271,7 +8271,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8825,7 +8825,7 @@
 				)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at -0.05 2.05 90)
 			(layer "F.Fab")
 			(uuid "02e09d1b-34ee-4544-8560-f2832482003f")
@@ -8862,7 +8862,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8875,7 +8875,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14948,7 +14948,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15425,7 +15425,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19842,7 +19842,7 @@
 				)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at -0.05 2.05 90)
 			(layer "F.Fab")
 			(uuid "e775645c-723d-4993-94fa-2a87315b8b43")
@@ -19879,7 +19879,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19892,7 +19892,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20850,7 +20850,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22807,7 +22807,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25360,7 +25360,7 @@
 				)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at -0.05 2.05 90)
 			(layer "F.Fab")
 			(uuid "e75f7833-39c3-4ebf-a187-ce15f59c36b0")
@@ -25397,7 +25397,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25410,7 +25410,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26719,7 +26719,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27770,7 +27770,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C623706"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28519,7 +28519,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C22416291"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29505,7 +29505,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1974491"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29882,7 +29882,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C151480"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31478,7 +31478,7 @@
 				)
 			)
 		)
-		(property "Value" "BC858BWT1G"
+		(property "Value" "BC857BWT1G"
 			(at -0.05 2.05 90)
 			(layer "F.Fab")
 			(uuid "4eab9775-baba-453f-bb06-f88e1b56fa23")
@@ -31515,7 +31515,7 @@
 				)
 			)
 		)
-		(property "MPN" "BC858BWT1G"
+		(property "MPN" "BC857BWT1G"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31528,7 +31528,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C890253"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
