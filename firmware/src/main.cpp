@@ -1,0 +1,215 @@
+// Slice_LEPD: four LED current sinks and two photodiode inputs.
+//
+// Serial, 115200 baud, one command per line:
+//   SET <1-4> <0-255>  LED channel duty; refused above the cap
+//   AMBIENT <C>        air temperature at the LEDs, -40 to 125; sets the cap
+//   OFF                all LEDs off
+// Every second it prints the state, with the duties as driven and the
+// photodiode inputs in ADC counts:
+//   ST estop:0 cap:200 led:128,0,0,0 pd:312,10
+#include <Arduino.h>
+#include <avr/wdt.h>
+#include <bread_slice_core.h>
+#include <bsc_status_led.h>
+
+#include "led_clock.h"
+#include "led_duty.h"
+
+static const uint8_t CHANNELS = 4;
+static const uint8_t PWM_PIN[CHANNELS] = {6, 9, 10, 11}; // OC0A, OC1A, OC1B, OC2A
+static const uint8_t ESTOP_PIN = 2;
+static const unsigned long PRINT_MS = 1000;
+
+// The board has no temperature sensor. Until AMBIENT says otherwise, assume
+// a warm place.
+static const float DEFAULT_AMBIENT_C = 50.0f;
+
+// Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at
+// run.
+static bsc::EStop estop(ESTOP_PIN, bsc::EStop::NoPullUp);
+static bsc::StatusLed statusLed;
+static LedClock ledClock;
+
+static uint8_t duty[CHANNELS]; // as driven
+static uint8_t cap;
+
+static void drive(uint8_t ch, uint8_t d)
+{
+    duty[ch] = d;
+    switch (ch)
+    {
+    case 0: OCR0A = d; break;
+    case 1: OCR1A = d; break;
+    case 2: OCR1B = d; break;
+    case 3: OCR2A = d; break;
+    }
+}
+
+static void allOff()
+{
+    for (uint8_t ch = 0; ch < CHANNELS; ch++)
+        drive(ch, 0);
+}
+
+static void setAmbient(float c)
+{
+    cap = dutyCap(c);
+    for (uint8_t ch = 0; ch < CHANNELS; ch++)
+        if (duty[ch] > cap)
+            drive(ch, dutyFloor(cap));
+}
+
+// 8-bit phase correct PWM at clk/1 on all three timers: 16 MHz / 510 =
+// 31.4 kHz, which the DAC filters are sized for. A duty of 0 is a steady LOW
+// and 255 a steady HIGH in this mode. From here on millis() and delay() run
+// 32 times too fast: use ledClock.
+static void pwmBegin()
+{
+    allOff();
+    noInterrupts();
+    TCCR0A = _BV(COM0A1) | _BV(WGM00);
+    TCCR0B = _BV(CS00);
+    TCCR1A = _BV(COM1A1) | _BV(COM1B1) | _BV(WGM10);
+    TCCR1B = _BV(CS10);
+    TCCR2A = _BV(COM2A1) | _BV(WGM20);
+    TCCR2B = _BV(CS20);
+    interrupts();
+    ledClock.begin(millis());
+}
+
+static void onEstop(bsc::EStop::Event e)
+{
+    // Nothing comes back on release until a new SET.
+    if (e == bsc::EStop::Pressed)
+        allOff();
+}
+
+static void handleLine(char *line)
+{
+    char *arg[3];
+    uint8_t n = 0;
+    for (char *t = strtok(line, " "); t; t = strtok(nullptr, " "))
+    {
+        if (n == 3)
+        {
+            Serial.println(F("ERR: too many arguments"));
+            return;
+        }
+        arg[n++] = t;
+    }
+    long ch, d;
+    float c;
+    if (n == 3 && !strcmp(arg[0], "SET") && bsc::parseLong(arg[1], 1, CHANNELS, &ch) &&
+        bsc::parseLong(arg[2], 0, 255, &d))
+    {
+        if (d && estop.asserted())
+            Serial.println(F("ERR: ESTOP"));
+        else if (d > cap)
+            Serial.println(F("ERR: above the cap"));
+        else
+        {
+            drive(ch - 1, dutyFloor(d));
+            Serial.print(F("OK: duty "));
+            Serial.println(duty[ch - 1]);
+        }
+    }
+    else if (n == 2 && !strcmp(arg[0], "AMBIENT") && bsc::parseFloat(arg[1], -40, 125, &c))
+    {
+        setAmbient(c);
+        Serial.print(F("OK: cap "));
+        Serial.println(cap);
+    }
+    else if (n == 1 && !strcmp(arg[0], "OFF"))
+    {
+        allOff();
+        Serial.println(F("OK: off"));
+    }
+    else if (n)
+        Serial.println(F("ERR: SET <1-4> <0-255> | AMBIENT <C> | OFF"));
+}
+
+// At most one line per loop pass.
+static void pollSerial()
+{
+    static char line[24];
+    static uint8_t n = 0; // stops at sizeof line, which marks a line too long
+    while (Serial.available())
+    {
+        const char c = Serial.read();
+        if (c == '\r')
+            continue;
+        if (c != '\n')
+        {
+            if (n < sizeof line)
+                line[n++] = c;
+            continue;
+        }
+        const bool fits = n < sizeof line;
+        if (fits)
+            line[n] = '\0';
+        n = 0;
+        if (fits)
+            handleLine(line);
+        else
+            Serial.println(F("ERR: line too long"));
+        return;
+    }
+}
+
+// At most 58 characters, so it fits the empty transmit buffer.
+static void printState()
+{
+    Serial.print(F("ST estop:"));
+    Serial.print(estop.asserted() ? 1 : 0);
+    Serial.print(F(" cap:"));
+    Serial.print(cap);
+    Serial.print(F(" led:"));
+    for (uint8_t ch = 0; ch < CHANNELS; ch++)
+    {
+        Serial.print(duty[ch]);
+        if (ch < CHANNELS - 1)
+            Serial.print(',');
+    }
+    Serial.print(F(" pd:"));
+    Serial.print(analogRead(A0));
+    Serial.print(',');
+    Serial.println(analogRead(A1));
+}
+
+void setup()
+{
+    wdt_disable();
+    for (uint8_t ch = 0; ch < CHANNELS; ch++)
+    {
+        digitalWrite(PWM_PIN[ch], LOW);
+        pinMode(PWM_PIN[ch], OUTPUT);
+    }
+    setAmbient(DEFAULT_AMBIENT_C);
+    estop.begin();
+    statusLed.begin();
+    statusLed.set(bsc::StatusLed::Boot);
+    Serial.begin(115200);
+    bsc::bootWait(estop, 1000, onEstop); // on the core's clock, so before the PWM
+    pwmBegin();
+    wdt_enable(WDTO_1S);
+}
+
+void loop()
+{
+    wdt_reset();
+    const uint32_t now = ledClock.update(millis());
+    onEstop(estop.poll(now));
+    statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
+
+    // One line per pass, once the last has gone out, so printing never waits.
+    if (Serial.availableForWrite() < SERIAL_TX_BUFFER_SIZE - 1)
+        return;
+    static uint32_t lastPrint = 0;
+    if (now - lastPrint >= PRINT_MS)
+    {
+        lastPrint = now;
+        printState();
+    }
+    else
+        pollSerial();
+}

@@ -1,0 +1,130 @@
+// The firmware: PWM setup, the serial commands, the cap and the e-stop.
+#include <Arduino.h>
+#include "check.h"
+
+// The timer registers, with the ATmega328P's bit numbers.
+uint8_t TCCR0A, TCCR0B, TCCR1A, TCCR1B, TCCR2A, TCCR2B, OCR0A = 77, OCR2A = 77;
+uint16_t OCR1A = 77, OCR1B = 77;
+enum { WGM00 = 0, COM0A1 = 7, CS00 = 0, WGM10 = 0, COM1A1 = 7, COM1B1 = 5, CS10 = 0, WGM20 = 0, COM2A1 = 7, CS20 = 0 };
+
+#include "../../src/main.cpp"
+
+static bool leds(int a, int b, int c, int d) { return OCR0A == a && OCR1A == b && OCR1B == c && OCR2A == d; }
+// Real milliseconds: the core's clock runs 8192 / 255 times faster.
+static void run(int ms)
+{
+    static double core = 0;
+    while (ms--)
+    {
+        core += 8192.0 / 255;
+        const unsigned long whole = (unsigned long)core;
+        core -= whole;
+        hostMs += whole;
+        loop();
+    }
+}
+static std::string send(const char *s)
+{
+    Serial.out.clear();
+    Serial.in += s;
+    Serial.in += "\n";
+    run(2); // one pass may print the state
+    const size_t at = Serial.out.find("OK"), err = Serial.out.find("ERR");
+    return at != std::string::npos ? Serial.out.substr(at) : err != std::string::npos ? Serial.out.substr(err) : "";
+}
+
+int main()
+{
+    // Held at power-up.
+    hostLevel[2] = LOW;
+    hostMsStep = 1;
+    setup();
+    hostMsStep = 0;
+    CHECK(hostMode[2] == INPUT);
+    for (int p : {6, 9, 10, 11})
+        CHECK(hostMode[p] == OUTPUT && hostLevel[p] == LOW);
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(TCCR0A == 0x81 && TCCR0B == 0x01); // phase correct, clk/1, non-inverting
+    CHECK(TCCR1A == 0xA1 && TCCR1B == 0x01);
+    CHECK(TCCR2A == 0x81 && TCCR2B == 0x01);
+    CHECK(hostWdtOn);
+    CHECK(send("SET 1 100") == "ERR: ESTOP\r\n");
+    CHECK(send("SET 1 0") == "OK: duty 0\r\n");
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(bsc_host_led_frame[1] == 50 && bsc_host_led_frame[0] == 0);
+
+    hostLevel[2] = HIGH;
+    run(20);
+    CHECK(send("SET 1 100") == "ERR: ESTOP\r\n"); // inside the 25 ms release debounce
+    run(20);
+    CHECK(bsc_host_led_frame[1] == 0 && bsc_host_led_frame[0] == 25);
+
+    // Each channel on its own output.
+    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    CHECK(leds(100, 0, 0, 0));
+    send("SET 2 110");
+    send("SET 3 120");
+    send("SET 4 130");
+    CHECK(leds(100, 110, 120, 130));
+
+    // Low duty is off, and the cap holds at the 50 °C assumed at boot.
+    CHECK(send("SET 1 8") == "OK: duty 0\r\n");
+    CHECK(leds(0, 110, 120, 130));
+    CHECK(send("SET 1 201")[0] == 'E');
+    CHECK(send("SET 1 200") == "OK: duty 200\r\n");
+    CHECK(send("AMBIENT 25") == "OK: cap 255\r\n");
+    CHECK(send("SET 1 255") == "OK: duty 255\r\n");
+
+    // Warmer: channels above the new cap come down to it.
+    send("AMBIENT 70");
+    CHECK(leds(cap, 102, 102, 102) && cap == 102);
+    CHECK(send("AMBIENT 85") == "OK: cap 0\r\n");
+    CHECK(leds(0, 0, 0, 0));
+    send("AMBIENT 25");
+    CHECK(leds(0, 0, 0, 0)); // and nothing comes back by itself
+
+    // Anything else is refused and changes nothing.
+    send("SET 2 50");
+    for (const char *bad : {"SET 5 10", "SET 0 10", "SET 1 256", "SET 1 -1", "SET 1 1x", "SET 1", "SET 1 2 3", "AMBIENT nan",
+                            "AMBIENT 200", "AMBIENT", "OFF now", "set 1 10", "SET 1 00000000000000000000000010"})
+        CHECK(send(bad)[0] == 'E');
+    CHECK(leds(0, 50, 0, 0) && cap == 255);
+
+    // One LOW sample turns every LED off, and release does not turn them on.
+    send("SET 4 60");
+    hostLevel[2] = LOW;
+    run(1);
+    CHECK(leds(0, 0, 0, 0));
+    hostLevel[2] = HIGH;
+    run(100);
+    CHECK(leds(0, 0, 0, 0));
+    send("SET 3 60");
+    CHECK(leds(0, 0, 60, 0));
+    send("OFF");
+    CHECK(leds(0, 0, 0, 0));
+
+    // The state, once per real second.
+    hostAnalog[A0] = 312;
+    hostAnalog[A1] = 10;
+    Serial.out.clear();
+    run(5000);
+    int lines = 0;
+    for (char c : Serial.out)
+        lines += c == '\n';
+    CHECK(lines == 5);
+    CHECK(Serial.out.find("ST estop:0 cap:255 led:0,0,0,0 pd:312,10\r\n") != std::string::npos);
+    for (int i = 0; i < 4; i++)
+        duty[i] = 255;
+    hostAnalog[A0] = hostAnalog[A1] = 1023;
+    Serial.out.clear();
+    printState();
+    CHECK(Serial.out.size() <= 63);
+
+    // The e-stop is read while the transmit buffer is busy too.
+    send("SET 1 60");
+    Serial.room = 0;
+    hostLevel[2] = LOW;
+    run(1);
+    CHECK(leds(0, 0, 0, 0));
+    return checkReport("test_firmware");
+}

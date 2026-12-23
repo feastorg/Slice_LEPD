@@ -72,17 +72,36 @@ at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
   only: `python3 hardware/sim/check.py` from the repo root, with
   `kicad-cli` and `ngspice` on PATH.
 - Known issues:
-  [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (firmware: LED
-  duty cap, low-duty off, 31 kHz PWM, and the bench checks still owed),
+  [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (the firmware has
+  host tests only and has not run on a board; bench checks still owed),
   [#7](https://github.com/feastorg/Slice_LEPD/issues/7) (core v1
   follow-ups: buck values, TIA feedback dielectric, input parts, 0805
   lands and part numbers).
 
 ## Use
 
-Firmware: none yet (`firmware/` holds a placeholder;
-[#2](https://github.com/feastorg/Slice_LEPD/issues/2) lists what it must
-do). A sketch must read the e-stop (D2 on a Nano) with no internal
-pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
+`make -C test/host` runs its host tests, after `pio pkg install`. It takes one
+command per line on serial, 115200 baud, and does not answer on the slot I2C
+bus yet:
+
+| Command | Does |
+| --- | --- |
+| `SET <1-4> <0-255>` | LED channel duty, linear: 255 is 66.7 mA. Refused above the cap. |
+| `AMBIENT <C>` | The air temperature at the LEDs, which sets the cap. |
+| `OFF` | All LEDs off. |
+
+Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
+as driven, and the two photodiode inputs in ADC counts.
+
+- **Duty cap.** The board has no temperature sensor, so tell it the ambient. It
+  assumes 50 °C after a reset, a cap of 200 (about 52 mA). Full scale is allowed
+  up to 38 °C; above that the cap follows the INL-5AMIR15's derating line,
+  applied to its 160 mW as well as to its current, and above 80 °C the LEDs stay
+  off. Channels above a new cap come down to it.
+- **Low duty.** 1 to 8 (under 3.2 %) is driven as off: there the comparator
+  holds the LED off, but about 1 mA still leaks through it.
+- **PWM.** 31.4 kHz on all four channels, which the DAC filters are sized for.
+- **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
+  `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. The status
+  LED is red during a stop, green otherwise, and blue for the first second.
