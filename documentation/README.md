@@ -11,8 +11,7 @@
   - Molex pico blade: https://www.digikey.ca/en/products/detail/molex/0530480210/242864?s=N4IgTCBcDaIKwGYAMAWAHEsBGJIC6AvkA
 
 - LED driver sense resistor
-  - RS1-RS4: 15.0 Ω 1% 1/2W 1210 (3225 Metric), for example Stackpole RMCF1210FT15R0 (same series
-    as the RMCF1210FT10R0 this design first used)
+  - RS1-RS4: 15.0 Ω 1% 1/2W 1210 (3225 Metric), Fojan FRC1210F15R0TS
   - 15.0 Ω sets full scale to 1.000 V / 15.0 Ω = 66.7 mA (67.5 mA with R9's 13 mV of hysteresis),
     about 137 mW in the INL-5AMIR15 (typical VF 2.03 V) against its 160 mW Pd; 68 mW in the resistor
 

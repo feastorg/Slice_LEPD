@@ -16,8 +16,9 @@ described in [`documentation/README.md`](documentation/README.md).
 
 ## Connections
 
-Six Molex PicoBlade (1.25 mm, 2 pin) sockets on the right-hand edge, top
-to bottom:
+Six Molex PicoBlade headers (53048-0210, 1.25 mm, 2 pin) on the right-hand
+edge, all fitted. Each cable needs a 2-way PicoBlade crimp housing and its
+crimp terminals. Top to bottom:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
@@ -68,6 +69,13 @@ at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
 
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Photometer / SLC_LEPD / G3 r1 11-2026`.
+- Soldered by hand: the Nano (A1), the WS2812B-4020 (D1), the bus socket (J1) and
+  the PicoBlade headers (J2-J7). U2-U6, Q1-Q8 and D8-D15 are also marked `hand`:
+  they have no JLC part number yet.
+- Not fitted: D16, C40 and C41, which would feed the Nano's VIN from +12V. The
+  Nano runs from the buck's +5V.
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records yet. The front end is checked in simulation
   only: `python3 hardware/sim/check.py` from the repo root, with
   `kicad-cli` and `ngspice` on PATH.
@@ -75,8 +83,7 @@ at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
   [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (firmware: LED
   duty cap, low-duty off, 31 kHz PWM, and the bench checks still owed),
   [#7](https://github.com/feastorg/Slice_LEPD/issues/7) (core v1
-  follow-ups: buck values, TIA feedback dielectric, input parts, 0805
-  lands and part numbers).
+  follow-ups: the 0603 parts move to 0805 lands in a later revision).
 
 ## Use
 

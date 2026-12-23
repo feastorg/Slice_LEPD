@@ -7729,7 +7729,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 16V X7R"
+		(property "Value" "100n 50V X7R"
 			(at 260.35 219.71 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7750,7 +7750,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C104K4RACTU?lang=en"
+		(property "Datasheet" ""
 			(at 255.27 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7772,7 +7772,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C104K4RACTU"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 255.27 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 255.27 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7819,7 +7830,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 16V X7R"
+		(property "Value" "100n 50V X7R"
 			(at 273.05 219.71 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7840,7 +7851,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C104K4RACTU?lang=en"
+		(property "Datasheet" ""
 			(at 267.97 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7862,7 +7873,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C104K4RACTU"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 267.97 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 267.97 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7909,7 +7931,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 16V X7R"
+		(property "Value" "100n 50V X7R"
 			(at 285.75 219.71 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7930,7 +7952,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C104K4RACTU?lang=en"
+		(property "Datasheet" ""
 			(at 280.67 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7952,7 +7974,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C104K4RACTU"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 280.67 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 280.67 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -8020,7 +8053,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0805C106K8RACTU?lang=en"
+		(property "Datasheet" ""
 			(at 293.37 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -8042,7 +8075,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C106K8RACTU"
+		(property "MPN" "TCC0805X7R106K160FT"
+			(at 293.37 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C380347"
 			(at 293.37 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -8110,7 +8154,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C106M8PACTU?lang=en"
+		(property "Datasheet" ""
 			(at 115.57 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -8132,7 +8176,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C106M8PACTU"
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 115.57 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 115.57 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -8224,7 +8279,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07430RL"
+		(property "MPN" "0603WAF4300T5E"
+			(at 142.24 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23170"
 			(at 142.24 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8550,6 +8616,28 @@
 				)
 			)
 		)
+		(property "MPN" "DF2S6.8MFS,L3M"
+			(at 257.81 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 257.81 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "54c12c45-dada-40fe-abf9-1480e668c198")
 		)
@@ -8629,8 +8717,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07200KL"
+		(property "MPN" "0603WAF2003T5E"
 			(at 407.67 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25811"
+			(at 407.67 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8720,7 +8819,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
+			(at 384.81 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 384.81 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -8967,7 +9077,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-0715RL"
+		(property "MPN" "FRC1210F15R0TS"
+			(at 466.09 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960857"
 			(at 466.09 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -9036,7 +9157,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lm139.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm339b.pdf"
 			(at 177.8 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -9048,6 +9169,28 @@
 			)
 		)
 		(property "Description" "Quad Differential Comparators, SOIC-14/TSSOP-14"
+			(at 176.53 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM339BIDR"
+			(at 176.53 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 176.53 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9229,7 +9372,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lm139.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm339b.pdf"
 			(at 407.67 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -9241,6 +9384,28 @@
 			)
 		)
 		(property "Description" "Quad Differential Comparators, SOIC-14/TSSOP-14"
+			(at 406.4 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM339BIDR"
+			(at 406.4 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 406.4 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9520,7 +9685,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R8BB224"
+		(property "MPN" "CL10B224KA8NNNC"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 355.6 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -9668,7 +9844,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 375.92 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -9680,6 +9856,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 375.92 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 375.92 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 375.92 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -9769,7 +9967,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss806n-ds-en.pdf"
 			(at 238.76 311.15 0)
 			(hide yes)
 			(show_name no)
@@ -9782,6 +9980,28 @@
 			)
 		)
 		(property "Description" "5.3A Id, 30V Vds, 27mOhm Rds, N-Channel HEXFET Power MOSFET, SOT-23"
+			(at 233.68 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BSS806NH6327XTSA1"
+			(at 233.68 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 233.68 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -9855,7 +10075,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lm139.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm339b.pdf"
 			(at 147.32 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9867,6 +10087,28 @@
 			)
 		)
 		(property "Description" "Quad Differential Comparators, SOIC-14/TSSOP-14"
+			(at 146.05 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM339BIDR"
+			(at 146.05 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 146.05 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10225,7 +10467,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 427.99 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 427.99 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -10328,6 +10581,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273766"
+			(at 332.74 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3e6c14c0-e608-47ac-97a2-07ed17a981ed")
 		)
@@ -10410,7 +10674,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-0715RL"
+		(property "MPN" "FRC1210F15R0TS"
+			(at 236.22 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960857"
 			(at 236.22 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -10478,7 +10753,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10490,6 +10765,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 176.53 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 176.53 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10579,7 +10876,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC857SERIES_BC858SERIES_BC859SERIES_BC860SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541da0e3a1661"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bc856bwt1-d.pdf"
 			(at 233.68 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -10592,6 +10889,28 @@
 			)
 		)
 		(property "Description" "0.1A Ic, 30V Vce, PNP Small Signal Transistor, SOT-323"
+			(at 233.68 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BC858BWT1G"
+			(at 233.68 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 233.68 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -10666,7 +10985,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss806n-ds-en.pdf"
 			(at 468.63 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -10679,6 +10998,28 @@
 			)
 		)
 		(property "Description" "5.3A Id, 30V Vds, 27mOhm Rds, N-Channel HEXFET Power MOSFET, SOT-23"
+			(at 463.55 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BSS806NH6327XTSA1"
+			(at 463.55 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 463.55 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10772,7 +11113,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
+			(at 154.94 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 154.94 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -10864,7 +11216,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 198.12 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 198.12 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -10933,7 +11296,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 406.4 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10945,6 +11308,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 406.4 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 406.4 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 406.4 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11134,6 +11519,28 @@
 				)
 			)
 		)
+		(property "MPN" "DF2S6.8MFS,L3M"
+			(at 487.68 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 487.68 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e787b67b-2aac-4937-815f-05e0b00b42fb")
 		)
@@ -11291,8 +11698,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07200KL"
+		(property "MPN" "0603WAF2003T5E"
 			(at 177.8 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25811"
+			(at 177.8 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11381,8 +11799,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 325.12 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22978"
+			(at 325.12 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11474,7 +11903,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-0715RL"
+		(property "MPN" "FRC1210F15R0TS"
+			(at 236.22 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960857"
 			(at 236.22 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -11564,8 +12004,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 95.25 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22978"
+			(at 95.25 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11654,8 +12105,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 212.09 271.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 212.09 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11823,7 +12285,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 427.99 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 427.99 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -11969,7 +12442,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 406.4 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -11981,6 +12454,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 406.4 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 406.4 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 406.4 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12165,8 +12660,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 217.17 307.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 217.17 307.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12391,7 +12897,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 146.05 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12403,6 +12909,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 146.05 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 146.05 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 146.05 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12510,8 +13038,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 441.96 271.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 441.96 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12578,7 +13117,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21733j.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/21882d.pdf"
 			(at 176.53 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12590,6 +13129,28 @@
 			)
 		)
 		(property "Description" "1MHz, Low-Power Op Amp, DFN-8"
+			(at 176.53 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP6242T-E/SN"
+			(at 176.53 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 176.53 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12699,7 +13260,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07430RL"
+		(property "MPN" "0603WAF4300T5E"
+			(at 372.11 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23170"
 			(at 372.11 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12802,6 +13374,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273766"
+			(at 332.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3335c88d-8f07-4c76-8225-cb593f280fb7")
 		)
@@ -12863,7 +13446,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss806n-ds-en.pdf"
 			(at 468.63 311.15 0)
 			(hide yes)
 			(show_name no)
@@ -12876,6 +13459,28 @@
 			)
 		)
 		(property "Description" "5.3A Id, 30V Vds, 27mOhm Rds, N-Channel HEXFET Power MOSFET, SOT-23"
+			(at 463.55 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BSS806NH6327XTSA1"
+			(at 463.55 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 463.55 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -13046,8 +13651,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 447.04 153.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 447.04 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13191,7 +13807,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C106M8PACTU?lang=en"
+		(property "Datasheet" ""
 			(at 345.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -13213,7 +13829,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C106M8PACTU"
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 345.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 345.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -13457,7 +14084,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R8BB224"
+		(property "MPN" "CL10B224KA8NNNC"
+			(at 355.6 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 355.6 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -13547,8 +14185,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07200KL"
+		(property "MPN" "0603WAF2003T5E"
 			(at 177.8 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25811"
+			(at 177.8 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13619,7 +14268,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC857SERIES_BC858SERIES_BC859SERIES_BC860SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541da0e3a1661"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bc856bwt1-d.pdf"
 			(at 463.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -13632,6 +14281,28 @@
 			)
 		)
 		(property "Description" "0.1A Ic, 30V Vce, PNP Small Signal Transistor, SOT-323"
+			(at 463.55 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BC858BWT1G"
+			(at 463.55 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 463.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -13725,7 +14396,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0764K9L"
+		(property "MPN" "FRC0603F6492TS"
+			(at 142.24 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960807"
 			(at 142.24 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -13815,8 +14497,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 212.09 118.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 212.09 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13907,7 +14600,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07430RL"
+		(property "MPN" "0603WAF4300T5E"
+			(at 142.24 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23170"
 			(at 142.24 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -13979,7 +14683,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC857SERIES_BC858SERIES_BC859SERIES_BC860SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541da0e3a1661"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bc856bwt1-d.pdf"
 			(at 463.55 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -13992,6 +14696,28 @@
 			)
 		)
 		(property "Description" "0.1A Ic, 30V Vce, PNP Small Signal Transistor, SOT-323"
+			(at 463.55 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BC858BWT1G"
+			(at 463.55 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 463.55 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -14087,7 +14813,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-0715RL"
+		(property "MPN" "FRC1210F15R0TS"
+			(at 466.09 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960857"
 			(at 466.09 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -14332,7 +15069,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
+			(at 384.81 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 384.81 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -14422,8 +15170,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07200KL"
+		(property "MPN" "0603WAF2003T5E"
 			(at 407.67 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25811"
+			(at 407.67 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14514,7 +15273,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 198.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 198.12 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14686,6 +15456,28 @@
 				)
 			)
 		)
+		(property "MPN" "DF2S6.8MFS,L3M"
+			(at 487.68 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 487.68 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7c58a29a-53d9-4eb7-b349-1107f5d96c84")
 		)
@@ -14770,6 +15562,28 @@
 				)
 			)
 		)
+		(property "MPN" "DF2S6.8MFS,L3M"
+			(at 257.81 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 257.81 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "88e68269-7942-47e1-9e1b-c9ac3334a564")
 		)
@@ -14827,7 +15641,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C106M8PACTU?lang=en"
+		(property "Datasheet" ""
 			(at 345.44 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -14849,7 +15663,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C106M8PACTU"
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 345.44 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 345.44 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -14940,7 +15765,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0764K9L"
+		(property "MPN" "FRC0603F6492TS"
+			(at 372.11 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960807"
 			(at 372.11 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -15108,7 +15944,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB103"
+		(property "MPN" "0603B103K500NT"
+			(at 154.94 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 154.94 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -15177,7 +16024,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lm139.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm339b.pdf"
 			(at 177.8 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -15189,6 +16036,28 @@
 			)
 		)
 		(property "Description" "Quad Differential Comparators, SOIC-14/TSSOP-14"
+			(at 176.53 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM339BIDR"
+			(at 176.53 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 176.53 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -15314,8 +16183,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 441.96 118.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 441.96 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15382,7 +16262,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C106M8PACTU?lang=en"
+		(property "Datasheet" ""
 			(at 115.57 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -15404,7 +16284,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C106M8PACTU"
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 115.57 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 115.57 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -15571,7 +16462,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R8BB224"
+		(property "MPN" "CL10B224KA8NNNC"
+			(at 125.73 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 125.73 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -15661,8 +16563,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 325.12 132.08 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22978"
+			(at 325.12 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15751,8 +16664,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 95.25 285.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22978"
+			(at 95.25 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15841,7 +16765,18 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R8BB224"
+		(property "MPN" "CL10B224KA8NNNC"
+			(at 125.73 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 125.73 300.99 0)
 			(hide yes)
 			(show_name no)
@@ -16068,7 +17003,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss806n-ds-en.pdf"
 			(at 238.76 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -16081,6 +17016,28 @@
 			)
 		)
 		(property "Description" "5.3A Id, 30V Vds, 27mOhm Rds, N-Channel HEXFET Power MOSFET, SOT-23"
+			(at 233.68 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BSS806NH6327XTSA1"
+			(at 233.68 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -16186,6 +17143,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273766"
+			(at 102.87 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ad4b6d68-364d-4e5a-9beb-602fcd96262c")
 		)
@@ -16278,6 +17246,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273766"
+			(at 102.87 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3260b019-35de-4186-ac22-212aeca6ba1f")
 		)
@@ -16359,7 +17338,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07430RL"
+		(property "MPN" "0603WAF4300T5E"
+			(at 372.11 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23170"
 			(at 372.11 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16526,8 +17516,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 447.04 307.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 447.04 307.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16617,7 +17618,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0764K9L"
+		(property "MPN" "FRC0603F6492TS"
+			(at 142.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960807"
 			(at 142.24 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -16686,7 +17698,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lm139.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm339b.pdf"
 			(at 407.67 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -16698,6 +17710,28 @@
 			)
 		)
 		(property "Description" "Quad Differential Comparators, SOIC-14/TSSOP-14"
+			(at 406.4 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LM339BIDR"
+			(at 406.4 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 406.4 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -16824,7 +17858,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0764K9L"
+		(property "MPN" "FRC0603F6492TS"
+			(at 372.11 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2960807"
 			(at 372.11 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -16914,8 +17959,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 217.17 153.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 217.17 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16986,7 +18042,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC857SERIES_BC858SERIES_BC859SERIES_BC860SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541da0e3a1661"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bc856bwt1-d.pdf"
 			(at 233.68 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -16999,6 +18055,28 @@
 			)
 		)
 		(property "Description" "0.1A Ic, 30V Vce, PNP Small Signal Transistor, SOT-323"
+			(at 233.68 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BC858BWT1G"
+			(at 233.68 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 233.68 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -17230,8 +18308,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 172.72 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 172.72 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17298,7 +18387,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C222J5GACTU?lang=en"
+		(property "Datasheet" ""
 			(at 179.07 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -17320,7 +18409,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C222J5GACTU"
+		(property "MPN" "0603CG222J500NT"
+			(at 179.07 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2991172"
 			(at 179.07 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -17472,8 +18572,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 172.72 321.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 172.72 321.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17540,7 +18651,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C222J5GACTU?lang=en"
+		(property "Datasheet" ""
 			(at 179.07 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -17562,7 +18673,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C222J5GACTU"
+		(property "MPN" "0603CG222J500NT"
+			(at 179.07 316.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2991172"
 			(at 179.07 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -17714,8 +18836,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 402.59 167.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 402.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17782,7 +18915,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C222J5GACTU?lang=en"
+		(property "Datasheet" ""
 			(at 408.94 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -17804,7 +18937,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C222J5GACTU"
+		(property "MPN" "0603CG222J500NT"
+			(at 408.94 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2991172"
 			(at 408.94 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -17956,8 +19100,19 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 402.59 321.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 402.59 321.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18024,7 +19179,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C0603C222J5GACTU?lang=en"
+		(property "Datasheet" ""
 			(at 408.94 316.23 0)
 			(hide yes)
 			(show_name no)
@@ -18046,7 +19201,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C222J5GACTU"
+		(property "MPN" "0603CG222J500NT"
+			(at 408.94 316.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2991172"
 			(at 408.94 316.23 0)
 			(hide yes)
 			(show_name no)
