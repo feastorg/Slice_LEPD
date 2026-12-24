@@ -126,5 +126,39 @@ int main()
     hostLevel[2] = LOW;
     run(1);
     CHECK(leds(0, 0, 0, 0));
+
+    // 62 bytes waiting are safe. 63 fill the buffer, so bytes may be lost: the
+    // LEDs go off and nothing in hand or waiting is used.
+    Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+    hostLevel[2] = HIGH;
+    run(30);
+    send("AMBIENT 50");
+    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    Serial.in = std::string(61, ' ') + "\n";
+    run(2);
+    CHECK(leds(100, 0, 0, 0));
+    Serial.in = "SET 2 1"; // half a line in hand
+    run(2);
+    Serial.out.clear();
+    Serial.in = "SET 1 150\nAMBIENT 5\n" + std::string(43, '\n');
+    Serial.room = 0; // and it is seen while commands wait for a line to go out
+    run(1);
+    Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(Serial.out.find("ERR: OVERRUN") != std::string::npos);
+    CHECK(Serial.in.empty());
+    // Nothing is taken until the line has been idle for 100 ms.
+    Serial.out.clear();
+    for (int i = 0; i < 5; i++)
+    {
+        Serial.in = "SET 1 150\nAMBIENT 5\n";
+        run(95);
+    }
+    CHECK(leds(0, 0, 0, 0) && cap == 200);
+    CHECK(Serial.out.find("OK") == std::string::npos);
+    run(10);
+    CHECK(send("50")[0] == 'E'); // the rest of the half line
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
     return checkReport("test_firmware");
 }

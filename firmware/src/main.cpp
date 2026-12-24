@@ -19,6 +19,7 @@ static const uint8_t CHANNELS = 4;
 static const uint8_t PWM_PIN[CHANNELS] = {6, 9, 10, 11}; // OC0A, OC1A, OC1B, OC2A
 static const uint8_t ESTOP_PIN = 2;
 static const unsigned long PRINT_MS = 1000;
+static const unsigned long RX_IDLE_MS = 100;
 
 // The board has no temperature sensor. Until AMBIENT says otherwise, assume
 // a warm place.
@@ -128,11 +129,40 @@ static void handleLine(char *line)
         Serial.println(F("ERR: SET <1-4> <0-255> | AMBIENT <C> | OFF"));
 }
 
+static char line[24];
+static uint8_t lineLen = 0;    // stops at sizeof line, which marks a line too long
+static bool rxOverrun = false; // dropping input until the line is idle
+
+// A full receive buffer may have lost bytes, and what is left can join up into
+// a command that was never sent: a higher duty, or a lower ambient, which
+// raises the cap. So nothing from before the line has been idle for RX_IDLE_MS
+// is used. The lost bytes may have been an OFF, so the LEDs go off. The core
+// gives no sign of a loss, but the buffer stays full until it is read, so this
+// runs every pass, whatever else holds commands back.
+static void pollOverrun(uint32_t now)
+{
+    static uint32_t lastRx = 0;
+    if (!rxOverrun)
+    {
+        if (Serial.available() < SERIAL_RX_BUFFER_SIZE - 1)
+            return;
+        rxOverrun = true;
+        lineLen = 0;
+        allOff();
+        Serial.println(F("ERR: OVERRUN, LEDs off"));
+    }
+    while (Serial.available())
+    {
+        Serial.read();
+        lastRx = now;
+    }
+    if (now - lastRx >= RX_IDLE_MS)
+        rxOverrun = false;
+}
+
 // At most one line per loop pass.
 static void pollSerial()
 {
-    static char line[24];
-    static uint8_t n = 0; // stops at sizeof line, which marks a line too long
     while (Serial.available())
     {
         const char c = Serial.read();
@@ -140,14 +170,14 @@ static void pollSerial()
             continue;
         if (c != '\n')
         {
-            if (n < sizeof line)
-                line[n++] = c;
+            if (lineLen < sizeof line)
+                line[lineLen++] = c;
             continue;
         }
-        const bool fits = n < sizeof line;
+        const bool fits = lineLen < sizeof line;
         if (fits)
-            line[n] = '\0';
-        n = 0;
+            line[lineLen] = '\0';
+        lineLen = 0;
         if (fits)
             handleLine(line);
         else
@@ -200,6 +230,7 @@ void loop()
     const uint32_t now = ledClock.update(millis());
     onEstop(estop.poll(now));
     statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
+    pollOverrun(now);
 
     // One line per pass, once the last has gone out, so printing never waits.
     if (Serial.availableForWrite() < SERIAL_TX_BUFFER_SIZE - 1)
@@ -210,6 +241,6 @@ void loop()
         lastPrint = now;
         printState();
     }
-    else
+    else if (!rxOverrun)
         pollSerial();
 }

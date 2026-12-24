@@ -98,6 +98,14 @@ bus yet:
 | `AMBIENT <C>` | The air temperature at the LEDs, which sets the cap. |
 | `OFF` | All LEDs off. |
 
+Wait for each reply before the next command, otherwise bytes are lost: the
+receive buffer holds 63, and the sketch takes no command while it prints. When
+the buffer has been full, the sketch turns the LEDs off, prints
+`ERR: OVERRUN, LEDs off`, and drops everything it receives until the line has
+been idle for 100 ms. It does that because the lost bytes may have been an `OFF`,
+and what is left can join up into a duty or an ambient that was never sent. Send
+`AMBIENT` and the duties again after one.
+
 Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
 as driven, and the two photodiode inputs in ADC counts.
 
