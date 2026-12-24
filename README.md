@@ -1,8 +1,9 @@
 # LED-Photodiode Photometer (LEPD)
 
-LEPD measures optical density: it drives up to four LEDs at a set
-constant current and reads two photodiodes through transimpedance
-amplifiers. Each LED channel turns a filtered Nano PWM signal into a
+LEPD measures the light a sample scatters: it drives up to four LEDs at a
+set constant current and reads two photodiodes through transimpedance
+amplifiers. Its values suit a photodiode beside the beam, not one that looks
+straight into the LED: see [Range](#range). Each LED channel turns a filtered Nano PWM signal into a
 current set point for a BSS806 MOSFET with a 15.0 Ω sense resistor
 (MCP6242 loop, LM339 comparator and BC857 bypass); each photodiode feeds
 a TIA into a Nano analog input. The parts it was drawn for are the
@@ -42,15 +43,45 @@ to bottom:
 Wired this way, light raises the TIA output from 49 mV by 1.5 V per µA of
 photocurrent; A0 (J6) and A1 (J7) reach 5 V at about 3.3 µA. A photodiode
 fitted the other way round drives the output to the bottom rail (about 12 mV).
+Swapping an LED's plug with a photodiode's does no damage. A reversed LED sees 5 V,
+which is the INL-5AMIR15's limit.
 
-**An unplugged photodiode looks like a very dense sample.** With J6 or J7 open no
+**An unplugged photodiode looks like a clear sample.** With J6 or J7 open no
 current flows, so the output stays at its dark level of about 49 mV, as it does when
-no light gets through. That is 10 counts at 5.0 V, and 8 to 13 with the tolerances
+nothing scatters light. That is 10 counts at 5.0 V, and 8 to 13 with the tolerances
 or on USB power. The sketch cannot tell the two apart. Before a measurement, put a
-clear sample in place, turn on the LED that lights the photodiode, and check that
-its `pd` value (the first is J6, the second J7) rises well above that. If it does
-not, check both the LED and the photodiode plugs. Do the check again if a reading
-falls below about 15.
+cloudy sample or a piece of white paper in place, turn on the LED that lights the
+photodiode, and check that its `pd` value (the first is J6, the second J7) rises
+well above that. If it does not, check both the LED and the photodiode plugs. Do the
+check again if a reading falls below about 15.
+
+### Range
+
+Full scale is 3.3 µA, which for an SFH 213 FA is about 37 µW/cm² (90 µA at
+1 mW/cm², typical). **A `pd` of 1023 means saturated, and so does anything from
+about 1000 up:** the amplifier's own 5 V can sit a little under the Nano's. Lower
+the duty or move the photodiode until the reading is well below that.
+
+An INL-5AMIR15 shining straight at the photodiode saturates it at every duty
+(12 mW/sr at 20 mA, typical, and in proportion to the current): nearer than 6 cm at
+the lowest duty, 9, and nearer than 33 cm at full scale. So a transmission
+measurement through a vial reads a constant 1023. Scattered light, seen from the
+side, is what the values suit.
+
+As an option for transmission, R45 and R46 can go from 1.5 MΩ to 15 kΩ (1 %, 0603):
+full scale becomes 330 µA, and the bandwidth rises from 10.6 Hz to about 160 Hz,
+which lets lamp flicker through.
+
+### Taking a reading
+
+- **Shade the sample** from room light. The filter reduces lamp flicker at 120 Hz
+  only about 14 times, and each `pd` value is a single sample.
+- **Subtract the dark value.** Read `pd` with the LEDs off, and take it from the
+  reading with the LED on.
+- **Wait 100 ms after a `SET`** before you use a value. The first `ST` line after it
+  can be too early: use the second.
+- **Do not measure on USB power alone.** The analog supply then drops to about
+  3.8 V, so the output saturates early and the reading stops short of 1023.
 
 ### LED outputs (J2-J5)
 
@@ -60,6 +91,15 @@ comparator hysteresis), 0.27 A for all four. The INL-5AMIR15's absolute maximum 
 67.5 mA is within the curve up to about 50 °C ambient. Its typical forward-voltage curve
 (1.26 V at 10 mA, 1.47 V at 20 mA, about 2.15 V at 80 mA, 2.29 V at 100 mA) gives about 2.03 V
 at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
+
+**Insulate both LED leads.** Pin 2 is +5V at all times. If the cathode wire (pin 1)
+touches ground, the LED sits straight across +5V, at about 1 A by my estimate, and
+burns. Neither `OFF` nor the e-stop can stop that: they act on the current sink,
+which the short goes around.
+
+An LED with a forward voltage up to about 3.8 V still gets the full 66.7 mA. The
+duty cap in the firmware is worked out for the INL-5AMIR15 only. For another LED,
+check its own current and temperature limits.
 
 ## Nano pin map
 
@@ -98,6 +138,14 @@ at 67.5 mA: 137 mW in the LED, and about 2.0 V across Q2 at full scale.
   follow-ups: the 0603 parts move to 0805 lands in a later revision).
 
 ## Use
+
+### USB and an unpowered Loaf
+
+With the Loaf unpowered, do not plug USB into the Nano. Its 5 V reaches the +5V rail and, through
+the upper switch in U1 (AP63205), the bus +12V at about 4 V. The USB port then feeds every Slice on
+the Loaf. Power the Loaf first, or take this Slice off it.
+
+### Firmware
 
 Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 `make -C test/host` runs its host tests, after `pio pkg install`. It takes one

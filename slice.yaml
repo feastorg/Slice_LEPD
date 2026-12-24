@@ -2,7 +2,7 @@
 schema_version: '2.2'
 id: slice-lepd
 name: LED-Photodiode Photometer
-summary: LED-photodiode optical density / photometer slice with constant-current LED driver and transimpedance
+summary: LED-photodiode photometer slice for scattered light, with constant-current LED driver and transimpedance
   amplifier.
 category: sensing
 status: development
