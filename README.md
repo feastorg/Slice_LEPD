@@ -180,7 +180,8 @@ as driven, and the two photodiode inputs in ADC counts.
 - **PWM.** 31.4 kHz on all four channels, which the DAC filters are sized for.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. A line begun
-  before the release does not count: it answers `ERR: STALE, send it again`. The firmware
+  before the release does not count: it answers `ERR: STALE, send it again`. Only an
+  `OFF` always counts, however old it is; a `SET <1-4> 0` does not. The firmware
   is the only thing that turns the LEDs off: the board has no hardware cut, and a stop
   shorter than a loop pass, up to about 1.5 ms, can be missed. The status
   LED is red during a stop, green otherwise, and blue for the first second.

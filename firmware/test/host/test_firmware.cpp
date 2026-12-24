@@ -194,6 +194,57 @@ int main()
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
             CHECK(send("SET 1 100") == "OK: duty 100\r\n");
         }
+    // Of these lines an OFF still counts. No other one does anything, a SET to 0
+    // included.
+    struct { const char *before, *after, *reply; bool all, first; } offs[] = {
+        {"OF", "F\n", "OK: off", true, true}, {"OFF", "\n", "OK: off", true, true}, {"", "OFF\n", "OK: off", true, true},
+        {"SET 1 ", "0\n", "ERR: STALE", false, false}, {"SET 1 0", "\n", "ERR: STALE", false, false}, {"SET 1", " 5\n", "ERR: STALE", false, false},
+        {"SET 1 0", "0 7\n", "ERR: too many", false, false}, {"SET 1 0", " 7\n", "ERR: too many", false, false},
+        {"OFF ", "SET 1 0\n", "ERR: too many", false, false}, {"OFF", " 1\n", "ERR: STALE", false, false},
+        {"SET 5 ", "0\n", "ERR: STALE", false, false}, {"SET 1 1", "0\n", "ERR: STALE", false, false},
+        {"AMB", "IENT 5\n", "ERR: STALE", false, false},
+        {"OFF                                             ", "\n", "ERR: STALE", false, false}};
+    for (int unread = 0; unread < 2; unread++)
+        for (const auto &l : offs)
+        {
+            send("OFF");
+            const uint8_t was = cap;
+            Serial.in = "";
+            Serial.room = unread ? 0 : SERIAL_TX_BUFFER_SIZE - 1;
+            Serial.in = l.before;
+            run(2);
+            hostLevel[2] = LOW;
+            run(50);
+            hostLevel[2] = HIGH;
+            run(20);
+            if (!*l.before)
+                Serial.in = "O"; // unread when the release is seen
+            run(30);
+            drive(0, 100); // as if something newer lit them, to see what the line does
+            drive(1, 100);
+            Serial.out.clear();
+            Serial.in += *l.before ? l.after : "FF\n";
+            Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+            run(2);
+            CHECK(leds(l.first ? 0 : 100, l.all ? 0 : 100, 0, 0) && cap == was);
+            CHECK(Serial.out.find(l.reply) != std::string::npos);
+        }
+
+    // A stop that ends while bytes are still being dropped does not make the
+    // first line after them an old one.
+    Serial.in = std::string(63, 'x');
+    hostLevel[2] = LOW;
+    run(50);
+    hostLevel[2] = HIGH;
+    for (int i = 0; i < 60; i++)
+    {
+        Serial.in += "SET 1 100\n";
+        run(1);
+    }
+    run(150);
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+
     CHECK(send("SET 1 50 7")[0] == 'E');
     Serial.out.clear();
     Serial.in = std::string("SET 1 50\0\n", 10); // a zero byte does not end a line
