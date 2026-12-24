@@ -131,6 +131,10 @@ check its own current and temperature limits.
 - Soldered by hand: the Nano (A1), the WS2812B-4020 (D1), the bus socket (J1) and
   the PicoBlade headers (J2-J7), and the TLV9142 (U6). JLC does stock U6:
   it had 131 of the TLV9142IDR (C46377300) on 2026-12-23.
+- J2 to J7 have a wider pad and hole than KiCad's footprint: 0.95 × 1.3 mm with a
+  0.55 mm hole, for JLC's 0.18 mm minimum copper ring. Do not update them from the
+  library. Try one header in the bare board before soldering: I have not seen Molex's
+  drawing, so the pin's size is not confirmed.
 - Not fitted: D16, C40 and C41, which would feed the Nano's VIN from +12V. The
   Nano runs from the buck's +5V.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
