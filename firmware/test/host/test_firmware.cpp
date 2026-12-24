@@ -60,7 +60,7 @@ int main()
     CHECK(bsc_host_led_frame[1] == 0 && bsc_host_led_frame[0] == 25);
 
     // Each channel on its own output.
-    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
     CHECK(leds(100, 0, 0, 0));
     send("SET 2 110");
     send("SET 3 120");
@@ -68,12 +68,12 @@ int main()
     CHECK(leds(100, 110, 120, 130));
 
     // Low duty is off, and the cap holds at the 50 °C assumed at boot.
-    CHECK(send("SET 1 8") == "OK: duty 0\r\n");
+    CHECK(send("SET 1 10") == "OK: duty 0\r\n");
     CHECK(leds(0, 110, 120, 130));
     CHECK(send("SET 1 201")[0] == 'E');
-    CHECK(send("SET 1 200") == "OK: duty 200\r\n");
+    CHECK(send("SET 1 200") == "OK: duty 200, wait until pd is steady\r\n");
     CHECK(send("AMBIENT 25") == "OK: cap 255\r\n");
-    CHECK(send("SET 1 255") == "OK: duty 255\r\n");
+    CHECK(send("SET 1 255") == "OK: duty 255, wait until pd is steady\r\n");
 
     // Warmer: channels above the new cap come down to it.
     send("AMBIENT 70");
@@ -134,7 +134,7 @@ int main()
     run(30);
     send("AMBIENT 25");
     CHECK(cap == 255);
-    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
     Serial.in = std::string(61, ' ') + "\n";
     run(2);
     CHECK(leds(100, 0, 0, 0));
@@ -160,7 +160,7 @@ int main()
     run(10);
     CHECK(send("50")[0] == 'E'); // the rest of the half line
     CHECK(leds(0, 0, 0, 0));
-    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
 
     // A warmer ambient than the default keeps its lower cap.
     send("AMBIENT 70");
@@ -192,7 +192,7 @@ int main()
             run(3);
             CHECK(leds(0, 0, 0, 0));
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
-            CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+            CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
         }
     // Of these lines an OFF still counts. No other one does anything, a SET to 0
     // included.
@@ -243,7 +243,7 @@ int main()
     }
     run(150);
     CHECK(leds(0, 0, 0, 0));
-    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+    CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
 
     CHECK(send("SET 1 50 7")[0] == 'E');
     Serial.out.clear();

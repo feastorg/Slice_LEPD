@@ -1,11 +1,13 @@
-// The LED channels' duty rules, in counts of the 8-bit PWM: the drive is
-// linear, 66.7 mA at 255 (67.5 mA with the comparator's hysteresis).
+// The LED channels' duty rules, in counts of the 8-bit PWM. While an LED is on
+// its current is 66.4 mA x duty / 255 + 1.1 mA, 67.5 mA at 255: the 1.1 mA come
+// from the comparator's hysteresis resistor.
 #pragma once
 #include <stdint.h>
 
-// Below 3.2 % the comparator holds the LED off through the PNP bypass, which
-// still leaves it about 1 mA: such a duty is off.
-static const uint8_t DUTY_MIN = 9; // 3.5 %; 8 is 3.1 %
+// The comparator holds the LED off below 3.2 %, or 32.9 mV. Its offset, up to
+// 5.5 mV, and the 1 % resistors can move that to 39.1 mV. 11 counts give at least
+// 42 mV, 10 may give 38: a duty below 11 could stay dark, so it is off.
+static const uint8_t DUTY_MIN = 11;
 
 inline uint8_t dutyFloor(uint8_t duty)
 {

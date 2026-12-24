@@ -6,9 +6,12 @@
 
 int main()
 {
-    CHECK(DUTY_MIN / 255.0 >= 0.032 && (DUTY_MIN - 1) / 255.0 < 0.032);
-    CHECK(dutyFloor(0) == 0 && dutyFloor(8) == 0);
-    CHECK(dutyFloor(9) == 9 && dutyFloor(255) == 255);
+    // The lowest duty lights the LED on every board: 5 V x duty through R1, R3 (1 %) and
+    // R9 against 5 V x 430 / 65.33k (1 %) plus the LM339B's 5.5 mV (SLCS006Z, 6.7).
+    const double lowest = 0.9967 * (1 - 0.016), highest = 5 * 0.43 / 65.33 * 1.02 + 0.0055;
+    CHECK(lowest * DUTY_MIN / 255 > highest && lowest * (DUTY_MIN - 1) / 255 < highest);
+    CHECK(dutyFloor(0) == 0 && dutyFloor(10) == 0);
+    CHECK(dutyFloor(11) == 11 && dutyFloor(255) == 255);
 
     CHECK(dutyCap(-40) == 255 && dutyCap(25) == 255 && dutyCap(38) == 255);
     CHECK(dutyCap(40) < 255); // full scale is good to about 39 °C
@@ -23,7 +26,7 @@ int main()
     for (double t = -40; t <= 80; t += 0.5)
     {
         const int d = dutyCap(t);
-        const double k = t <= 30 ? 1 : 1 - 0.9 * (t - 30) / 55, i = 67.5 * d / 255;
+        const double k = t <= 30 ? 1 : 1 - 0.9 * (t - 30) / 55, i = d ? 66.4 * d / 255 + 1.1 : 0;
         int s = 0;
         while (I[s + 1] < i)
             s++;
