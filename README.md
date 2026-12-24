@@ -59,13 +59,13 @@ check again if a reading falls below about 15.
 
 Full scale is 3.3 µA, which for an SFH 213 FA is about 37 µW/cm² (90 µA at
 1 mW/cm², typical). **A `pd` of 1023 means saturated, and so does anything from
-about 1000 up:** the amplifier's own 5 V can sit a little under the Nano's. Lower
+about 980 up:** the amplifier's own 5 V can sit a little under the Nano's. Lower
 the duty or move the photodiode until the reading is well below that.
 
 An INL-5AMIR15 shining straight at the photodiode saturates it at every duty
 (12 mW/sr at 20 mA, typical, and in proportion to the current): nearer than 6 cm at
 the lowest duty, 9, and nearer than 33 cm at full scale. So a transmission
-measurement through a vial reads a constant 1023. Scattered light, seen from the
+measurement through a vial stays saturated. Scattered light, seen from the
 side, is what the values suit.
 
 As an option for transmission, R45 and R46 can go from 1.5 MΩ to 15 kΩ (1 %, 0603):
