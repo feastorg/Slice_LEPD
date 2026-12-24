@@ -136,8 +136,9 @@ static bool rxOverrun = false; // dropping input until the line is idle
 // A full receive buffer may have lost bytes, and what is left can join up into
 // a command that was never sent: a higher duty, or a lower ambient, which
 // raises the cap. So nothing from before the line has been idle for RX_IDLE_MS
-// is used. The lost bytes may have been an OFF, so the LEDs go off. The core
-// gives no sign of a loss, but the buffer stays full until it is read, so this
+// is used. The lost bytes may have been an OFF, so the LEDs go off, or a warmer
+// AMBIENT, so the cap goes back to the default's unless it is lower already. The
+// core gives no sign of a loss, but the buffer stays full until it is read, so this
 // runs every pass, whatever else holds commands back.
 static void pollOverrun(uint32_t now)
 {
@@ -149,6 +150,8 @@ static void pollOverrun(uint32_t now)
         rxOverrun = true;
         lineLen = 0;
         allOff();
+        if (cap > dutyCap(DEFAULT_AMBIENT_C))
+            setAmbient(DEFAULT_AMBIENT_C);
         Serial.println(F("ERR: OVERRUN, LEDs off"));
     }
     while (Serial.available())

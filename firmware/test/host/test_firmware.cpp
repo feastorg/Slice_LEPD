@@ -132,7 +132,8 @@ int main()
     Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
     hostLevel[2] = HIGH;
     run(30);
-    send("AMBIENT 50");
+    send("AMBIENT 25");
+    CHECK(cap == 255);
     CHECK(send("SET 1 100") == "OK: duty 100\r\n");
     Serial.in = std::string(61, ' ') + "\n";
     run(2);
@@ -160,5 +161,11 @@ int main()
     CHECK(send("50")[0] == 'E'); // the rest of the half line
     CHECK(leds(0, 0, 0, 0));
     CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+
+    // A warmer ambient than the default keeps its lower cap.
+    send("AMBIENT 70");
+    Serial.in = std::string(63, '\n');
+    run(1);
+    CHECK(cap == 102);
     return checkReport("test_firmware");
 }
