@@ -201,10 +201,14 @@ as driven, and the two photodiode inputs in ADC counts.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. A line begun
   before the release does not count: it answers `ERR: STALE, send it again`. Only an
-  `OFF` always counts, however old it is; a `SET <1-4> 0` does not. The firmware
+  `OFF` always counts, however old it is, and at the end of any line, also behind half a
+  line that was cut: `SET 1 1OFF` turns all LEDs off. A `SET <1-4> 0` does not. The firmware
   is the only thing that turns the LEDs off: the board has no hardware cut, and a stop
   shorter than a loop pass, up to about 1.5 ms, can be missed. The status
   LED is red during a stop, green otherwise, and blue for the first second.
+- **Cut lines.** A line that stops for 5 s before its end is dropped then, with the
+  answer `ERR: line cut, send it again`, so half a `SET` cannot light an LED later. An
+  `OFF` that waits like that counts then.
 - **Watchdog.** A 1 s hardware watchdog resets the Nano if the loop hangs, which
   turns the LEDs off. It works with the "New Bootloader" (optiboot) and with no
   bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before it

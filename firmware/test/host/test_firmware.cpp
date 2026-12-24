@@ -1,6 +1,8 @@
 // The firmware: PWM setup, the serial commands, the cap and the e-stop.
+#include <vector> // before the macros of Arduino.h
 #include <Arduino.h>
 #include "check.h"
+#include "late_byte.h"
 
 // The timer registers, with the ATmega328P's bit numbers.
 uint8_t TCCR0A, TCCR0B, TCCR1A, TCCR1B, TCCR2A, TCCR2B, OCR0A = 77, OCR2A = 77;
@@ -194,6 +196,89 @@ int main()
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
             CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
         }
+    // An OFF counts whatever is before it in its line, a cut one or too much, and a zero
+    // byte does not hide it. With more text behind it, it does nothing.
+    struct { std::string off; bool off_; } ends[] = {
+        {"OFF", true}, {" off \r", true}, {std::string("OFF\0", 4), true}, {"OFF 1", false}, {"OFFF", false}, {"O FF", false}, {"OF", false}, {"OFFS", false}};
+    for (const std::string &cut : {std::string(), std::string("SET 1 1"), std::string("AMBIENT 2"), std::string("O"), std::string("OF"), std::string("OFF "),
+                                   std::string("SET\0", 4), std::string(23, 'x'), std::string(60, '7')})
+        for (const auto &e : ends)
+        {
+            if (cut == "O" && e.off == "OF")
+                continue;
+            send("OFF");
+            send("SET 1 100");
+            send("SET 4 100");
+            Serial.in = cut;
+            run(2);
+            Serial.out.clear();
+            Serial.in += e.off + "\n";
+            run(2);
+            CHECK((Serial.out.find("OK: off\r\n") != std::string::npos) == e.off_ && (Serial.out.find("ERR: ") == std::string::npos) == e.off_);
+            CHECK(e.off_ ? leds(0, 0, 0, 0) : leds(100, 0, 0, 100));
+            CHECK(send("SET 1 90")[0] == 'O' && OCR0A == 90); // the next line is a new one
+        }
+    send("OFF");
+    // Half a line that stops for 5 s is dropped: neither its rest nor a line end runs it.
+    // An OFF in it counts, also with its rest only.
+    struct { const char *half, *rest, *reply; int l1, l4; } cuts[] = {
+        {"SET 1 90", "\n", "ERR: line cut", 100, 100}, {"SET 1 9", "0\n", "ERR: line cut", 100, 100}, {"SET 1", "SET 4 90\n", "ERR: line cut", 100, 90},
+        {"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "SET 4 90\n", "ERR: line cut", 100, 90}, {"OFF", "\n", "OK: off", 0, 0},
+        {"SET 1 1OFF ", "SET 1 90\n", "OK: off", 90, 0}, {"OF", "F\n", "ERR: line cut", 0, 0}};
+    for (const auto &c : cuts)
+    {
+        send("SET 1 100");
+        send("SET 4 100");
+        Serial.in = c.half;
+        run(2);
+        Serial.out.clear();
+        run(4900);
+        CHECK(leds(100, 0, 0, 100) && Serial.out.find("ERR") == std::string::npos);
+        run(200);
+        CHECK(Serial.out.find(c.reply) != std::string::npos); // with nothing behind it
+        if (strstr(c.half, "OFF"))
+            CHECK(leds(0, 0, 0, 0));
+        Serial.in = c.rest;
+        run(5);
+        CHECK(Serial.out.find(c.reply) != std::string::npos && leds(c.l1, 0, 0, c.l4));
+        CHECK((Serial.out.find("ERR") != std::string::npos) == (c.reply[0] == 'E'));
+    }
+    send("OFF");
+    // What is left of an old line does not make the next one old.
+    Serial.in = "SET 1 1";
+    run(2);
+    hostLevel[2] = LOW;
+    run(5);
+    hostLevel[2] = HIGH;
+    run(5000);
+    Serial.in = "SET 1 80\n";
+    run(4);
+    CHECK(leds(80, 0, 0, 0));
+    run(6000);
+    CHECK(send("SET 1 85").substr(0, 11) == "OK: duty 85"); // nor does a pause between two lines
+    CHECK(Serial.out.find("ERR") == std::string::npos);
+    // One typed slowly counts, in real seconds.
+    for (const char *k : {"SET 1", " ", "9", "0", "\n"})
+    {
+        run(4900);
+        Serial.in = k;
+        run(2);
+    }
+    CHECK(leds(90, 0, 0, 0));
+    // A byte that is there when the 5 s end, but waits behind a reply, is not late.
+    Serial.in = "SET 1 9";
+    run(2);
+    Serial.room = 0;
+    run(4990);
+    Serial.in = "5\n";
+    run(100);
+    Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+    run(2);
+    CHECK(leds(95, 0, 0, 0));
+    lateByte::test(run, [] { return OCR0A == 90; }, "SET 1 9", "0\n", "SET 1 90\n", "SET 1 1OFF");
+    lateByte::cuts(run, [] { return std::vector<int>{OCR0A, OCR1A, OCR1B, OCR2A, cap}; }, {"SET 1 100", "SET 4 90", " SET  3  50 ", "AMBIENT 5"});
+    send("OFF");
+
     // Of these lines an OFF still counts. No other one does anything, a SET to 0
     // included.
     struct { const char *before, *after, *reply; bool all, first; } offs[] = {
@@ -203,7 +288,7 @@ int main()
         {"OFF ", "SET 1 0\n", "ERR: too many", false, false}, {"OFF", " 1\n", "ERR: STALE", false, false},
         {"SET 5 ", "0\n", "ERR: STALE", false, false}, {"SET 1 1", "0\n", "ERR: STALE", false, false},
         {"AMB", "IENT 5\n", "ERR: STALE", false, false},
-        {"OFF                                             ", "\n", "ERR: STALE", false, false}};
+        {"OFF                                             ", "\n", "OK: off", true, true}, {"SET 1 5 ", "OFF\n", "OK: off", true, true}};
     for (int unread = 0; unread < 2; unread++)
         for (const auto &l : offs)
         {
@@ -228,6 +313,7 @@ int main()
             run(2);
             CHECK(leds(l.first ? 0 : 100, l.all ? 0 : 100, 0, 0) && cap == was);
             CHECK(Serial.out.find(l.reply) != std::string::npos);
+            CHECK(send("SET 3 90")[0] == 'O'); // the next line is a new one
         }
 
     // A stop that ends while bytes are still being dropped does not make the
