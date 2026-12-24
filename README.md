@@ -41,10 +41,13 @@ photocurrent; A0 (J6) and A1 (J7) reach 5 V at about 3.3 µA. A photodiode
 fitted the other way round drives the output to the bottom rail (about 12 mV).
 
 **An unplugged photodiode looks like a very dense sample.** With J6 or J7 open no
-current flows, so the output stays at its dark level of about 49 mV, 10 counts,
-as it does when no light gets through. The sketch cannot tell the two apart.
-Before a measurement, turn the LED on with a clear sample in place and check that
-`pd` rises well above 10; do it again if a reading drops to 10 or below.
+current flows, so the output stays at its dark level of about 49 mV, as it does when
+no light gets through. That is 10 counts at 5.0 V, and 8 to 13 with the tolerances
+or on USB power. The sketch cannot tell the two apart. Before a measurement, put a
+clear sample in place, turn on the LED that lights the photodiode, and check that
+its `pd` value (the first is J6, the second J7) rises well above that. If it does
+not, check both the LED and the photodiode plugs. Do the check again if a reading
+falls below about 15.
 
 ### LED outputs (J2-J5)
 
