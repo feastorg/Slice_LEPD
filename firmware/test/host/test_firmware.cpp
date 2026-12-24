@@ -1,6 +1,8 @@
 // The firmware: PWM setup, the serial commands, the cap and the e-stop.
+#include <vector> // before the macros of Arduino.h
 #include <Arduino.h>
 #include "check.h"
+#include "late_byte.h"
 
 // The timer registers, with the ATmega328P's bit numbers.
 uint8_t TCCR0A, TCCR0B, TCCR1A, TCCR1B, TCCR2A, TCCR2B, OCR0A = 77, OCR2A = 77;
@@ -230,8 +232,12 @@ int main()
         Serial.in = c.half;
         run(2);
         Serial.out.clear();
-        run(5000);
+        run(4900);
         CHECK(leds(100, 0, 0, 100) && Serial.out.find("ERR") == std::string::npos);
+        run(200);
+        CHECK(Serial.out.find(c.reply) != std::string::npos); // with nothing behind it
+        if (strstr(c.half, "OFF"))
+            CHECK(leds(0, 0, 0, 0));
         Serial.in = c.rest;
         run(5);
         CHECK(Serial.out.find(c.reply) != std::string::npos && leds(c.l1, 0, 0, c.l4));
@@ -259,6 +265,18 @@ int main()
         run(2);
     }
     CHECK(leds(90, 0, 0, 0));
+    // A byte that is there when the 5 s end, but waits behind a reply, is not late.
+    Serial.in = "SET 1 9";
+    run(2);
+    Serial.room = 0;
+    run(4990);
+    Serial.in = "5\n";
+    run(100);
+    Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+    run(2);
+    CHECK(leds(95, 0, 0, 0));
+    lateByte::test(run, [] { return OCR0A == 90; }, "SET 1 9", "0\n", "SET 1 90\n", "SET 1 1OFF");
+    lateByte::cuts(run, [] { return std::vector<int>{OCR0A, OCR1A, OCR1B, OCR2A, cap}; }, {"SET 1 100", "SET 4 90", " SET  3  50 ", "AMBIENT 5"});
     send("OFF");
 
     // Of these lines an OFF still counts. No other one does anything, a SET to 0

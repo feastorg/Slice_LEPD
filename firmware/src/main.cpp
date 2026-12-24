@@ -203,14 +203,15 @@ static void pollOverrun(uint32_t now)
 }
 
 // Half a line would wait for ever: its rest, or just a line end, would run it hours
-// later. Only an OFF at its end counts, and half an OFF with its rest.
-static bool dropCut(uint32_t now)
+// later. So it is dropped once it has waited for RX_LINE_MS, also if nothing more comes.
+// Only an OFF at its end counts, and half an OFF with its rest. n is how many bytes wait:
+// asked again, a byte that came in between would be read without this check.
+static bool dropCut(int n, uint32_t now)
 {
     static uint32_t lastByte = 0;
-    if (!Serial.available())
-        return false;
-    const bool cut = lineLen && now - lastByte >= RX_LINE_MS;
-    lastByte = now;
+    const bool cut = !n && lineLen && now - lastByte >= RX_LINE_MS;
+    if (n || cut)
+        lastByte = now;
     if (!cut)
         return false;
     lineLen = 0;
@@ -225,9 +226,10 @@ static bool dropCut(uint32_t now)
 // At most one line per loop pass.
 static void pollSerial(uint32_t now)
 {
-    if (dropCut(now))
+    int n = Serial.available();
+    if (dropCut(n, now))
         return;
-    while (Serial.available())
+    while (n--)
     {
         const char c = Serial.read();
         if (rxOld)

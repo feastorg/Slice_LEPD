@@ -206,9 +206,9 @@ as driven, and the two photodiode inputs in ADC counts.
   is the only thing that turns the LEDs off: the board has no hardware cut, and a stop
   shorter than a loop pass, up to about 1.5 ms, can be missed. The status
   LED is red during a stop, green otherwise, and blue for the first second.
-- **Cut lines.** A line that stops for 5 s before its end is dropped, and the next byte
-  answers `ERR: line cut, send it again`, so half a `SET` cannot light an LED later. An
-  `OFF` that waits like that counts when the next byte comes.
+- **Cut lines.** A line that stops for 5 s before its end is dropped then, with the
+  answer `ERR: line cut, send it again`, so half a `SET` cannot light an LED later. An
+  `OFF` that waits like that counts then.
 - **Watchdog.** A 1 s hardware watchdog resets the Nano if the loop hangs, which
   turns the LEDs off. It works with the "New Bootloader" (optiboot) and with no
   bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before it
