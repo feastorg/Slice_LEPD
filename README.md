@@ -160,6 +160,11 @@ command per line on serial, 115200 baud, and does not answer on the slot I2C
 bus yet, so a Loaf's controller cannot reach it. There is no link timeout: if the
 computer or its cable fails, the LEDs stay as they are until the e-stop.
 
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
 | Command | Does |
 | --- | --- |
 | `SET <1-4> <0-255>` | LED channel duty: 255 is 67.5 mA (the formula is under [LED outputs](#led-outputs-j2-j5)). Refused above the cap. The reply reminds you to wait until `pd` is steady. |
