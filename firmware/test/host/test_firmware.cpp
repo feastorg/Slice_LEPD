@@ -47,7 +47,7 @@ int main()
     CHECK(TCCR0A == 0x81 && TCCR0B == 0x01); // phase correct, clk/1, non-inverting
     CHECK(TCCR1A == 0xA1 && TCCR1B == 0x01);
     CHECK(TCCR2A == 0x81 && TCCR2B == 0x01);
-    CHECK(hostWdtOn);
+    CHECK(hostWdtWentOff && hostWdtOn);
     CHECK(send("SET 1 100") == "ERR: ESTOP\r\n");
     CHECK(send("SET 1 0") == "OK: duty 0\r\n");
     CHECK(leds(0, 0, 0, 0));

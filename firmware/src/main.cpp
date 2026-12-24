@@ -211,6 +211,9 @@ static void printState()
 
 void setup()
 {
+    // The flag of a watchdog reset keeps the watchdog on, at 16 ms, whatever
+    // wdt_disable() does. Without a bootloader nothing else clears it.
+    MCUSR = 0;
     wdt_disable();
     for (uint8_t ch = 0; ch < CHANNELS; ch++)
     {

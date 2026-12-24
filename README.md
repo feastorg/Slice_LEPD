@@ -121,3 +121,8 @@ as driven, and the two photodiode inputs in ADC counts.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. The status
   LED is red during a stop, green otherwise, and blue for the first second.
+- **Watchdog.** A 1 s hardware watchdog resets the Nano if the loop hangs, which
+  turns the LEDs off. It works with the "New Bootloader" (optiboot) and with no
+  bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before it
+  reaches the firmware, until its power is cycled: I read that in the bootloader's
+  source and have not tested it.
