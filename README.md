@@ -63,8 +63,8 @@ about 980 up:** the amplifier's own 5 V can sit a little under the Nano's. Lower
 the duty or move the photodiode until the reading is well below that.
 
 An INL-5AMIR15 shining straight at the photodiode saturates it at every duty
-(12 mW/sr at 20 mA, typical, and in proportion to the current): nearer than 6 cm at
-the lowest duty, 9, and nearer than 33 cm at full scale. So a transmission
+(12 mW/sr at 20 mA, typical, and in proportion to the current): nearer than 8 cm at
+the lowest duty, 11, and nearer than 33 cm at full scale. So a transmission
 measurement through a vial stays saturated. Scattered light, seen from the
 side, is what the values suit.
 
@@ -78,15 +78,22 @@ which lets lamp flicker through.
   only about 14 times, and each `pd` value is a single sample.
 - **Subtract the dark value.** Read `pd` with the LEDs off, and take it from the
   reading with the LED on.
-- **Wait 100 ms after a `SET`** before you use a value. The first `ST` line after it
-  can be too early: use the second.
+- **Leave the LED on until `pd` stops moving, some minutes, and do not change the duty.** The
+  LED loses light as it warms: 0.5 % per °C (INL-5AMIR15 datasheet, page 4), so about 18 % at
+  duty 200 and 25 % at 255. I estimate that from its power rating; it is not measured. A
+  falling `pd` then looks like a sample that clears. The electronics settle in 100 ms.
+- **Compare readings only at the same duty and room temperature,** which counts 0.5 % per °C
+  as well. Better still, let the second photodiode look at the LED, dimmed so that it does not
+  saturate, and use the ratio of the two.
 - **Do not measure on USB power alone.** The analog supply then drops to about
   3.8 V, so the output saturates early and the reading stops short of 1023.
 
 ### LED outputs (J2-J5)
 
-Each channel sinks up to 1.000 V / 15.0 Ω = 66.7 mA at 100 % duty (67.5 mA with R9's 13 mV of
-comparator hysteresis), 0.27 A for all four. The INL-5AMIR15's absolute maximum is 100 mA DC at
+Each channel sinks up to 67.5 mA at 100 % duty, 0.27 A for all four. While an LED is on, its
+current is **66.4 mA × duty / 255 + 1.1 mA**, so do not divide `pd` by the duty. The first part
+is about 1.000 V / 15.0 Ω, the second comes from the comparator's hysteresis resistor R9. The
+INL-5AMIR15's absolute maximum is 100 mA DC at
 25 °C (Pd 160 mW), derated linearly from 30 °C to about 10 mA at 85 °C (datasheet V1.0, page 3):
 67.5 mA is within the curve up to about 50 °C ambient. Its typical forward-voltage curve
 (1.26 V at 10 mA, 1.47 V at 20 mA, about 2.15 V at 80 mA, 2.29 V at 100 mA) gives about 2.03 V
@@ -97,7 +104,7 @@ touches ground, the LED sits straight across +5V, at about 1 A by my estimate, a
 burns. Neither `OFF` nor the e-stop can stop that: they act on the current sink,
 which the short goes around.
 
-An LED with a forward voltage up to about 3.8 V still gets the full 66.7 mA. The
+An LED with a forward voltage up to about 3.8 V still gets the full 67.5 mA. The
 duty cap in the firmware is worked out for the INL-5AMIR15 only. For another LED,
 check its own current and temperature limits.
 
@@ -155,7 +162,7 @@ computer or its cable fails, the LEDs stay as they are until the e-stop.
 
 | Command | Does |
 | --- | --- |
-| `SET <1-4> <0-255>` | LED channel duty, linear: 255 is 66.7 mA. Refused above the cap. |
+| `SET <1-4> <0-255>` | LED channel duty: 255 is 67.5 mA (the formula is under [LED outputs](#led-outputs-j2-j5)). Refused above the cap. The reply reminds you to wait until `pd` is steady. |
 | `AMBIENT <C>` | The air temperature at the LEDs, which sets the cap. |
 | `OFF` | All LEDs off. |
 
@@ -172,12 +179,13 @@ Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
 as driven, and the two photodiode inputs in ADC counts.
 
 - **Duty cap.** The board has no temperature sensor, so tell it the ambient. It
-  assumes 50 °C after a reset, a cap of 200 (about 52 mA). Full scale is allowed
+  assumes 50 °C after a reset, a cap of 200 (about 53 mA). Full scale is allowed
   up to 38 °C; above that the cap follows the INL-5AMIR15's derating line,
   applied to its 160 mW as well as to its current, and above 80 °C the LEDs stay
   off. Channels above a new cap come down to it.
-- **Low duty.** 1 to 8 (under 3.2 %) is driven as off: there the comparator
-  holds the LED off, but about 1 mA still leaks through it.
+- **Low duty.** 1 to 10 is driven as off, and `ST` shows 0. The comparator holds the LED off
+  below 3.2 %, and its tolerance can move that limit up to duty 10: a dark LED would read as
+  a clear sample.
 - **PWM.** 31.4 kHz on all four channels, which the DAC filters are sized for.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. A line begun

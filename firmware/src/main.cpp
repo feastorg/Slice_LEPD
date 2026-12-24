@@ -114,8 +114,10 @@ static void handleLine(char *line, bool stale)
         else
         {
             drive(ch - 1, dutyFloor(d));
+            // A warming LED loses light for minutes, so a reading taken now drifts.
             Serial.print(F("OK: duty "));
-            Serial.println(duty[ch - 1]);
+            Serial.print(duty[ch - 1]);
+            Serial.println(duty[ch - 1] ? F(", wait until pd is steady") : F(""));
         }
     }
     else if (n == 2 && !strcmp(arg[0], "AMBIENT") && bsc::parseFloat(arg[1], -40, 125, &c))
