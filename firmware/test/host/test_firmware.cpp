@@ -217,6 +217,49 @@ int main()
             CHECK(send("SET 1 90")[0] == 'O' && OCR0A == 90); // the next line is a new one
         }
     send("OFF");
+    // Half a line that stops for 5 s is dropped: neither its rest nor a line end runs it.
+    // An OFF in it counts, also with its rest only.
+    struct { const char *half, *rest, *reply; int l1, l4; } cuts[] = {
+        {"SET 1 90", "\n", "ERR: line cut", 100, 100}, {"SET 1 9", "0\n", "ERR: line cut", 100, 100}, {"SET 1", "SET 4 90\n", "ERR: line cut", 100, 90},
+        {"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "SET 4 90\n", "ERR: line cut", 100, 90}, {"OFF", "\n", "OK: off", 0, 0},
+        {"SET 1 1OFF ", "SET 1 90\n", "OK: off", 90, 0}, {"OF", "F\n", "ERR: line cut", 0, 0}};
+    for (const auto &c : cuts)
+    {
+        send("SET 1 100");
+        send("SET 4 100");
+        Serial.in = c.half;
+        run(2);
+        Serial.out.clear();
+        run(5000);
+        CHECK(leds(100, 0, 0, 100) && Serial.out.find("ERR") == std::string::npos);
+        Serial.in = c.rest;
+        run(5);
+        CHECK(Serial.out.find(c.reply) != std::string::npos && leds(c.l1, 0, 0, c.l4));
+        CHECK((Serial.out.find("ERR") != std::string::npos) == (c.reply[0] == 'E'));
+    }
+    send("OFF");
+    // What is left of an old line does not make the next one old.
+    Serial.in = "SET 1 1";
+    run(2);
+    hostLevel[2] = LOW;
+    run(5);
+    hostLevel[2] = HIGH;
+    run(5000);
+    Serial.in = "SET 1 80\n";
+    run(4);
+    CHECK(leds(80, 0, 0, 0));
+    run(6000);
+    CHECK(send("SET 1 85").substr(0, 11) == "OK: duty 85"); // nor does a pause between two lines
+    CHECK(Serial.out.find("ERR") == std::string::npos);
+    // One typed slowly counts, in real seconds.
+    for (const char *k : {"SET 1", " ", "9", "0", "\n"})
+    {
+        run(4900);
+        Serial.in = k;
+        run(2);
+    }
+    CHECK(leds(90, 0, 0, 0));
+    send("OFF");
 
     // Of these lines an OFF still counts. No other one does anything, a SET to 0
     // included.

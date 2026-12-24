@@ -20,6 +20,7 @@ static const uint8_t PWM_PIN[CHANNELS] = {6, 9, 10, 11}; // OC0A, OC1A, OC1B, OC
 static const uint8_t ESTOP_PIN = 2;
 static const unsigned long PRINT_MS = 1000;
 static const unsigned long RX_IDLE_MS = 100;
+static const unsigned long RX_LINE_MS = 5000; // a line that stops for longer is dropped
 
 // The board has no temperature sensor. Until AMBIENT says otherwise, assume
 // a warm place.
@@ -85,23 +86,24 @@ static void onEstop(bsc::EStop::Event e)
         allOff();
 }
 
+static uint8_t offSeen = 0; // letters of an OFF at the end of what was read
+
 // Follows every byte of the lines. At the end of one that ends in OFF it turns the LEDs
 // off, whatever is before it, and returns true: refused behind a cut line, it would
 // leave them on.
 static bool takeOff(char c)
 {
-    static uint8_t seen = 0; // letters of OFF
-    if (c == '\r' || c == '\0' || (c == ' ' && seen == 3))
+    if (c == '\r' || c == '\0' || (c == ' ' && offSeen == 3))
         return false;
     c = toupper(c);
-    if (c == '\n' && seen == 3)
+    if (c == '\n' && offSeen == 3)
     {
-        seen = 0;
+        offSeen = 0;
         allOff();
         Serial.println(F("OK: off"));
         return true;
     }
-    seen = c == 'O' ? 1 : c == 'F' && (seen == 1 || seen == 2) ? seen + 1 : 0;
+    offSeen = c == 'O' ? 1 : c == 'F' && (offSeen == 1 || offSeen == 2) ? offSeen + 1 : 0;
     return false;
 }
 
@@ -200,9 +202,31 @@ static void pollOverrun(uint32_t now)
     }
 }
 
-// At most one line per loop pass.
-static void pollSerial()
+// Half a line would wait for ever: its rest, or just a line end, would run it hours
+// later. Only an OFF at its end counts, and half an OFF with its rest.
+static bool dropCut(uint32_t now)
 {
+    static uint32_t lastByte = 0;
+    if (!Serial.available())
+        return false;
+    const bool cut = lineLen && now - lastByte >= RX_LINE_MS;
+    lastByte = now;
+    if (!cut)
+        return false;
+    lineLen = 0;
+    rxStale = false;
+    if (offSeen == 3)
+        takeOff('\n');
+    else
+        Serial.println(F("ERR: line cut, send it again"));
+    return true;
+}
+
+// At most one line per loop pass.
+static void pollSerial(uint32_t now)
+{
+    if (dropCut(now))
+        return;
     while (Serial.available())
     {
         const char c = Serial.read();
@@ -300,5 +324,5 @@ void loop()
         printState();
     }
     else if (!rxOverrun)
-        pollSerial();
+        pollSerial(now);
 }
