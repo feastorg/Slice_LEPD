@@ -103,8 +103,9 @@ receive buffer holds 63, and the sketch takes no command while it prints. When
 the buffer has been full, the sketch turns the LEDs off, prints
 `ERR: OVERRUN, LEDs off`, and drops everything it receives until the line has
 been idle for 100 ms. It does that because the lost bytes may have been an `OFF`,
-and what is left can join up into a duty or an ambient that was never sent. Send
-`AMBIENT` and the duties again after one.
+and what is left can join up into a duty or an ambient that was never sent. A
+warmer `AMBIENT` may be lost too, so the ambient goes back to the default 50 °C,
+or stays if it was warmer. Send `AMBIENT` and the duties again after one.
 
 Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
 as driven, and the two photodiode inputs in ADC counts.
@@ -120,3 +121,8 @@ as driven, and the two photodiode inputs in ADC counts.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. The status
   LED is red during a stop, green otherwise, and blue for the first second.
+- **Watchdog.** A 1 s hardware watchdog resets the Nano if the loop hangs, which
+  turns the LEDs off. It works with the "New Bootloader" (optiboot) and with no
+  bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before it
+  reaches the firmware, until its power is cycled: I read that in the bootloader's
+  source and have not tested it.
