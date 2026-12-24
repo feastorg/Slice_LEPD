@@ -112,7 +112,7 @@ check its own current and temperature limits.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP through R56 (1k), 100k pull-down R57 |
+| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP, R56 (1k), 100k pull-down R57, through the buffer U8 |
 | D3 | INT | bus INT |
 | D4 | SYNC | bus SYNC |
 | D5 | LED | WS2812B status LED |
@@ -161,9 +161,10 @@ command per line on serial, 115200 baud, and does not answer on the slot I2C
 bus yet, so a Loaf's controller cannot reach it. There is no link timeout: if the
 computer or its cable fails, the LEDs stay as they are until the e-stop.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
-pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on:
+U8 keeps such a sketch from holding the other Slices at run, but this Slice would no
+longer see a stop. Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are
+INT, SYNC and the status LED.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 | Command | Does |
