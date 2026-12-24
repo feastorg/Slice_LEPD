@@ -40,6 +40,12 @@ Wired this way, light raises the TIA output from 49 mV by 1.5 V per µA of
 photocurrent; A0 (J6) and A1 (J7) reach 5 V at about 3.3 µA. A photodiode
 fitted the other way round drives the output to the bottom rail (about 12 mV).
 
+**An unplugged photodiode looks like a very dense sample.** With J6 or J7 open no
+current flows, so the output stays at its dark level of about 49 mV, 10 counts,
+as it does when no light gets through. The sketch cannot tell the two apart.
+Before a measurement, turn the LED on with a clear sample in place and check that
+`pd` rises well above 10; do it again if a reading drops to 10 or below.
+
 ### LED outputs (J2-J5)
 
 Each channel sinks up to 1.000 V / 15.0 Ω = 66.7 mA at 100 % duty (67.5 mA with R9's 13 mV of
