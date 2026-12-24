@@ -9,8 +9,8 @@
 # (RS 15.0 ohm derates the INL-5AMIR15 below its 100 mA absolute maximum and 160 mW Pd).
 # U3A: - = COMP_REF_1 = 5 V x 430 / 65.33k = 32.910 mV (R5 64.9k, R6 430, C9 10n); open
 # collector with R11 1k to +5V and R9 200k back to DAC_1 (hysteresis); out -> R13 10k ->
-# Q1 (BC857) base, Q1 collector on +5V, emitter on the LED cathode: with U3A low, Q1
-# conducts in inverse mode and shorts the LED.
+# Q1 (BC857) base, Q1 emitter on +5V, collector on the LED cathode: with U3A low, Q1
+# saturates and shorts the LED.
 # DAC: Thevenin of R1/R3 = 660 ohm, 0.2 x 5 V x duty; R9 to COMP_OUT makes
 #   DAC = k x duty + kv x V(COMP_OUT),  k = 200k / 200.66k = 0.996711 (V per unit duty),
 #   kv = 660 / 200.66k = 0.0032891.
@@ -30,7 +30,7 @@
 # Infineon's BSS806N_L1 (OptiMOS2 20 V library, version 100320). STAND-INS, not vendor
 # models: U2/U5 (MCP6242, from the DS21882D typicals; Microchip's MCP6241 macro model, rev D,
 # also covers the MCP6242),
-# Q1 (BC857, reverse beta assumed 3), the LEDs, the photodiode junction, U7 (ideal error amp).
+# Q1 (BC857), the LEDs, the photodiode junction, U7 (ideal error amp).
 
 mirrors = ["R1", "R3", "C5", "C7=C35", "R9", "R5", "R6", "C9", "U3", "R11", "R13", "Q1", "U2", "R15",
            "Q2", "RS1", "R52", "C36",
@@ -132,19 +132,21 @@ meas = "when v(/comp_out_1)=2.5 rise=1"
 expect = 0.03198
 rtol = 0.12
 
-# Informational: LED current just below the threshold (duty 3.0 %, sink asks 2.0 mA). Q1 can
-# pass only ~(BR + 1) x 0.40 mA in inverse mode, the rest goes through the LED; BR = 3 is the
-# stand-in's assumption, not a BC857 datasheet value.
+# Just below the threshold (duty 3.0 %) the sink asks 2.0 mA. Q1 has 0.4 mA of base current and
+# passes all of it, so the LED stays dark.
 [[measure]]
 name = "iled_duty3"
 analysis = "dc"
 meas = "find i(v11) at=0.03"
+max = 1e-6
 
-# Informational: the duty where the LED first passes 1 mA (below the threshold, see above)
+# So the LED first passes 1 mA at the threshold, not below it
 [[measure]]
 name = "iled_1ma_duty"
 analysis = "dc"
 meas = "when i(v11)=1m rise=1"
+expect = 0.03198
+rtol = 0.12
 
 # Q2 at full scale with the 1.2 V IR LED stand-in (Vf = 1.1472 V at 67.54 mA):
 # drain (LED cathode) = 5 - 1.1472 = 3.8528 V, so Vds = 3.8528 - 1.0131 = 2.8397 V of headroom
@@ -399,6 +401,8 @@ meas = "find vm(/feedback_500) at=31.37k"
 # The workbook's TRAN options set abstol = 1e-10 A (ngspice's default is 1e-12): at 1e-12 the run
 # stopped on "timestep too small" in Q402 for some element orders of the exported netlist.
 # The smallest current measured here is the 31 kHz ripple, 68 uA.
+# They also set reltol = 2e-3 (default 1e-3): at 1e-3 the run stopped on "timestep too small" in
+# Q502 at 0.43 ms. The bench with Q1 the other way round ran at 1e-3 and gave the same values.
 # Copies x200 / x300 / x400: channel 1 driven by a 0/5 V PWM at 50 % from t = 0, DAC from 0 V;
 # by 80 ms (11.9 tau) the start-up error is under 4 uV. Ripple over 80 .. 100 ms.
 # Filter: Rth = R1 || R3 || R9 = 657.83 ohm, swing 5 V x 657.83 / 3300 = 0.99671 V,

@@ -7789,6 +7789,7 @@
 	(symbol
 		(lib_id "Simulation_SPICE:PNP")
 		(at 207.01 91.44 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11169,6 +11170,7 @@
 	(symbol
 		(lib_id "Simulation_SPICE:PNP")
 		(at 207.01 121.92 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14549,6 +14551,7 @@
 	(symbol
 		(lib_id "Simulation_SPICE:PNP")
 		(at 207.01 152.40 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17929,6 +17932,7 @@
 	(symbol
 		(lib_id "Simulation_SPICE:PNP")
 		(at 207.01 182.88 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)

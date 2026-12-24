@@ -10,9 +10,8 @@
 *   CJO = 11 pF (SFH 213 FA at 0 V, from the design notes; datasheet not in hand). The
 *   photocurrent is a separate current source on the bench. No responsivity, no dark current
 *   vs bias, no series resistance.
-* BC858_SI: a generic PNP with BC858B datasheet typicals (hFE 290). Its reverse beta
-*   BR = 3 is an assumption, not a datasheet value: it sets how much current Q1 can pass in
-*   inverse mode (collector on +5V, emitter on the LED cathode), which is how it shorts the LED.
+* BC858_SI: a generic PNP with BC858B datasheet typicals (hFE 290). Its reverse beta BR = 3
+*   is an assumption, not a datasheet value; Q1 runs the right way round and does not use it.
 * TPS7A49_EA: U7 as an ideal error amplifier and pass device: OUT = 1e5 (REF - FB), held
 *   between 0 V and IN - 0.26 V. The 1.185 V reference is a separate source. No dropout curve,
 *   current limit, PSRR, noise or start-up.

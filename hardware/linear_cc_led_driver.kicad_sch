@@ -10833,6 +10833,7 @@
 	(symbol
 		(lib_id "Transistor_BJT:BC858W")
 		(at 233.68 271.78 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14225,6 +14226,7 @@
 	(symbol
 		(lib_id "Transistor_BJT:BC858W")
 		(at 463.55 118.11 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14640,6 +14642,7 @@
 	(symbol
 		(lib_id "Transistor_BJT:BC858W")
 		(at 463.55 271.78 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17999,6 +18002,7 @@
 	(symbol
 		(lib_id "Transistor_BJT:BC858W")
 		(at 233.68 118.11 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
