@@ -3581,7 +3581,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 0 3.4 90)
 			(layer "F.Fab")
 			(uuid "7152b319-c170-47b5-832f-c7d6e0ff1237")
@@ -3616,7 +3616,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3629,7 +3629,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7921,7 +7921,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 0 3.4 90)
 			(layer "F.Fab")
 			(uuid "5a7265b5-f8ec-42d4-b302-c67aa0683f74")
@@ -7956,7 +7956,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7969,7 +7969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22114,7 +22114,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22126,7 +22126,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27532,7 +27532,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -27544,7 +27544,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27722,7 +27722,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 0 3.4 90)
 			(layer "F.Fab")
 			(uuid "16f3a223-0568-4a63-8d6e-8875a8a59499")
@@ -27757,7 +27757,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27770,7 +27770,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

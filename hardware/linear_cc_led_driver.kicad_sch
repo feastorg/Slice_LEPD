@@ -9822,7 +9822,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 374.65 162.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9866,7 +9866,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 375.92 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -9877,7 +9877,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 375.92 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -10732,7 +10732,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 174.752 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10775,7 +10775,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -10786,7 +10786,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11275,7 +11275,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 406.4 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11318,7 +11318,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 406.4 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11329,7 +11329,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 406.4 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12421,7 +12421,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 406.4 299.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12464,7 +12464,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 406.4 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12475,7 +12475,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 406.4 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -12875,7 +12875,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 144.78 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12919,7 +12919,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 146.05 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12930,7 +12930,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 146.05 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -13096,7 +13096,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6242T-E/SN"
+		(property "Value" "MCP6242-E/SN"
 			(at 176.53 299.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13139,7 +13139,7 @@
 				)
 			)
 		)
-		(property "MPN" "MCP6242T-E/SN"
+		(property "MPN" "MCP6242-E/SN"
 			(at 176.53 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -13150,7 +13150,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C623706"
+		(property "LCSC" "C39755"
 			(at 176.53 307.34 0)
 			(hide yes)
 			(show_name no)

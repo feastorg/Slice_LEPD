@@ -1487,7 +1487,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 106.68 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -1498,7 +1498,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 106.68 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -1588,7 +1588,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 191.77 88.9 180)
 			(hide yes)
 			(show_name no)
@@ -1599,7 +1599,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 191.77 88.9 0)
 			(hide yes)
 			(show_name no)
