@@ -41,9 +41,9 @@ Purpose: we want the LED to emit a set light level with high accuracy (known) an
 
 3. **BC857 PNP Transistor (Top Switch)**
 
-   - **Collector:** Connected directly to the +5 V rail.
+   - **Emitter:** Connected directly to the +5 V rail.
    - **Base:** Driven by the LM339 comparator output (via a 10 kΩ resistor).
-   - **Emitter:** Connected to the common output node, which is shared with:
+   - **Collector:** Connected to the common output node, which is shared with:
      - The drain of the BSS806 N-channel MOSFET.
      - The cathode of the LED (which is further protected by a TVS diode).
 
@@ -55,14 +55,14 @@ Purpose: we want the LED to emit a set light level with high accuracy (known) an
 
 5. **BSS806 N-Channel MOSFET (Bottom Switch)**
 
-   - **Drain:** Tied to the common output node (also the emitter of the BC857).
+   - **Drain:** Tied to the common output node (also the collector of the BC857).
    - **Source:** Connects to a 15.0 Ω resistor that goes to ground. This resistor acts as a current-sense element.
    - **Function:** Controlled by the op amp to regulate the voltage at the source, and hence the current through the LED.
 
 6. **LED and 15.0 Ω Sense Resistor**
 
    - **LED Anode:** Connected to the +5 V rail.
-   - **LED Cathode:** Connected to the common node (junction of BC857 emitter and MOSFET drain).
+   - **LED Cathode:** Connected to the common node (junction of BC857 collector and MOSFET drain).
    - **Current Path:** +5 V → LED → common node → MOSFET → 15.0 Ω resistor → Ground.
    - **Sensing:** The voltage across the 15.0 Ω resistor is used by the op amp for current regulation.
 
