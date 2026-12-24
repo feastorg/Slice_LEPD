@@ -167,5 +167,37 @@ int main()
     Serial.in = std::string(63, '\n');
     run(1);
     CHECK(cap == 102);
+
+    // A line that was begun before a stop, or during one, does not run after it,
+    // whether it has been read or still waits in the receive buffer. One begun
+    // after the release does.
+    run(200);
+    struct { const char *before, *during, *after; } split[] = {
+        {"SET 1 1", "", "00\n"}, {"", "SET 1 1", "00\n"}, {"SET 1 100", "", "\n"}, {"", "SET 1", " 100\n"}};
+    for (int unread = 0; unread < 2; unread++)
+        for (const auto &l : split)
+        {
+            Serial.out.clear();
+            Serial.room = unread ? 0 : SERIAL_TX_BUFFER_SIZE - 1;
+            Serial.in = l.before;
+            run(2);
+            hostLevel[2] = LOW;
+            run(50);
+            Serial.in += l.during;
+            run(2);
+            hostLevel[2] = HIGH;
+            run(50);
+            Serial.in += l.after;
+            Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
+            run(3);
+            CHECK(leds(0, 0, 0, 0));
+            CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
+            CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+        }
+    CHECK(send("SET 1 50 7")[0] == 'E');
+    Serial.out.clear();
+    Serial.in = std::string("SET 1 50\0\n", 10); // a zero byte does not end a line
+    run(2);
+    CHECK(leds(100, 0, 0, 0));
     return checkReport("test_firmware");
 }
