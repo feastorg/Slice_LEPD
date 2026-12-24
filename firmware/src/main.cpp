@@ -85,7 +85,8 @@ static void onEstop(bsc::EStop::Event e)
         allOff();
 }
 
-static void handleLine(char *line)
+// Of the stale lines only OFF counts.
+static void handleLine(char *line, bool stale)
 {
     char *arg[3];
     uint8_t n = 0;
@@ -100,8 +101,11 @@ static void handleLine(char *line)
     }
     long ch, d;
     float c;
-    if (n == 3 && !strcmp(arg[0], "SET") && bsc::parseLong(arg[1], 1, CHANNELS, &ch) &&
-        bsc::parseLong(arg[2], 0, 255, &d))
+    const bool off = n == 1 && !strcmp(arg[0], "OFF");
+    if (stale && !off)
+        Serial.println(F("ERR: STALE, send it again"));
+    else if (n == 3 && !strcmp(arg[0], "SET") && bsc::parseLong(arg[1], 1, CHANNELS, &ch) &&
+             bsc::parseLong(arg[2], 0, 255, &d))
     {
         if (d && estop.asserted())
             Serial.println(F("ERR: ESTOP"));
@@ -120,7 +124,7 @@ static void handleLine(char *line)
         Serial.print(F("OK: cap "));
         Serial.println(cap);
     }
-    else if (n == 1 && !strcmp(arg[0], "OFF"))
+    else if (off)
     {
         allOff();
         Serial.println(F("OK: off"));
@@ -207,12 +211,10 @@ static void pollSerial()
             line[lineLen] = '\0';
         lineLen = 0;
         rxStale = false;
-        if (stale)
-            Serial.println(F("ERR: STALE, send it again"));
-        else if (fits)
-            handleLine(line);
+        if (fits)
+            handleLine(line, stale);
         else
-            Serial.println(F("ERR: line too long"));
+            Serial.println(stale ? F("ERR: STALE, send it again") : F("ERR: line too long"));
         return;
     }
 }
