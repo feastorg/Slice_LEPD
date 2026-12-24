@@ -104,7 +104,7 @@ touches ground, the LED sits straight across +5V, at about 1 A by my estimate, a
 burns. Neither `OFF` nor the e-stop can stop that: they act on the current sink,
 which the short goes around.
 
-An LED with a forward voltage up to about 3.8 V still gets the full 66.7 mA. The
+An LED with a forward voltage up to about 3.8 V still gets the full 67.5 mA. The
 duty cap in the firmware is worked out for the INL-5AMIR15 only. For another LED,
 check its own current and temperature limits.
 

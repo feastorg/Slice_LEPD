@@ -12,7 +12,7 @@
 
 - LED driver sense resistor
   - RS1-RS4: 15.0 Ω 1% 1/2W 1210 (3225 Metric), Fojan FRC1210F15R0TS
-  - 15.0 Ω sets full scale to 1.000 V / 15.0 Ω = 66.7 mA (67.5 mA with R9's 13 mV of hysteresis),
+  - 15.0 Ω sets full scale to 1.000 V / 15.0 Ω = 66.7 mA (67.5 mA with the 16.4 mV that R9 adds),
     about 137 mW in the INL-5AMIR15 (typical VF 2.03 V) against its 160 mW Pd; 68 mW in the resistor
 
 ## LED Driver
