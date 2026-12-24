@@ -1,4 +1,4 @@
-# LED-Photodiode Optical Density Meter
+# LED-Photodiode Photometer
 
 ## Parts
 
