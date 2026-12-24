@@ -150,7 +150,8 @@ the Loaf. Power the Loaf first, or take this Slice off it.
 Firmware: a PlatformIO project in `firmware/`. Build it with `pio run` there;
 `make -C test/host` runs its host tests, after `pio pkg install`. It takes one
 command per line on serial, 115200 baud, and does not answer on the slot I2C
-bus yet:
+bus yet, so a Loaf's controller cannot reach it. There is no link timeout: if the
+computer or its cable fails, the LEDs stay as they are until the e-stop.
 
 | Command | Does |
 | --- | --- |
