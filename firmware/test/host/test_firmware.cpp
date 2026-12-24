@@ -194,6 +194,21 @@ int main()
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
             CHECK(send("SET 1 100") == "OK: duty 100\r\n");
         }
+    // A stop that ends while bytes are still being dropped does not make the
+    // first line after them an old one.
+    Serial.in = std::string(63, 'x');
+    hostLevel[2] = LOW;
+    run(50);
+    hostLevel[2] = HIGH;
+    for (int i = 0; i < 60; i++)
+    {
+        Serial.in += "SET 1 100\n";
+        run(1);
+    }
+    run(150);
+    CHECK(leds(0, 0, 0, 0));
+    CHECK(send("SET 1 100") == "OK: duty 100\r\n");
+
     CHECK(send("SET 1 50 7")[0] == 'E');
     Serial.out.clear();
     Serial.in = std::string("SET 1 50\0\n", 10); // a zero byte does not end a line

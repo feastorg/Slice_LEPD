@@ -163,7 +163,6 @@ static void pollOverrun(uint32_t now)
             return;
         rxOverrun = true;
         lineLen = 0;
-        rxOld = 0;
         rxStale = false;
         allOff();
         if (cap > dutyCap(DEFAULT_AMBIENT_C))
@@ -176,7 +175,10 @@ static void pollOverrun(uint32_t now)
         lastRx = now;
     }
     if (now - lastRx >= RX_IDLE_MS)
+    {
         rxOverrun = false;
+        rxOld = 0; // those were dropped with the rest
+    }
 }
 
 // At most one line per loop pass.
