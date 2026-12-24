@@ -36994,6 +36994,39 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
+	(gr_text "LED1-LED4:\n1 = K, 2 = A"
+		(at 186.9 89.2 0)
+		(layer "F.SilkS")
+		(uuid "06d82796-d6ce-5918-a1e2-ab82cc747568")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "PD1, PD2:\n1 = A, 2 = K"
+		(at 186.9 93 0)
+		(layer "F.SilkS")
+		(uuid "6d734ee1-5428-53ca-a44f-13865c71cddc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "1 IS AT THE MARK"
+		(at 186.9 96.2 0)
+		(layer "F.SilkS")
+		(uuid "318132e4-1d53-5d44-a540-604d624db12f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(gr_text "12V"
 		(at 130.3 81.05 0)
 		(layer "F.SilkS")

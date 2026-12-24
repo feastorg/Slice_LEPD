@@ -18,7 +18,10 @@ described in [`documentation/README.md`](documentation/README.md).
 
 Six Molex PicoBlade headers (53048-0210, 1.25 mm, 2 pin) on the right-hand
 edge, all fitted. Each cable needs a 2-way PicoBlade crimp housing and its
-crimp terminals. Top to bottom:
+crimp terminals. The silkscreen marks pin 1 with a small corner beside each
+header, and the note between J5 and J7 says which pin is the anode (A) and which
+the cathode (K): **the photodiodes are the other way round from the LEDs.** Top
+to bottom:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
