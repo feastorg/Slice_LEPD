@@ -3665,7 +3665,7 @@
 				)
 			)
 		)
-		(property "Description" "LinCMOS Precision Dual Operational Amplifiers, VIO_max = 10mV (at 25°C), VDD = 3..16V (C suffix) / VDD = 4..16V (I / M suffix), 525kHz unity-gain bandwidth (VDD = 5V, TA = 25°C), SOIC-8 (150 mil)"
+		(property "Description" "Dual operational amplifier, 2.7 V to 18 V, rail-to-rail input and output, 110 kHz, SOIC-8"
 			(at 217.17 39.878 0)
 			(hide yes)
 			(show_name no)
@@ -5834,7 +5834,7 @@
 				)
 			)
 		)
-		(property "Description" "LinCMOS Precision Dual Operational Amplifiers, VIO_max = 10mV (at 25°C), VDD = 3..16V (C suffix) / VDD = 4..16V (I / M suffix), 525kHz unity-gain bandwidth (VDD = 5V, TA = 25°C), SOIC-8 (150 mil)"
+		(property "Description" "Dual operational amplifier, 2.7 V to 18 V, rail-to-rail input and output, 110 kHz, SOIC-8"
 			(at 106.68 99.822 0)
 			(hide yes)
 			(show_name no)
@@ -6777,7 +6777,7 @@
 				)
 			)
 		)
-		(property "Description" "LinCMOS Precision Dual Operational Amplifiers, VIO_max = 10mV (at 25°C), VDD = 3..16V (C suffix) / VDD = 4..16V (I / M suffix), 525kHz unity-gain bandwidth (VDD = 5V, TA = 25°C), SOIC-8 (150 mil)"
+		(property "Description" "Dual operational amplifier, 2.7 V to 18 V, rail-to-rail input and output, 110 kHz, SOIC-8"
 			(at 217.17 112.268 0)
 			(hide yes)
 			(show_name no)
