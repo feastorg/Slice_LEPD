@@ -132,6 +132,20 @@ static void handleLine(char *line)
 static char line[24];
 static uint8_t lineLen = 0;    // stops at sizeof line, which marks a line too long
 static bool rxOverrun = false; // dropping input until the line is idle
+static uint8_t rxOld = 0;      // unread bytes from before the last e-stop release
+static bool rxStale = false;   // the line in hand has a byte from before it
+
+// A line begun before an e-stop, or while it lasted, must not run after it: the
+// LEDs come on again only by a new command.
+static void pollStale()
+{
+    static uint8_t stops = 0;
+    if (estop.asserted() || estop.count() == stops)
+        return;
+    stops = estop.count();
+    rxOld = Serial.available();
+    rxStale = lineLen > 0;
+}
 
 // A full receive buffer may have lost bytes, and what is left can join up into
 // a command that was never sent: a higher duty, or a lower ambient, which
@@ -149,6 +163,8 @@ static void pollOverrun(uint32_t now)
             return;
         rxOverrun = true;
         lineLen = 0;
+        rxOld = 0;
+        rxStale = false;
         allOff();
         if (cap > dutyCap(DEFAULT_AMBIENT_C))
             setAmbient(DEFAULT_AMBIENT_C);
@@ -169,19 +185,29 @@ static void pollSerial()
     while (Serial.available())
     {
         const char c = Serial.read();
+        if (rxOld)
+        {
+            rxOld--;
+            rxStale = true;
+        }
         if (c == '\r')
             continue;
+        if (c == '\0')
+            lineLen = sizeof line; // it would end the line early
         if (c != '\n')
         {
             if (lineLen < sizeof line)
                 line[lineLen++] = c;
             continue;
         }
-        const bool fits = lineLen < sizeof line;
+        const bool fits = lineLen < sizeof line, stale = rxStale && lineLen;
         if (fits)
             line[lineLen] = '\0';
         lineLen = 0;
-        if (fits)
+        rxStale = false;
+        if (stale)
+            Serial.println(F("ERR: STALE, send it again"));
+        else if (fits)
             handleLine(line);
         else
             Serial.println(F("ERR: line too long"));
@@ -236,6 +262,7 @@ void loop()
     const uint32_t now = ledClock.update(millis());
     onEstop(estop.poll(now));
     statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
+    pollStale();
     pollOverrun(now);
 
     // One line per pass, once the last has gone out, so printing never waits.
