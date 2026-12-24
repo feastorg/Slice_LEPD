@@ -85,7 +85,26 @@ static void onEstop(bsc::EStop::Event e)
         allOff();
 }
 
-// Of the stale lines only OFF counts.
+// Follows every byte of the lines. At the end of one that ends in OFF it turns the LEDs
+// off, whatever is before it, and returns true: refused behind a cut line, it would
+// leave them on.
+static bool takeOff(char c)
+{
+    static uint8_t seen = 0; // letters of OFF
+    if (c == '\r' || c == '\0' || (c == ' ' && seen == 3))
+        return false;
+    c = toupper(c);
+    if (c == '\n' && seen == 3)
+    {
+        seen = 0;
+        allOff();
+        Serial.println(F("OK: off"));
+        return true;
+    }
+    seen = c == 'O' ? 1 : c == 'F' && (seen == 1 || seen == 2) ? seen + 1 : 0;
+    return false;
+}
+
 static void handleLine(char *line, bool stale)
 {
     char *arg[3];
@@ -101,8 +120,7 @@ static void handleLine(char *line, bool stale)
     }
     long ch, d;
     float c;
-    const bool off = n == 1 && !strcmp(arg[0], "OFF");
-    if (stale && !off)
+    if (stale)
         Serial.println(F("ERR: STALE, send it again"));
     else if (n == 3 && !strcmp(arg[0], "SET") && bsc::parseLong(arg[1], 1, CHANNELS, &ch) &&
              bsc::parseLong(arg[2], 0, 255, &d))
@@ -125,11 +143,6 @@ static void handleLine(char *line, bool stale)
         setAmbient(c);
         Serial.print(F("OK: cap "));
         Serial.println(cap);
-    }
-    else if (off)
-    {
-        allOff();
-        Serial.println(F("OK: off"));
     }
     else if (n)
         Serial.println(F("ERR: SET <1-4> <0-255> | AMBIENT <C> | OFF"));
@@ -197,6 +210,12 @@ static void pollSerial()
         {
             rxOld--;
             rxStale = true;
+        }
+        if (takeOff(c))
+        {
+            lineLen = 0;
+            rxStale = false;
+            return;
         }
         if (c == '\r')
             continue;

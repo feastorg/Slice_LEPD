@@ -194,6 +194,30 @@ int main()
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
             CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
         }
+    // An OFF counts whatever is before it in its line, a cut one or too much, and a zero
+    // byte does not hide it. With more text behind it, it does nothing.
+    struct { std::string off; bool off_; } ends[] = {
+        {"OFF", true}, {" off \r", true}, {std::string("OFF\0", 4), true}, {"OFF 1", false}, {"OFFF", false}, {"O FF", false}, {"OF", false}, {"OFFS", false}};
+    for (const std::string &cut : {std::string(), std::string("SET 1 1"), std::string("AMBIENT 2"), std::string("O"), std::string("OF"), std::string("OFF "),
+                                   std::string("SET\0", 4), std::string(23, 'x'), std::string(60, '7')})
+        for (const auto &e : ends)
+        {
+            if (cut == "O" && e.off == "OF")
+                continue;
+            send("OFF");
+            send("SET 1 100");
+            send("SET 4 100");
+            Serial.in = cut;
+            run(2);
+            Serial.out.clear();
+            Serial.in += e.off + "\n";
+            run(2);
+            CHECK((Serial.out.find("OK: off\r\n") != std::string::npos) == e.off_ && (Serial.out.find("ERR: ") == std::string::npos) == e.off_);
+            CHECK(e.off_ ? leds(0, 0, 0, 0) : leds(100, 0, 0, 100));
+            CHECK(send("SET 1 90")[0] == 'O' && OCR0A == 90); // the next line is a new one
+        }
+    send("OFF");
+
     // Of these lines an OFF still counts. No other one does anything, a SET to 0
     // included.
     struct { const char *before, *after, *reply; bool all, first; } offs[] = {
@@ -203,7 +227,7 @@ int main()
         {"OFF ", "SET 1 0\n", "ERR: too many", false, false}, {"OFF", " 1\n", "ERR: STALE", false, false},
         {"SET 5 ", "0\n", "ERR: STALE", false, false}, {"SET 1 1", "0\n", "ERR: STALE", false, false},
         {"AMB", "IENT 5\n", "ERR: STALE", false, false},
-        {"OFF                                             ", "\n", "ERR: STALE", false, false}};
+        {"OFF                                             ", "\n", "OK: off", true, true}, {"SET 1 5 ", "OFF\n", "OK: off", true, true}};
     for (int unread = 0; unread < 2; unread++)
         for (const auto &l : offs)
         {
@@ -228,6 +252,7 @@ int main()
             run(2);
             CHECK(leds(l.first ? 0 : 100, l.all ? 0 : 100, 0, 0) && cap == was);
             CHECK(Serial.out.find(l.reply) != std::string::npos);
+            CHECK(send("SET 3 90")[0] == 'O'); // the next line is a new one
         }
 
     // A stop that ends while bytes are still being dropped does not make the
