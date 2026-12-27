@@ -4,8 +4,9 @@
 Exports the bench's SPICE netlist with kicad-cli, appends each analysis from the .wbk
 workbook, measures in an ngspice .control block, and compares each measure with its
 expected value, or with its `min` / `max` limits (a measure with neither is only printed). Also checks that every
-ref listed in `mirrors` has the same value in the bench as in the real schematic. Then the same for
-tia_loop.cir, a small deck of its own for the loop gain with the filter in front of U9. Exits 1 on any failure.
+ref listed in `mirrors` has the same value in the bench as in the real schematic. Then the same for two small
+decks of their own: tia_loop.cir, the loop gain with the filter in front of U9, and led_loop.cir, the loop gain
+of the LED current sink. Exits 1 on any failure.
 
 Usage: python3 hardware/sim/check.py   (needs kicad-cli and ngspice on PATH)
 """
@@ -110,8 +111,8 @@ def judge(measures: list[dict], output: str) -> list[str]:
     return failures
 
 
-def check_loop(spec: dict) -> list[str]:
-    deck = SIM / "tia_loop.cir"
+def check_loop(name: str, spec: dict) -> list[str]:
+    deck = SIM / name
     parts = {f[0]: f[3] for f in (line.split() for line in deck.read_text(encoding="utf-8").splitlines()) if len(f) == 4}
     real = values(BUILD / "real.xml")
     failures = []
@@ -119,9 +120,9 @@ def check_loop(spec: dict) -> list[str]:
         d, _, r = entry.partition("=")
         r = r or d
         ok = d in parts and r in real and number(parts[d]) == number(real[r])
-        print(f"loop mirror {entry}: deck {parts.get(d)!r} real {real.get(r)!r} {'ok' if ok else 'FAIL'}")
+        print(f"{name} mirror {entry}: deck {parts.get(d)!r} real {real.get(r)!r} {'ok' if ok else 'FAIL'}")
         if not ok:
-            failures.append(f"loop mirror {entry}: deck {parts.get(d)!r} != real {real.get(r)!r}")
+            failures.append(f"{name} mirror {entry}: deck {parts.get(d)!r} != real {real.get(r)!r}")
     return failures + judge(spec["measure"], simulate(deck))
 
 
@@ -149,7 +150,8 @@ def main() -> int:
         control = [f"meas {analysis} {m['name']} {m['meas']}" for m in measures]
         output = run(netlist, commands, control, f"lepd_frontend_{analysis}")
         failures += judge(measures, output)
-    failures += check_loop(spec["loop"])
+    failures += check_loop("tia_loop.cir", spec["loop"])
+    failures += check_loop("led_loop.cir", spec["led_loop"])
     for f in failures:
         print(f"error: {f}", file=sys.stderr)
     return 1 if failures else 0
