@@ -56,6 +56,9 @@ straight at the photodiode, a few centimetres away, turn it on, and check that i
 value (the first is J6, the second J7) rises well above that. If it does not, check
 both the LED and the photodiode plugs.
 
+**A shorted cable** drives the output to one end: `pd` reads about 1020, or 0 to 3,
+whatever the light.
+
 ### Range
 
 Full scale is 330 µA, which for an SFH 213 FA is about 3.7 mW/cm² (90 µA at
@@ -74,7 +77,7 @@ your vials give has to be measured.
   photodiode saturates it nearer than about 3.3 cm at full duty, and nearer than about
   0.8 cm at the lowest duty, 11 (12 mW/sr at 20 mA, typical, and in proportion to the
   current, through clear air). Lower the duty or move the photodiode.
-- **Saturated:** a `pd` of 1023, and anything from about 980 up, as the amplifier's own 5 V
+- **Saturated:** a `pd` of 1023, and anything from about 970 up, as the amplifier's own 5 V
   can sit a little under the Nano's. U9's reading then stops near 4.95 V.
 - **Only faint light?** R45 and R46 can go back to 1.5 MΩ (1 %, 0603, on the same pads):
   full scale is then 3.3 µA, a step of U9 0.005 nA on paper, and the bandwidth 10.6 Hz.
@@ -162,8 +165,8 @@ check its own current and temperature limits.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records yet. Start with the [first power-up](docs/testing.md).
-  The front end is checked in simulation only: `python3 hardware/sim/check.py` from the repo root, with
-  `kicad-cli` and `ngspice` on PATH.
+  The front end is checked in simulation only, also that a long cable leaves the amplifiers stable:
+  `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and `ngspice` on PATH.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (the firmware has
   host tests only and has not run on a board; bench checks still owed),
