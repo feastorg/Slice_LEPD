@@ -493,3 +493,29 @@ max = 0.5505
 name = "tran_tia1_0ua"
 analysis = "tran"
 meas = "find v(/tia_out_1) at=99m"
+
+# ---------------------------------------------------------------- tia_loop.cir
+# U6's phase margin with R63 1k / C43 10n on its output, for 1 nF (a long cable) and 40 pF. Without the
+# filter 1 nF leaves 28 degrees, with R63 at 100 ohm 13, with C43 at 1n 25. The filter's own -3 dB:
+# 1 / (2 pi 1k 10n) = 15.9 kHz.
+[loop]
+mirrors = ["R41", "R43", "C18", "C21", "R45", "C17", "R47", "C23", "R63", "C43",
+           "R41=R42", "R43=R44", "C18=C20", "C21=C22", "R45=R46", "C17=C19", "R47=R48", "C23=C24", "R63=R64", "C43=C44"]
+
+[[loop.measure]]
+name = "margin_1n"
+min = 42
+
+[[loop.measure]]
+name = "margin_40p"
+min = 48
+
+[[loop.measure]]
+name = "filter_1n"
+expect = 15915
+rtol = 0.03
+
+[[loop.measure]]
+name = "filter_40p"
+expect = 15915
+rtol = 0.03
