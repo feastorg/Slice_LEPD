@@ -139,8 +139,8 @@ check its own current and temperature limits.
   Nano runs from the buck's +5V.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
-- Tested: no bench records yet. The front end is checked in simulation
-  only: `python3 hardware/sim/check.py` from the repo root, with
+- Tested: no bench records yet. Start with the [first power-up](docs/testing.md).
+  The front end is checked in simulation only: `python3 hardware/sim/check.py` from the repo root, with
   `kicad-cli` and `ngspice` on PATH.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (the firmware has
