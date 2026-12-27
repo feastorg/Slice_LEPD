@@ -519,3 +519,36 @@ rtol = 0.03
 name = "filter_40p"
 expect = 15915
 rtol = 0.03
+
+# ---------------------------------------------------------------- led_loop.cir
+# U2's loops in the LED current sink, with the MCP6242 stand-in at 27 C. Run: outer loop 86.7 and 87.7
+# degrees at 4.3 and 6.7 kHz, 70.0 degrees at U2's - input. Microchip's own model (not in the repo) gives
+# 86.6, 87.6 and 67.3. By hand, outer bandwidth = gain from U2 to FEEDBACK / (2 pi R52 C36): at most
+# 1 / (2 pi 10k 2.2n) = 7.2 kHz, less at 5 mA, where Q2's gm is lower. Without C36: 22 to 25 degrees;
+# with 22 pF: 29 to 45.
+[led_loop]
+mirrors = ["R15", "RS1", "R52", "C36",
+           "R15=R16", "R15=R31", "R15=R32", "RS1=RS2", "RS1=RS3", "RS1=RS4",
+           "R52=R53", "R52=R54", "R52=R55", "C36=C37", "C36=C38", "C36=C39"]
+
+[[led_loop.measure]]
+name = "outer_margin_5ma"
+min = 80
+
+[[led_loop.measure]]
+name = "outer_margin_67ma"
+min = 80
+
+[[led_loop.measure]]
+name = "input_margin_67ma"
+min = 60
+
+[[led_loop.measure]]
+name = "outer_bw_5ma"
+min = 3500
+max = 7300
+
+[[led_loop.measure]]
+name = "outer_bw_67ma"
+min = 5500
+max = 7300

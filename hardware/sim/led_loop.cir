@@ -1,0 +1,52 @@
+* LEPD LED current sink: loop gain at 5 and 67 mA
+* Channel 1; channels 2 to 4 have the same values. check.py compares the parts with the schematic and
+* the results with the [led_loop] part of expect.toml.
+* Copies a (5 mA) and b (67 mA) open the outer loop in front of R52, c (67 mA) opens it at U2's - input.
+* Not on the board: the L and C that open a loop for AC only, and VDAC, the set point without its filter.
+* U2 is the stand-in made from its data sheet, not Microchip's model. The LED is a stand-in as well.
+.include "models/mcp6242_datasheet.lib"
+.include "models/bss806n.lib"
+.include "models/standins.lib"
+.subckt SINK dac inn x fb src vdd
+XU2 dac inn vdd 0 out MCP6242_DS
+R15 out gate 10k
+XQ2 led gate src BSS806N_L1
+XD1 vdd led LED_IR_1V2
+RS1 src 0 15.0
+R52 fb x 10k
+C36 out x 2.2n
+.ends SINK
+V5 vdd 0 5.0
+Vd drv 0 dc 0 ac 1
+VDACA daca 0 75m
+Xa daca xa xa fba srca vdd SINK
+La srca fba 1e4
+Ca fba drv 1m
+VDACB dacb 0 1.0131
+Xb dacb xb xb fbb srcb vdd SINK
+Lb srcb fbb 1e4
+Cb fbb drv 1m
+Xc dacb innc xc srcc srcc vdd SINK
+Lc xc innc 1e4
+Cc innc drv 1m
+.options rshunt=1e12 gmin=1e-12
+.ac dec 60 300 10meg
+.control
+run
+let ga = -v(srca)/v(fba)
+let gb = -v(srcb)/v(fbb)
+let gc = -v(xc)/v(innc)
+let dba = db(ga)
+let dbb = db(gb)
+let dbc = db(gc)
+let pa = 180 + 180/pi*unwrap(ph(ga))
+let pb = 180 + 180/pi*unwrap(ph(gb))
+let pc = 180 + 180/pi*unwrap(ph(gc))
+meas ac outer_bw_5ma when dba=0 fall=1
+meas ac outer_margin_5ma find pa when dba=0 fall=1
+meas ac outer_bw_67ma when dbb=0 fall=1
+meas ac outer_margin_67ma find pb when dbb=0 fall=1
+meas ac input_bw_67ma when dbc=0 fall=1
+meas ac input_margin_67ma find pc when dbc=0 fall=1
+.endc
+.end
