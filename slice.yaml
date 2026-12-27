@@ -2,8 +2,8 @@
 schema_version: '2.2'
 id: slice-lepd
 name: LED-Photodiode Photometer
-summary: LED-photodiode photometer slice for scattered light, with constant-current LED driver and transimpedance
-  amplifier.
+summary: LED-photodiode photometer slice for scattered and transmitted light, with constant-current LED driver,
+  transimpedance amplifiers and a 16-bit converter.
 category: sensing
 status: development
 hardware:
@@ -25,5 +25,7 @@ metadata:
   tags:
   - photometer
   - optical-density
+  - turbidity
+  - absorbance
   - led-photodiode
   - transimpedance-amplifier

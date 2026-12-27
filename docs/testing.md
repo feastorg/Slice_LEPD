@@ -38,6 +38,7 @@ repeat it before you go on. Commands and messages: [README](../README.md#firmwar
    | +5V (socket, 5V) | GND | climbs above 1 kΩ | near 0: a short near U1, L1 or D1 |
    | U1 pin 1 (back, at `*`), on the pin itself | +5V | under 1 Ω | open: solder it. Without it +5V follows the 12 V |
    | One end of C28, then the other | GND | one end near 0, the other climbs above 1 kΩ | both near 0: the analog 5 V is shorted |
+   | Nano socket A2, then A3 | the end of C28 that climbs | 4.6 to 4.8 kΩ | open or near 0: R61, R62 or U9 |
    | Pin 1 (at the mark) of J2, J3, J4 and J5 | GND | above 10 kΩ | near 0: the LED would be on for good. Check Q2, Q4, Q6, Q8 |
 
 ## First power
@@ -71,7 +72,10 @@ off". The sketch does not use I2C.
 
 5. **Stop line open,** J2 to J7 empty: once a second `ST estop:1 cap:200 led:0,0,0,0 pd:…` comes, with both
    `pd` values from 8 to 13. `SET 1 50` answers `ERR: ESTOP`.
-   - `estop:0`: check U8 and R57. A `pd` of 0 to 3, or above 20: U5, U6 and their resistors.
+   Meter on volts, minus on GND: A2 and A3 of the Nano read 4.8 to 5.15 V. That is all this page can say
+   about U9, the 16-bit converter: the sketch does not read it yet.
+   - `estop:0`: check U8 and R57. A `pd` of 0 to 3, or above 20: U5, U6 and their resistors. A2 or A3 low:
+     R61, R62 and U9.
 6. Switch off. Clip the stop lead, closed, from the Nano's 5V pin through its 1 kΩ to J1 pin 6 ("ESTOP"),
    and check that it touches no other pin: GND is two pins from 5V. Plug one LED into J2: **its cathode is
    at pin 1, the mark.** Switch on: `estop:0`, the status LED is green, and the LED is dark on the phone.
@@ -87,11 +91,12 @@ off". The sketch does not use I2C.
    and RS4, and only that LED lights.
    - The wrong LED lights: the plugs are swapped, or a bridge at U2, U3 or U4.
 9. **Photodiodes.** Switch off. The SFH 213 FA into J6: **its anode is at pin 1, the other way round from
-   the LEDs.** Switch on. Covered, the first `pd` value is 8 to 13. In front of a lamp or an LED at
-   `SET 1 50` it goes up, to about 1023 in strong light. Switch off, and do the same in J7 with the second
-   value.
-   - It falls to 0 to 3 in light: the photodiode is the wrong way round. It does not move: the cable, R45 or
-     R46, or U6.
+   the LEDs.** Switch on. Covered, the first `pd` value is 8 to 13. Point the LED straight at it from
+   5 cm, in the box, `SET 1 50`: it goes up by about 90 (calculated; an LED that is not aimed gives much
+   less), and more as you come nearer. Light from paper barely moves it, which is right: one count is
+   0.33 µA. Switch off, and do the same in J7 with the second value.
+   - It falls to 0 to 3 in light: the photodiode is the wrong way round. It does not move at 2 cm: the
+     cable, the aim, R45 or R46, or U6. Full from paper already: R45 or R46 is 1.5 MΩ, not 15 kΩ.
 
 ## E-stop
 
@@ -118,9 +123,9 @@ off". The sketch does not use I2C.
       normal.
     - In both cases switch off, and take the stop lead off again.
 
-**A board that passes this page is still not ready for** a measurement (compare a cloudy and a clear sample
-first), LEDs of another type, an ambient above 38 °C at full duty, or a use where the LEDs must go off when
-the firmware hangs: its watchdog has not been tested.
+**A board that passes this page is still not ready for** a measurement (that needs a sketch that reads U9,
+and then a cloudy and a clear sample to compare), LEDs of another type, an ambient above 38 °C at
+full duty, or a use where the LEDs must go off when the firmware hangs: its watchdog has not been tested.
 
 ## Results
 
@@ -131,7 +136,9 @@ the firmware hangs: its watchdog has not been tested.
 | 3: analog 5 V | 4.85 to 5.15 V | | |
 | 4: peak on +5V | under 5.5 V | | |
 | 5: `pd` with nothing plugged in | 8 to 13, both | | |
+| 5: A2 and A3 | 4.8 to 5.15 V | | |
 | 7 and 8: RS1 to RS4 at 128 | 0.49 to 0.54 V | | |
 | 7: RS1 at 255 | 0.97 to 1.06 V | | |
+| 9: `pd` with the LED at 5 cm, duty 50, both | about 90 above dark | | |
 | 13: Q2, Q4, Q6, Q8, RS1 to RS4, U1 | under 90 °C | | |
 | 6, 9, 10, 11 and 12: as written | yes | | |
