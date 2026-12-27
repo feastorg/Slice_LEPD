@@ -18,7 +18,7 @@ repeat it before you go on. Commands and messages: [README](../README.md#firmwar
   light with the phone camera only. I have no figure for a safe distance.
 - **Test the phone first:** point a TV remote at its camera and press a button. If you see no light, try the
   front camera or another phone. **A dark LED on the phone is no proof that it is off:** the voltage across
-  its RS resistor is.
+  its RS resistor is, as long as its cathode wire does not touch ground.
 - **Never let an LED's cathode wire (pin 1) touch ground:** the LED then sits across +5V and burns. Neither
   `OFF` nor the e-stop stops that.
 - **Ground** is J1 pins 1, 5 and 10. The oscilloscope's ground goes only there. "+5V" is the Nano's 5V pin.
