@@ -34,9 +34,11 @@ inline unsigned long micros() { static unsigned long t; return t += 100; }
 inline void delay(unsigned long ms) { hostMs += ms; }
 inline void noInterrupts() {}
 inline void interrupts() {}
-inline void pinMode(uint8_t pin, uint8_t mode) { hostMode[pin] = mode; }
+inline void (*hostOnPin)(uint8_t pin) = nullptr; // after each pinMode and digitalWrite
+inline void pinMode(uint8_t pin, uint8_t mode) { hostMode[pin] = mode; if (hostOnPin) hostOnPin(pin); }
 inline int digitalRead(uint8_t pin) { return hostLevel[pin]; }
-inline void digitalWrite(uint8_t pin, uint8_t v) { hostLevel[pin] = v; }
+inline int hostHigh[22]; // how often it was written HIGH
+inline void digitalWrite(uint8_t pin, uint8_t v) { hostLevel[pin] = v; hostHigh[pin] += v; if (hostOnPin) hostOnPin(pin); }
 inline int analogRead(uint8_t pin)
 {
     if (hostOnAnalogRead)

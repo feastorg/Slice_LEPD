@@ -4,6 +4,8 @@
 #include "check.h"
 #include "late_byte.h"
 
+// No converter here: test_light.cpp has one. Its bus still takes a pass now and then.
+
 // The timer registers, with the ATmega328P's bit numbers.
 uint8_t TCCR0A, TCCR0B, TCCR1A, TCCR1B, TCCR2A, TCCR2B, OCR0A = 77, OCR2A = 77;
 uint16_t OCR1A = 77, OCR1B = 77;
@@ -30,7 +32,7 @@ static std::string send(const char *s)
     Serial.out.clear();
     Serial.in += s;
     Serial.in += "\n";
-    run(2); // one pass may print the state
+    run(4); // three passes may print the state, the light, or ask for the converter
     const size_t at = Serial.out.find("OK"), err = Serial.out.find("ERR");
     return at != std::string::npos ? Serial.out.substr(at) : err != std::string::npos ? Serial.out.substr(err) : "";
 }
@@ -111,9 +113,10 @@ int main()
     Serial.out.clear();
     run(5000);
     int lines = 0;
-    for (char c : Serial.out)
-        lines += c == '\n';
+    for (size_t at = 0; (at = Serial.out.find("ST ", at)) != std::string::npos; at++)
+        lines++;
     CHECK(lines == 5);
+    CHECK(Serial.out.find("\r\nLIGHT no converter\r\n") != std::string::npos);
     CHECK(Serial.out.find("ST estop:0 cap:255 led:0,0,0,0 pd:312,10\r\n") != std::string::npos);
     for (int i = 0; i < 4; i++)
         duty[i] = 255;
@@ -138,10 +141,10 @@ int main()
     CHECK(cap == 255);
     CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
     Serial.in = std::string(61, ' ') + "\n";
-    run(2);
+    run(4);
     CHECK(leds(100, 0, 0, 0));
     Serial.in = "SET 2 1"; // half a line in hand
-    run(2);
+    run(4);
     Serial.out.clear();
     Serial.in = "SET 1 150\nAMBIENT 5\n" + std::string(43, '\n');
     Serial.room = 0; // and it is seen while commands wait for a line to go out
@@ -182,16 +185,16 @@ int main()
             Serial.out.clear();
             Serial.room = unread ? 0 : SERIAL_TX_BUFFER_SIZE - 1;
             Serial.in = l.before;
-            run(2);
+            run(4);
             hostLevel[2] = LOW;
             run(50);
             Serial.in += l.during;
-            run(2);
+            run(4);
             hostLevel[2] = HIGH;
             run(50);
             Serial.in += l.after;
             Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
-            run(3);
+            run(5);
             CHECK(leds(0, 0, 0, 0));
             CHECK(Serial.out.find("ERR: STALE, send it again\r\n") != std::string::npos);
             CHECK(send("SET 1 100") == "OK: duty 100, wait until pd is steady\r\n");
@@ -210,10 +213,10 @@ int main()
             send("SET 1 100");
             send("SET 4 100");
             Serial.in = cut;
-            run(2);
+            run(4);
             Serial.out.clear();
             Serial.in += e.off + "\n";
-            run(2);
+            run(4);
             CHECK((Serial.out.find("OK: off\r\n") != std::string::npos) == e.off_ && (Serial.out.find("ERR: ") == std::string::npos) == e.off_);
             CHECK(e.off_ ? leds(0, 0, 0, 0) : leds(100, 0, 0, 100));
             CHECK(send("SET 1 90")[0] == 'O' && OCR0A == 90); // the next line is a new one
@@ -230,7 +233,7 @@ int main()
         send("SET 1 100");
         send("SET 4 100");
         Serial.in = c.half;
-        run(2);
+        run(4);
         Serial.out.clear();
         run(4900);
         CHECK(leds(100, 0, 0, 100) && Serial.out.find("ERR") == std::string::npos);
@@ -246,7 +249,7 @@ int main()
     send("OFF");
     // What is left of an old line does not make the next one old.
     Serial.in = "SET 1 1";
-    run(2);
+    run(4);
     hostLevel[2] = LOW;
     run(5);
     hostLevel[2] = HIGH;
@@ -262,18 +265,18 @@ int main()
     {
         run(4900);
         Serial.in = k;
-        run(2);
+        run(4);
     }
     CHECK(leds(90, 0, 0, 0));
     // A byte that is there when the 5 s end, but waits behind a reply, is not late.
     Serial.in = "SET 1 9";
-    run(2);
+    run(4);
     Serial.room = 0;
     run(4990);
     Serial.in = "5\n";
     run(100);
     Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
-    run(2);
+    run(4);
     CHECK(leds(95, 0, 0, 0));
     lateByte::test(run, [] { return OCR0A == 90; }, "SET 1 9", "0\n", "SET 1 90\n", "SET 1 1OFF");
     lateByte::cuts(run, [] { return std::vector<int>{OCR0A, OCR1A, OCR1B, OCR2A, cap}; }, {"SET 1 100", "SET 4 90", " SET  3  50 ", "AMBIENT 5"});
@@ -297,7 +300,7 @@ int main()
             Serial.in = "";
             Serial.room = unread ? 0 : SERIAL_TX_BUFFER_SIZE - 1;
             Serial.in = l.before;
-            run(2);
+            run(4);
             hostLevel[2] = LOW;
             run(50);
             hostLevel[2] = HIGH;
@@ -310,7 +313,7 @@ int main()
             Serial.out.clear();
             Serial.in += *l.before ? l.after : "FF\n";
             Serial.room = SERIAL_TX_BUFFER_SIZE - 1;
-            run(2);
+            run(4);
             CHECK(leds(l.first ? 0 : 100, l.all ? 0 : 100, 0, 0) && cap == was);
             CHECK(Serial.out.find(l.reply) != std::string::npos);
             CHECK(send("SET 3 90")[0] == 'O'); // the next line is a new one
@@ -334,7 +337,7 @@ int main()
     CHECK(send("SET 1 50 7")[0] == 'E');
     Serial.out.clear();
     Serial.in = std::string("SET 1 50\0\n", 10); // a zero byte does not end a line
-    run(2);
+    run(4);
     CHECK(leds(100, 0, 0, 0));
     return checkReport("test_firmware");
 }

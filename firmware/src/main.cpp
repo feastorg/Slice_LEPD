@@ -5,8 +5,10 @@
 //   AMBIENT <C>        air temperature at the LEDs, -40 to 125; sets the cap
 //   OFF                all LEDs off
 // Every second it prints the state, with the duties as driven and the
-// photodiode inputs in ADC counts:
+// photodiode inputs A0 and A1 in the Nano's ADC counts, and the photodiode
+// currents from U9 in uA:
 //   ST estop:0 cap:200 led:128,0,0,0 pd:312,10
+//   LIGHT uA 1:98.4417 2:0.0031
 #include <Arduino.h>
 #include <avr/wdt.h>
 #include <bread_slice_core.h>
@@ -14,6 +16,7 @@
 
 #include "led_clock.h"
 #include "led_duty.h"
+#include "light_adc.h"
 
 static const uint8_t CHANNELS = 4;
 static const uint8_t PWM_PIN[CHANNELS] = {6, 9, 10, 11}; // OC0A, OC1A, OC1B, OC2A
@@ -31,6 +34,7 @@ static const float DEFAULT_AMBIENT_C = 50.0f;
 static bsc::EStop estop(ESTOP_PIN, bsc::EStop::NoPullUp);
 static bsc::StatusLed statusLed;
 static LedClock ledClock;
+static LightAdc light;
 
 static uint8_t duty[CHANNELS]; // as driven
 static uint8_t cap;
@@ -286,6 +290,41 @@ static void printState()
     Serial.println(analogRead(A1));
 }
 
+// At most 38 characters. A photodiode without a value says why: never a 0, never the
+// end of a range.
+static void printLight()
+{
+    Serial.print(F("LIGHT"));
+    if (light.state(0) == LightAdc::None)
+    {
+        Serial.println(F(" no converter"));
+        return;
+    }
+    Serial.print(F(" uA"));
+    for (uint8_t ch = 0; ch < 2; ch++)
+    {
+        Serial.print(ch ? F(" 2:") : F(" 1:"));
+        if (light.state(ch) != LightAdc::Ok)
+        {
+            Serial.print(light.state(ch) == LightAdc::Bright ? F("too bright") : F("wait"));
+            continue;
+        }
+        const int32_t v = light.tenthsNa(ch);
+        const uint32_t size = v < 0 ? -v : v;
+        char digits[5];
+        uint16_t rest = size % 10000;
+        for (uint8_t i = 4; i--; rest /= 10)
+            digits[i] = '0' + rest % 10;
+        digits[4] = '\0';
+        if (v < 0)
+            Serial.print('-');
+        Serial.print(size / 10000);
+        Serial.print('.');
+        Serial.print(digits);
+    }
+    Serial.println();
+}
+
 void setup()
 {
     // The flag of a watchdog reset keeps the watchdog on, at 16 ms, whatever
@@ -315,15 +354,25 @@ void loop()
     statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
     pollStale();
     pollOverrun(now);
+    // A pass that talks to U9 does nothing else, so that the next look at the stop comes soon.
+    if (light.poll(now))
+        return;
 
     // One line per pass, once the last has gone out, so printing never waits.
     if (Serial.availableForWrite() < SERIAL_TX_BUFFER_SIZE - 1)
         return;
     static uint32_t lastPrint = 0;
+    static bool lightNext = false;
     if (now - lastPrint >= PRINT_MS)
     {
         lastPrint = now;
         printState();
+        lightNext = true;
+    }
+    else if (lightNext)
+    {
+        lightNext = false;
+        printLight();
     }
     else if (!rxOverrun)
         pollSerial(now);
