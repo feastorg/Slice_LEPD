@@ -7429,7 +7429,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C43"
-			(at -2.4 0 0)
+			(at -2.45 0.95 0)
 			(layer "F.SilkS")
 			(uuid "f8e3cd9e-a613-4bcb-9212-2d355bae7321")
 			(effects
@@ -33594,7 +33594,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
 		(property "Reference" "C24"
-			(at -0.4525 -2.7 0)
+			(at -0.1025 -2.75 0)
 			(layer "F.SilkS")
 			(uuid "f4d6818f-152a-4f96-8ca0-c8938c6c1caf")
 			(effects
