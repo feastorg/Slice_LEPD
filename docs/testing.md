@@ -109,10 +109,11 @@ off". The sketch does not use I2C.
 
 ## At its limits
 
-13. **Heat.** Back on the bench, stop lead clipped on again as in step 6, all four LEDs plugged in and
-    pointed into the box, limit 0.5 A. `AMBIENT 25`, and all four at 255: about 1.0 V across each of RS1 to
-    RS4, and the supply shows 0.15 to 0.2 A (calculated). 30 minutes, or until nothing rises by more than
-    1 °C in 5 minutes. **`OFF` at 90 °C on Q2, Q4, Q6, Q8, RS1 to RS4 or U1,** which is my limit.
+13. **Heat.** Back on the bench: everything off, the supply on J1 as under First power, its polarity checked
+    with the meter again, stop lead clipped on again as in step 6, all four LEDs plugged in and pointed into
+    the box, limit 0.5 A. `AMBIENT 25`, and all four at 255: about 1.0 V across each of RS1 to RS4, and the
+    supply shows 0.15 to 0.2 A (calculated). 30 minutes, or until nothing rises by more than 1 °C in 5
+    minutes. **`OFF` at 90 °C on Q2, Q4, Q6, Q8, RS1 to RS4 or U1,** which is my limit.
     - The room must be under 38 °C, the firmware's limit for 255. The LEDs lose light as they warm: that is
       normal.
     - In both cases switch off, and take the stop lead off again.
