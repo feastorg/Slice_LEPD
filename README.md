@@ -1,12 +1,14 @@
 # LED-Photodiode Photometer (LEPD)
 
-LEPD measures the light a sample scatters: it drives up to four LEDs at a
-set constant current and reads two photodiodes through transimpedance
-amplifiers. Its values suit a photodiode beside the beam, not one that looks
-straight into the LED: see [Range](#range). Each LED channel turns a filtered Nano PWM signal into a
+LEPD measures the light a sample scatters and the light that goes straight
+through it, without a change on the board: it drives up to four LEDs at a set
+constant current and reads two photodiodes through transimpedance amplifiers
+(TIAs) with a 16-bit converter: see [Range](#range). **The sketch in `firmware/`
+does not read that converter yet:** until it does, only bright, straight-through
+light shows. Each LED channel turns a filtered Nano PWM signal into a
 current set point for a BSS806 MOSFET with a 15.0 Ω sense resistor
 (MCP6242 loop, LM339 comparator and BC857 bypass); each photodiode feeds
-a TIA into a Nano analog input. The parts it was drawn for are the
+a TIA, whose output goes to the ADS1115 converter (U9) and to a Nano analog input. The parts it was drawn for are the
 INL-5AMIR15 IR LED and the SFH 213 FA photodiode; the circuit is
 described in [`documentation/README.md`](documentation/README.md).
 
@@ -40,58 +42,79 @@ to bottom:
 | 1 | anode (A) | TIA bias, 49 mV (R38 / R40) |
 | 2 | cathode (K) | TIA summing node (R37 / R39) |
 
-Wired this way, light raises the TIA output from 49 mV by 1.5 V per µA of
-photocurrent; A0 (J6) and A1 (J7) reach 5 V at about 3.3 µA. A photodiode
+Wired this way, light raises the TIA output from 49 mV by 15 mV per µA of
+photocurrent, up to 5 V at about 330 µA. U9 measures each output against its own
+bias, so it reads 15 mV per µA from zero. A0 (J6) and A1 (J7) see the output itself. A photodiode
 fitted the other way round drives the output to the bottom rail (about 12 mV).
 Swapping an LED's plug with a photodiode's does no damage. A reversed LED sees 5 V,
 which is the INL-5AMIR15's limit.
 
-**An unplugged photodiode looks like a clear sample.** With J6 or J7 open no
-current flows, so the output stays at its dark level of about 49 mV, as it does when
-nothing scatters light. That is 10 counts at 5.0 V, and 8 to 13 with the tolerances
-or on USB power. The sketch cannot tell the two apart. Before a measurement, put a
-cloudy sample or a piece of white paper in place, turn on the LED that lights the
-photodiode, and check that its `pd` value (the first is J6, the second J7) rises
-well above that. If it does not, check both the LED and the photodiode plugs. Do the
-check again if a reading falls below about 15.
+**An unplugged photodiode looks like a dark one.** With J6 or J7 open no current flows:
+`pd` stays at 10 counts (8 to 13 with the tolerances or on USB power), and U9 reads
+0 ± 1 mV. The sketch cannot tell the two apart. Before a measurement, point the LED
+straight at the photodiode, a few centimetres away, turn it on, and check that its `pd`
+value (the first is J6, the second J7) rises well above that. If it does not, check
+both the LED and the photodiode plugs.
+
+**A shorted cable** drives the output to one end: `pd` reads about 1020, or 0 to 3,
+whatever the light.
 
 ### Range
 
-Full scale is 3.3 µA, which for an SFH 213 FA is about 37 µW/cm² (90 µA at
-1 mW/cm², typical). **A `pd` of 1023 means saturated, and so does anything from
-about 980 up:** the amplifier's own 5 V can sit a little under the Nano's. Lower
-the duty or move the photodiode until the reading is well below that.
+Full scale is 330 µA, which for an SFH 213 FA is about 3.7 mW/cm² (90 µA at
+1 mW/cm², typical). Two converters see it. All figures are calculated; how much light
+your vials give has to be measured.
 
-An INL-5AMIR15 shining straight at the photodiode saturates it at every duty
-(12 mW/sr at 20 mA, typical, and in proportion to the current): nearer than 8 cm at
-the lowest duty, 11, and nearer than 33 cm at full scale. So a transmission
-measurement through a vial stays saturated. Scattered light, seen from the
-side, is what the values suit.
+| | U9 (ADS1115), for every measurement | A0 and A1 (`pd`), a coarse check |
+| --- | --- | --- |
+| One step | 0.5 nA in the ±0.256 V range, 13 nA in the ±6.144 V range | 0.33 µA |
+| Largest current | 17 µA in the ±0.256 V range, 330 µA in the ±6.144 V range | 330 µA |
+| Zero | 0, ± 67 nA from U6's offset: subtract the dark value | 10 counts |
+| Bandwidth | 1 kHz before U9; U9 averages over each conversion, 125 ms at 8 per second | about 160 Hz |
 
-As an option for transmission, R45 and R46 can go from 1.5 MΩ to 15 kΩ (1 %, 0603):
-full scale becomes 330 µA, and the bandwidth rises from 10.6 Hz to about 160 Hz,
-which lets lamp flicker through.
+- **Scattered light:** U9 in its ±0.256 V range.
+- **Straight through the sample:** U9 in a wider range. An INL-5AMIR15 aimed at the
+  photodiode saturates it nearer than about 3.3 cm at full duty, and nearer than about
+  0.8 cm at the lowest duty, 11 (12 mW/sr at 20 mA, typical, and in proportion to the
+  current, through clear air). Lower the duty or move the photodiode.
+- **Saturated:** a `pd` of 1023, and anything from about 970 up, as the amplifier's own 5 V
+  can sit a little under the Nano's. U9's reading then stops near 4.95 V.
+- **Only faint light?** R45 and R46 can go back to 1.5 MΩ (1 %, 0603, on the same pads):
+  full scale is then 3.3 µA, a step of U9 0.005 nA on paper, and the bandwidth 10.6 Hz.
+  Straight-through light then saturates at every duty.
+
+**With today's sketch** `pd` comes from A0 and A1 only. One count is 0.33 µA of light, so
+scattered light barely moves it. The dark value is still about 10.
+
+U9 needs its own two-wire bus in software, on A2 (clock) and A3 (data): address 72 (0x48),
+4.7 kΩ pull-ups to the analog 5 V. A sketch may only pull these pins low or let them go;
+it never drives them high and never switches their pull-ups on. U9's ALERT pin is not wired.
 
 ### Taking a reading
 
-- **Shade the sample** from room light. The filter reduces lamp flicker at 120 Hz
-  only about 14 times, and each `pd` value is a single sample.
-- **Subtract the dark value.** Read `pd` with the LEDs off, and take it from the
+- **Shade the sample** from room light. The board passes lamp flicker at 120 Hz almost
+  whole, and each `pd` value is a single sample. U9 at 8 conversions per second averages
+  over 15 periods of it.
+- **Subtract the dark value.** Read with the LEDs off, and take that from the
   reading with the LED on.
-- **Leave the LED on until `pd` stops moving, some minutes, and do not change the duty.** The
+- **Leave the LED on until the reading stops moving, some minutes, and do not change the duty.** The
   LED loses light as it warms: 0.5 % per °C (INL-5AMIR15 datasheet, page 4), so about 18 % at
-  duty 200 and 25 % at 255. I estimate that from its power rating; it is not measured. A
-  falling `pd` then looks like a sample that clears. The electronics settle in 100 ms.
+  duty 200 and 25 % at 255. I estimate that from its power rating; it is not measured. The
+  falling light then looks like a change in the sample. The electronics settle in 100 ms.
 - **Compare readings only at the same duty and room temperature,** which counts 0.5 % per °C
   as well. Better still, let the second photodiode look at the LED, dimmed so that it does not
   saturate, and use the ratio of the two.
+- **The LED's current follows the +5V.** If that moves by 1 %, so does the light: 0.004 in
+  optical density. U9 has its own reference and shows it as light. No part is needed against
+  it: a sketch can measure the +5V against the Nano's internal 1.1 V reference and correct,
+  or take the ratio to the second photodiode. The sketch does neither yet.
 - **Do not measure on USB power alone.** The analog supply then drops to about
-  3.8 V, so the output saturates early and the reading stops short of 1023.
+  3.8 V, so the output saturates early, at about 250 µA, and `pd` stops short of 1023.
 
 ### LED outputs (J2-J5)
 
 Each channel sinks up to 67.5 mA at 100 % duty, 0.27 A for all four. While an LED is on, its
-current is **66.4 mA × duty / 255 + 1.1 mA**, so do not divide `pd` by the duty. The first part
+current is **66.4 mA × duty / 255 + 1.1 mA**, so do not divide a reading by the duty. The first part
 is about 1.000 V / 15.0 Ω, the second comes from the comparator's hysteresis resistor R9. The
 INL-5AMIR15's absolute maximum is 100 mA DC at
 25 °C (Pd 160 mW), derated linearly from 30 °C to about 10 mA at 85 °C (datasheet V1.0, page 3):
@@ -122,6 +145,8 @@ check its own current and temperature limits.
 | D11 | PWM4 | LED channel 4 current set point (J5) |
 | A0 | PD1 | photodiode 1 TIA output (J6) |
 | A1 | PD2 | photodiode 2 TIA output (J7) |
+| A2 | ADC_SCL | clock to U9 (ADS1115), 4.7k pull-up R62 |
+| A3 | ADC_SDA | data to and from U9, 4.7k pull-up R61 |
 | A4 / A5 | I2C_DAT / I2C_CLK | bus I2C |
 
 ## Status
@@ -140,8 +165,8 @@ check its own current and temperature limits.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records yet. Start with the [first power-up](docs/testing.md).
-  The front end is checked in simulation only: `python3 hardware/sim/check.py` from the repo root, with
-  `kicad-cli` and `ngspice` on PATH.
+  The front end is checked in simulation only, also that a long cable leaves the amplifiers stable:
+  `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and `ngspice` on PATH.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (the firmware has
   host tests only and has not run on a board; bench checks still owed),
@@ -187,7 +212,8 @@ warmer `AMBIENT` may be lost too, so the ambient goes back to the default 50 °C
 or stays if it was warmer. Send `AMBIENT` and the duties again after one.
 
 Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
-as driven, and the two photodiode inputs in ADC counts.
+as driven, and the two photodiode inputs A0 and A1 in the Nano's ADC counts, 0.33 µA each.
+It does not read U9.
 
 - **Duty cap.** The board has no temperature sensor, so tell it the ambient. It
   assumes 50 °C after a reset, a cap of 200 (about 53 mA). Full scale is allowed
@@ -195,8 +221,8 @@ as driven, and the two photodiode inputs in ADC counts.
   applied to its 160 mW as well as to its current, and above 80 °C the LEDs stay
   off. Channels above a new cap come down to it.
 - **Low duty.** 1 to 10 is driven as off, and `ST` shows 0. The comparator holds the LED off
-  below 3.2 %, and its tolerance can move that limit up to duty 10: a dark LED would read as
-  a clear sample.
+  below 3.2 %, and its tolerance can move that limit up to duty 10: a dark LED would look like
+  a clear sample in scattered light, and like a dense one straight through.
 - **PWM.** 31.4 kHz on all four channels, which the DAC filters are sized for.
 - **E-stop.** While D2 is LOW all four duties are 0 and `SET` answers
   `ERR: ESTOP`. After release the LEDs stay off until a new `SET`. A line begun

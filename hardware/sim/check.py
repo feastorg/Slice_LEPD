@@ -4,7 +4,8 @@
 Exports the bench's SPICE netlist with kicad-cli, appends each analysis from the .wbk
 workbook, measures in an ngspice .control block, and compares each measure with its
 expected value, or with its `min` / `max` limits (a measure with neither is only printed). Also checks that every
-ref listed in `mirrors` has the same value in the bench as in the real schematic. Exits 1 on any failure.
+ref listed in `mirrors` has the same value in the bench as in the real schematic. Then the same for
+tia_loop.cir, a small deck of its own for the loop gain with the filter in front of U9. Exits 1 on any failure.
 
 Usage: python3 hardware/sim/check.py   (needs kicad-cli and ngspice on PATH)
 """
@@ -72,11 +73,56 @@ def run(netlist: str, commands: list[str], control: list[str], name: str) -> str
     deck = "\n".join([netlist, *commands, ".control", "run", *control, ".endc", ".end", ""])
     path = BUILD / f"{name}.cir"
     path.write_text(deck, encoding="utf-8")
+    return simulate(path)
+
+
+def simulate(path: Path) -> str:
     # KiCad's default LT_PSPICE compatibility mode, as the .kicad_pro sets it.
     proc = subprocess.run(["ngspice", "-D", "ngbehavior=ltpsa", "-b", str(path)], cwd=BUILD, capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"ngspice exited {proc.returncode}:\n{proc.stdout}{proc.stderr}")
     return proc.stdout
+
+
+def judge(measures: list[dict], output: str) -> list[str]:
+    failures = []
+    for m in measures:
+        found = re.search(rf"^\s*{re.escape(m['name'])}\s*=\s*([-+0-9.eE]+)", output, re.MULTILINE | re.IGNORECASE)
+        if not found:
+            failures.append(f"{m['name']}: ngspice printed no value")
+            continue
+        value = float(found.group(1))
+        if "max" in m or "min" in m:
+            lo, hi = m.get("min", float("-inf")), m.get("max", float("inf"))
+            ok = lo <= value <= hi
+            print(f"{m['name']} = {value:.4g} (limit {lo:.4g} .. {hi:.4g}) {'ok' if ok else 'FAIL'}")
+            if not ok:
+                failures.append(f"{m['name']} = {value:.4g}, outside {lo:.4g} .. {hi:.4g}")
+            continue
+        if "expect" not in m:
+            print(f"{m['name']} = {value:.4g} (informational)")
+            continue
+        expect, rtol = m["expect"], m["rtol"]
+        ok = abs(value - expect) <= rtol * abs(expect)
+        print(f"{m['name']} = {value:.4g} (expect {expect:.4g} ± {rtol * 100:g}%) {'ok' if ok else 'FAIL'}")
+        if not ok:
+            failures.append(f"{m['name']} = {value:.4g}, expected {expect:.4g} ± {rtol * 100:g}%")
+    return failures
+
+
+def check_loop(spec: dict) -> list[str]:
+    deck = SIM / "tia_loop.cir"
+    parts = {f[0]: f[3] for f in (line.split() for line in deck.read_text(encoding="utf-8").splitlines()) if len(f) == 4}
+    real = values(BUILD / "real.xml")
+    failures = []
+    for entry in spec["mirrors"]:
+        d, _, r = entry.partition("=")
+        r = r or d
+        ok = d in parts and r in real and number(parts[d]) == number(real[r])
+        print(f"loop mirror {entry}: deck {parts.get(d)!r} real {real.get(r)!r} {'ok' if ok else 'FAIL'}")
+        if not ok:
+            failures.append(f"loop mirror {entry}: deck {parts.get(d)!r} != real {real.get(r)!r}")
+    return failures + judge(spec["measure"], simulate(deck))
 
 
 def main() -> int:
@@ -102,27 +148,8 @@ def main() -> int:
         # its save list from the expression.
         control = [f"meas {analysis} {m['name']} {m['meas']}" for m in measures]
         output = run(netlist, commands, control, f"lepd_frontend_{analysis}")
-        for m in measures:
-            found = re.search(rf"^\s*{re.escape(m['name'])}\s*=\s*([-+0-9.eE]+)", output, re.MULTILINE | re.IGNORECASE)
-            if not found:
-                failures.append(f"{m['name']}: ngspice printed no value")
-                continue
-            value = float(found.group(1))
-            if "max" in m or "min" in m:
-                lo, hi = m.get("min", float("-inf")), m.get("max", float("inf"))
-                ok = lo <= value <= hi
-                print(f"{m['name']} = {value:.4g} (limit {lo:.4g} .. {hi:.4g}) {'ok' if ok else 'FAIL'}")
-                if not ok:
-                    failures.append(f"{m['name']} = {value:.4g}, outside {lo:.4g} .. {hi:.4g}")
-                continue
-            if "expect" not in m:
-                print(f"{m['name']} = {value:.4g} (informational)")
-                continue
-            expect, rtol = m["expect"], m["rtol"]
-            ok = abs(value - expect) <= rtol * abs(expect)
-            print(f"{m['name']} = {value:.4g} (expect {expect:.4g} ± {rtol * 100:g}%) {'ok' if ok else 'FAIL'}")
-            if not ok:
-                failures.append(f"{m['name']} = {value:.4g}, expected {expect:.4g} ± {rtol * 100:g}%")
+        failures += judge(measures, output)
+    failures += check_loop(spec["loop"])
     for f in failures:
         print(f"error: {f}", file=sys.stderr)
     return 1 if failures else 0

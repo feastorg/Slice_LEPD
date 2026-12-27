@@ -1,0 +1,42 @@
+* LEPD photodiode amplifier: loop gain with the filter in front of U9 and a long cable
+* Channel 1; channel 2 has the same values. check.py compares the parts with the schematic and
+* the results with the [loop] part of expect.toml. The big bench leaves R63 and C43 out.
+* Not on the board: Lb and Cb open the loop at U6's - input for AC only, Cop is the input
+* capacitance of U6 (5p), Cpd the photodiode with its cable, Rz U9's input in its narrowest
+* range, V5 the analog 5 V and VB the output of U5.
+.include "models/tlv914x.lib"
+V5 vdd 0 5.0
+VB vb 0 3.3337
+R41 vb bias 1k
+R43 bias 0 15
+C18 bias 0 10u
+C21 bias 0 100n
+XU6 bias inn vdd 0 out TLV914X
+Lb fb inn 1e6
+Cb inn drv 1e6
+Vd drv 0 dc 0 ac 1
+Cop fb 0 5p
+R45 fb out 15k
+C17 fb out 10n
+Cpd fb bias 1n
+R47 out pd 10k
+C23 pd 0 100n
+R63 out ain 1k
+C43 ain bias 10n
+Rz ain bias 710k
+.options rshunt=1e12 gmin=1e-12 itl1=2000
+.ac dec 60 1k 50meg
+.control
+foreach c 1n 40p
+  alter Cpd = $c
+  run
+  let lg = -v(fb)/v(inn)
+  let gain = db(lg)
+  let phase = 180 + 180/pi*unwrap(ph(lg))
+  let filter = db((v(ain)-v(bias))/(v(out)-v(bias)))
+  echo cable $c
+  meas ac margin_$c find phase when gain=0 fall=1
+  meas ac filter_$c when filter=-3.0103 fall=1
+end
+.endc
+.end

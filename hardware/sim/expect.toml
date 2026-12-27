@@ -19,11 +19,11 @@
 # gives 0.315 V): +0.36 .. 1.3 mV.
 #
 # The bench sweeps x = duty 0 .. 1 (V4); channel 1 sees B1 = 5 V x duty, the PWM's average.
-# The same x drives each photodiode with Iph = 3.2 uA x x.
+# The same x drives each photodiode with Iph = 320 uA x x.
 #
 # Offset budgets (rtol): U2 (MCP6242) VOS +/-5 mV max -> +/-0.33 mA of LED current;
 # U3 (LM339B) VIO +/-3.5 mV max on the 32.9 mV threshold (10.6 %) + R5/R6 1 % -> 12 %;
-# U6 (TLV9142) VOS +/-1 mV max, IB 10 pA x 1.5M = 15 uV; R45/R46 1 %.
+# U6 (TLV9142) VOS +/-1 mV max, IB 10 pA x 15k = 0.15 uV; R45/R46 1 %.
 #
 # Models: U6 is TI's TLV914x model (SBOMCV0); U3 is TI's LM2901/LM339 model (SLCJ010, the
 # LM339B page's model, VOS 0.37 mV, not the B-version's VICR of VCC - 1.5 V); Q2 is
@@ -192,14 +192,16 @@ meas = "find v(/nfet_gate_1) at=1"
 
 # TIA (hardware/pd_amp.kicad_sch), photodiode as built on both channels: J6.2/J7.2 = PD_CATHODE1/2
 # -> R37/R39 0R -> the summing node, J6.1/J7.1 = PD_ANODE1/2 -> R38/R40 0R -> TIA_BIAS_1/2.
-# U6A: + = TIA_BIAS_1, - = the summing node with R45 1.5M || C17 10n to TIA_OUT_1;
-# TIA_OUT_1 -> R47 10k -> PD1 = A0 (C23 0.1u); channel 2 the same with R46/C19/R48/C24 -> A1.
+# U6A: + = TIA_BIAS_1, - = the summing node with R45 15k || C17 10n to TIA_OUT_1;
+# TIA_OUT_1 -> R47 10k -> PD1 = A0 (C23 0.1u). Channel 2 the same: R46/C19/R48/C24 -> A1. U9 reads
+# TIA_OUT - TIA_BIAS through R63/C43 and R64/C44, which are not on this bench (see the note there).
 # The photocurrent leaves the anode into TIA_BIAS and enters the cathode from the summing node,
-# so the op-amp sources it through R45: TIA_OUT = 49.27 mV + Iph x 1.5M, rising.
-# Full scale (5 V rail) at (5.0 - 0.049) / 1.5M = 3.30 uA; the TLV914x model saturates at
-# 4.987 V (3.29 uA) and its DC sweep does not converge there, so the sweep stops at 3.2 uA.
+# so the op-amp sources it through R45, rising. In the bias divider it lifts TIA_BIAS by
+# 15 || 1k = 14.778 ohm, so TIA_OUT = 49.27 mV + Iph x (15k + 14.8), and U9's difference = Iph x 15k.
+# Full scale (5 V rail) at (5.0 - 0.049) / 15.015k = 329.7 uA; the TLV914x model saturates at
+# 4.987 V and its DC sweep does not converge there, so the sweep stops at 320 uA.
 # (Bench 57e2532 also ran the opposite polarity: the output fell and sat at the bottom rail,
-# 12 mV, from 33 nA up, with the photodiode forward-biased. That is why J6/J7 were renamed.)
+# 12 mV, with the photodiode forward-biased. That is why J6/J7 were renamed.)
 
 # Channel 1, Iph = 0: 49.27 mV (+ TLV9142 VOS, 1 mV max)
 [[measure]]
@@ -209,52 +211,52 @@ meas = "find v(/tia_out_1) at=0"
 expect = 0.049266
 rtol = 0.021
 
-# Channel 1 rises through 1 V at Iph = (1 - 0.04927) / 1.5M = 633.8 nA, x = 0.19807
+# Channel 1 rises through 1 V at Iph = (1 - 0.04927) / 15.0148k = 63.32 uA, x = 0.19788
 [[measure]]
 name = "tia1_rises_1v"
 analysis = "dc"
 meas = "when v(/tia_out_1)=1 rise=1"
-expect = 0.19807
+expect = 0.19788
 rtol = 0.02
 
-# Channel 1, 1 uA (x = 0.3125): 0.04927 + 1.5 = 1.5493 V
+# Channel 1, 100 uA (x = 0.3125): 0.04927 + 1.50148 = 1.5507 V
 [[measure]]
-name = "tia1_1ua"
+name = "tia1_100ua"
 analysis = "dc"
 meas = "find v(/tia_out_1) at=0.3125"
-expect = 1.5493
+expect = 1.5507
 rtol = 0.011
 
-# Channel 1, 3 uA: 4.5493 V
+# Channel 1, 300 uA: 4.5537 V
 [[measure]]
-name = "tia1_3ua"
+name = "tia1_300ua"
 analysis = "dc"
 meas = "find v(/tia_out_1) at=0.9375"
-expect = 4.5493
+expect = 4.5537
 rtol = 0.011
 
-# Channel 1, 3.2 uA (end of the sweep): 4.8493 V, below the rail
+# Channel 1, 320 uA (end of the sweep): 4.8540 V, below the rail
 [[measure]]
-name = "tia1_3u2a"
+name = "tia1_320ua"
 analysis = "dc"
 meas = "find v(/tia_out_1) at=1"
-expect = 4.8493
+expect = 4.854
 rtol = 0.011
 
-# A0 (PD1) at 3 uA: R47 carries no DC current, = TIA_OUT_1
+# A0 (PD1) at 300 uA: R47 carries no DC current, = TIA_OUT_1
 [[measure]]
-name = "pd1_3ua"
+name = "pd1_300ua"
 analysis = "dc"
 meas = "find v(/pd1) at=0.9375"
-expect = 4.5493
+expect = 4.5537
 rtol = 0.011
 
-# Channel 1 summing node at 1 uA: held at the bias, 49.27 mV (+ VOS), photodiode at 0 V
+# Channel 1 summing node at 100 uA: held at the bias, 49.27 + 1.48 = 50.74 mV (+ VOS), photodiode at 0 V
 [[measure]]
-name = "tia1_sum_1ua"
+name = "tia1_sum_100ua"
 analysis = "dc"
 meas = "find v(/tia_feedback_1) at=0.3125"
-expect = 0.049266
+expect = 0.050744
 rtol = 0.021
 
 # Channel 2, Iph = 0: 49.27 mV
@@ -265,93 +267,94 @@ meas = "find v(/tia_out_2) at=0"
 expect = 0.049266
 rtol = 0.021
 
-# Channel 2, 1 uA: 1.5493 V
+# Channel 2, 100 uA: 1.5507 V
 [[measure]]
-name = "tia2_1ua"
+name = "tia2_100ua"
 analysis = "dc"
 meas = "find v(/tia_out_2) at=0.3125"
-expect = 1.5493
+expect = 1.5507
 rtol = 0.011
 
-# Channel 2, 2 uA: 3.0493 V
+# Channel 2, 200 uA: 3.0522 V
 [[measure]]
-name = "tia2_2ua"
+name = "tia2_200ua"
 analysis = "dc"
 meas = "find v(/tia_out_2) at=0.625"
-expect = 3.0493
+expect = 3.0522
 rtol = 0.011
 
-# Channel 2, 3 uA: 4.5493 V
+# Channel 2, 300 uA: 4.5537 V
 [[measure]]
-name = "tia2_3ua"
+name = "tia2_300ua"
 analysis = "dc"
 meas = "find v(/tia_out_2) at=0.9375"
-expect = 4.5493
+expect = 4.5537
 rtol = 0.011
 
-# Channel 2, 3.2 uA (end of the sweep): 4.8493 V
+# Channel 2, 320 uA (end of the sweep): 4.8540 V
 [[measure]]
-name = "tia2_3u2a"
+name = "tia2_320ua"
 analysis = "dc"
 meas = "find v(/tia_out_2) at=1"
-expect = 4.8493
+expect = 4.854
 rtol = 0.011
 
-# A1 (PD2) at 3 uA: R48 carries no DC current, = TIA_OUT_2
+# A1 (PD2) at 300 uA: R48 carries no DC current, = TIA_OUT_2
 [[measure]]
-name = "pd2_3ua"
+name = "pd2_300ua"
 analysis = "dc"
 meas = "find v(/pd2) at=0.9375"
-expect = 4.5493
+expect = 4.5537
 rtol = 0.011
 
 # ---------------------------------------------------------------- AC: V4 = x, 1 V ac, about x = 0
 
-# Channel 2 TIA at 0.1 Hz: |TIA_OUT_2| = 3.2 uA x 1.5M = 4.8 V (x 0.99996)
+# Channel 2 TIA at 0.1 Hz: |TIA_OUT_2| = 320 uA x 15.0148k = 4.8047 V
 [[measure]]
 name = "ac_tia_gain"
 analysis = "ac"
 meas = "find vm(/tia_out_2) at=0.1"
-expect = 4.7998
+expect = 4.8047
 rtol = 0.01
 
-# TIA -3 dB: 1 / (2 pi 1.5M 10n) = 10.610 Hz (4.8 / sqrt 2 = 3.394 V)
+# TIA -3 dB: 1 / (2 pi 15k 10n) = 1061 Hz (4.8047 / sqrt 2 = 3.397 V)
 [[measure]]
 name = "ac_tia_f3db"
 analysis = "ac"
-meas = "when vm(/tia_out_2)=3.394 fall=1"
-expect = 10.610
+meas = "when vm(/tia_out_2)=3.397 fall=1"
+expect = 1061
 rtol = 0.02
 
-# A1 (PD2): R48 10k / C24 0.1u adds a pole at 159.15 Hz; together -3 dB at 10.564 Hz
+# A1 (PD2): R48 10k / C24 0.1u is the lower pole now, 159.15 Hz; with the TIA -3 dB at 155.8 Hz
 [[measure]]
 name = "ac_pd2_f3db"
 analysis = "ac"
-meas = "when vm(/pd2)=3.394 fall=1"
-expect = 10.564
+meas = "when vm(/pd2)=3.397 fall=1"
+expect = 155.8
 rtol = 0.02
 
-# At 1 kHz: 4.8 / |1 + j 1000 / 10.61| / |1 + j 1000 / 159.15| = 8.004 mV
+# At 1 kHz: 4.8047 / |1 + j 1000 / 1061| / |1 + j 1000 / 159.15| = 0.5496 V
 [[measure]]
 name = "ac_pd2_1khz"
 analysis = "ac"
 meas = "find vm(/pd2) at=1k"
-expect = 8.004e-3
+expect = 0.5496
 rtol = 0.02
 
-# Informational: highest |TIA_OUT_2| (C17 swamps the photodiode's 11 pF: no peaking expected)
+# Highest |TIA_OUT_2|: no peaking, less than 1 % above the DC gain.
 [[measure]]
 name = "ac_tia_peak"
 analysis = "ac"
 meas = "max vm(/tia_out_2)"
+max = 4.853
 
-# Channel 1 TIA at 0.1 Hz: 4.8 V, as channel 2 (an AC check cannot tell the polarity; the DC
+# Channel 1 TIA at 0.1 Hz: 4.8047 V, as channel 2 (an AC check cannot tell the polarity; the DC
 # sweep above does)
 [[measure]]
 name = "ac_tia1_gain"
 analysis = "ac"
 meas = "find vm(/tia_out_1) at=0.1"
-expect = 4.7998
+expect = 4.8047
 rtol = 0.01
 
 # DAC filter, |DAC_1 / x| at 0.1 Hz: 5 x R3 || R1 || R9 / R1 = 5 x 657.83 / 3300 = 0.99671
@@ -490,3 +493,29 @@ max = 0.5505
 name = "tran_tia1_0ua"
 analysis = "tran"
 meas = "find v(/tia_out_1) at=99m"
+
+# ---------------------------------------------------------------- tia_loop.cir
+# U6's phase margin with R63 1k / C43 10n on its output, for 1 nF (a long cable) and 40 pF. Without the
+# filter 1 nF leaves 28 degrees, with R63 at 100 ohm 13, with C43 at 1n 25. The filter's own -3 dB:
+# 1 / (2 pi 1k 10n) = 15.9 kHz.
+[loop]
+mirrors = ["R41", "R43", "C18", "C21", "R45", "C17", "R47", "C23", "R63", "C43",
+           "R41=R42", "R43=R44", "C18=C20", "C21=C22", "R45=R46", "C17=C19", "R47=R48", "C23=C24", "R63=R64", "C43=C44"]
+
+[[loop.measure]]
+name = "margin_1n"
+min = 42
+
+[[loop.measure]]
+name = "margin_40p"
+min = 48
+
+[[loop.measure]]
+name = "filter_1n"
+expect = 15915
+rtol = 0.03
+
+[[loop.measure]]
+name = "filter_40p"
+expect = 15915
+rtol = 0.03
