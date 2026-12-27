@@ -5311,10 +5311,6 @@
 		(uuid "134f8573-6396-44d3-bc89-34f0e811fd0c")
 	)
 	(no_connect
-		(at 53.34 151.13)
-		(uuid "1359ac2e-663d-4baa-9465-c31742df483e")
-	)
-	(no_connect
 		(at 53.34 138.43)
 		(uuid "2676bd17-e9a4-4a94-b8ea-b61348572093")
 	)
@@ -5361,10 +5357,6 @@
 	(no_connect
 		(at 53.34 161.29)
 		(uuid "f5a910f3-efb6-46e8-85cc-fcfba07e0293")
-	)
-	(no_connect
-		(at 53.34 148.59)
-		(uuid "f8bd99b1-b558-4b51-b65e-7817e6bfb169")
 	)
 	(wire
 		(pts
@@ -12300,6 +12292,26 @@
 				(justify right)
 			)
 		)
+		(pin "ADC_SCL" input
+			(at 273.05 127.0 0)
+			(uuid "2c5ccf5e-9236-487d-9275-bd959212afe2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_SDA" bidirectional
+			(at 273.05 129.54 0)
+			(uuid "83362a54-757e-4fdf-87a3-a44552d35250")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "PD_OUT2" input
 			(at 273.05 133.35 0)
 			(uuid "41343ba9-6b49-42fd-8872-a44055458e97")
@@ -14691,5 +14703,85 @@
 			(type default)
 		)
 		(uuid "09855615-482d-4068-98c9-148da57fde33")
+	)
+	(wire
+		(pts
+			(xy 53.34 148.59) (xy 63.5 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6451b3c4-2c45-48c7-9fdb-aef974e873ae")
+	)
+	(wire
+		(pts
+			(xy 53.34 151.13) (xy 63.5 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0b3cebe-cd68-4e8f-9cf4-3e7fb37d4e3e")
+	)
+	(wire
+		(pts
+			(xy 273.05 127) (xy 283.21 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c86f6f32-6b85-4931-a843-8653189843b3")
+	)
+	(wire
+		(pts
+			(xy 273.05 129.54) (xy 283.21 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fe46c91-5830-42af-977a-1144032db6e6")
+	)
+	(label "ADC_SCL"
+		(at 63.5 148.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "50ef1929-10e9-434b-8373-f32e1f2c81f6")
+	)
+	(label "ADC_SDA"
+		(at 63.5 151.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a46a13f3-d79b-45f4-a2d2-947d00c21b9e")
+	)
+	(label "ADC_SCL"
+		(at 283.21 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec93f757-d233-464f-9ea7-0ebb3f976c37")
+	)
+	(label "ADC_SDA"
+		(at 283.21 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "09b9bf40-a924-4266-ade9-0c7dc5ef7870")
 	)
 )
