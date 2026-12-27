@@ -2271,7 +2271,7 @@
 		)
 		(uuid "2985eea1-7382-4163-99f8-d74aff9252e4")
 	)
-	(text "Overcurrent Comparator BJT Bypass Switch "
+	(text "Low Set Point Comparator BJT Bypass Switch"
 		(exclude_from_sim no)
 		(at 198.374 86.36 0)
 		(effects
@@ -2423,7 +2423,7 @@
 		)
 		(uuid "a28533c8-97dc-4bdf-853a-a95e154bd242")
 	)
-	(text "Overcurrent Comparator BJT Bypass Switch "
+	(text "Low Set Point Comparator BJT Bypass Switch"
 		(exclude_from_sim no)
 		(at 198.374 240.03 0)
 		(effects
@@ -2470,7 +2470,7 @@
 		)
 		(uuid "c016d9f2-3b20-4d1d-b645-67a8bc387a4a")
 	)
-	(text "Overcurrent Comparator BJT Bypass Switch "
+	(text "Low Set Point Comparator BJT Bypass Switch"
 		(exclude_from_sim no)
 		(at 428.244 86.36 0)
 		(effects
@@ -2541,7 +2541,7 @@
 		)
 		(uuid "f5463729-cf76-4cc1-8dda-5b82321f32a4")
 	)
-	(text "Overcurrent Comparator BJT Bypass Switch "
+	(text "Low Set Point Comparator BJT Bypass Switch"
 		(exclude_from_sim no)
 		(at 428.244 240.03 0)
 		(effects
