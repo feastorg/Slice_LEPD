@@ -9,8 +9,8 @@ light shows. Each LED channel turns a filtered Nano PWM signal into a
 current set point for a BSS806 MOSFET with a 15.0 Ω sense resistor
 (MCP6242 loop, LM339 comparator and BC857 bypass); each photodiode feeds
 a TIA, whose output goes to the ADS1115 converter (U9) and to a Nano analog input. The parts it was drawn for are the
-INL-5AMIR15 IR LED and the SFH 213 FA photodiode; the circuit is
-described in [`documentation/README.md`](documentation/README.md).
+INL-5AMIR15 IR LED and the SFH 213 FA photodiode; why each part has its value, and the
+sources, are in the [design notes](documentation/README.md).
 
 **Board:** S, 70 × 100 mm · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
@@ -23,7 +23,8 @@ Six Molex PicoBlade headers (53048-0210, 1.25 mm, 2 pin) on the right-hand
 edge, all fitted. Each cable needs a 2-way PicoBlade crimp housing and its
 crimp terminals. The silkscreen marks pin 1 with a small corner beside each
 header, and the note between J5 and J7 says which pin is the anode (A) and which
-the cathode (K): **the photodiodes are the other way round from the LEDs.** Top
+the cathode (K): **the photodiodes are the other way round from the LEDs.** Keep the
+photodiode cables short and twist the two wires: the headers have no pin for a shield. Top
 to bottom:
 
 | Ref | Label on the board | What it carries |
@@ -72,7 +73,8 @@ your vials give has to be measured.
 | Zero | 0, ± 67 nA from U6's offset: subtract the dark value | 10 counts |
 | Bandwidth | 1 kHz before U9; U9 averages over each conversion, 125 ms at 8 per second | about 160 Hz |
 
-- **Scattered light:** U9 in its ±0.256 V range.
+- **Scattered light:** U9 in its ±0.256 V range. This range and ±0.512 V read 0.14 % low, the
+  wider ones 0.04 % or less.
 - **Straight through the sample:** U9 in a wider range. An INL-5AMIR15 aimed at the
   photodiode saturates it nearer than about 3.3 cm at full duty, and nearer than about
   0.8 cm at the lowest duty, 11 (12 mW/sr at 20 mA, typical, and in proportion to the
@@ -90,6 +92,10 @@ U9 needs its own two-wire bus in software, on A2 (clock) and A3 (data): address 
 4.7 kΩ pull-ups to the analog 5 V. A sketch may only pull these pins low or let them go;
 it never drives them high and never switches their pull-ups on. U9's ALERT pin is not wired.
 
+With 1.5 MΩ, do not count on the 0.005 nA step: the ESD diodes D12 and D14 may leak more, and so
+may a dirty board. For such light leave them off, clean the board and shield the photodiode
+([design notes](documentation/README.md#transimpedance-amplifier)).
+
 ### Taking a reading
 
 - **Shade the sample** from room light. The board passes lamp flicker at 120 Hz almost
@@ -104,6 +110,8 @@ it never drives them high and never switches their pull-ups on. U9's ALERT pin i
 - **Compare readings only at the same duty and room temperature,** which counts 0.5 % per °C
   as well. Better still, let the second photodiode look at the LED, dimmed so that it does not
   saturate, and use the ratio of the two.
+- **Average several readings** if lamp light gets in. U9's clock is only good to 10 %, so one reading
+  can keep up to about 3 % of a 100 or 120 Hz flicker, and subtracting the dark value does not remove it.
 - **The LED's current follows the +5V.** If that moves by 1 %, so does the light: 0.004 in
   optical density. U9 has its own reference and shows it as light. No part is needed against
   it: a sketch can measure the +5V against the Nano's internal 1.1 V reference and correct,
@@ -165,7 +173,8 @@ check its own current and temperature limits.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records yet. Start with the [first power-up](docs/testing.md).
-  The front end is checked in simulation only, also that a long cable leaves the amplifiers stable:
+  The front end is checked in simulation only, also that a long cable leaves the amplifiers stable and
+  that the LED current loop is:
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and `ngspice` on PATH.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_LEPD/issues/2) (the firmware has
