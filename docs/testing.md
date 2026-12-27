@@ -13,9 +13,12 @@ repeat it before you go on. Commands and messages: [README](../README.md#firmwar
   meter; an oscilloscope; 1 kΩ on two clip leads with a switch, the **stop lead**; four INL-5AMIR15 LEDs and
   one SFH 213 FA photodiode, each on a 2-pin PicoBlade cable, with their leads insulated; a phone camera; an
   infrared camera or a thermocouple.
-- **What can hurt: your eyes.** The LEDs send infrared, 880 nm, which you cannot see. Point them at white
-  paper or into a box, never look into one from close by, and look for the light with the phone camera only.
-  I have no figure for a safe distance.
+- **What can hurt: your eyes.** The LEDs send infrared, 880 nm, which you cannot see, so you do not blink or
+  look away. Point them at white paper or into a box, never look into one from close by, and look for the
+  light with the phone camera only. I have no figure for a safe distance.
+- **Test the phone first:** point a TV remote at its camera and press a button. If you see no light, try the
+  front camera or another phone. **A dark LED on the phone is no proof that it is off:** the voltage across
+  its RS resistor is.
 - **Never let an LED's cathode wire (pin 1) touch ground:** the LED then sits across +5V and burns. Neither
   `OFF` nor the e-stop stops that.
 - **Ground** is J1 pins 1, 5 and 10. The oscilloscope's ground goes only there. "+5V" is the Nano's 5V pin.
@@ -80,8 +83,8 @@ off". The sketch does not use I2C.
    - No voltage: the LED is the wrong way round, or its cable. Another voltage: R1, R3, RS1 and U2. More
      than 1.1 V: do not use the channel.
 8. **The other channels.** Switch off and plug the LEDs into J3, J4 and J5. Switch on, `AMBIENT 25`, and one
-   at a time `SET 2 128`, `SET 3 128`, `SET 4 128`: the same voltage across RS2, RS3 and RS4, and only that
-   LED lights.
+   at a time `SET 2 128`, `OFF`, `SET 3 128`, `OFF`, `SET 4 128`, `OFF`: the same voltage across RS2, RS3
+   and RS4, and only that LED lights.
    - The wrong LED lights: the plugs are swapped, or a bridge at U2, U3 or U4.
 9. **Photodiodes.** Switch off. The SFH 213 FA into J6: **its anode is at pin 1, the other way round from
    the LEDs.** Switch on. Covered, the first `pd` value is 8 to 13. In front of a lamp or an LED at
@@ -106,10 +109,10 @@ off". The sketch does not use I2C.
 
 ## At its limits
 
-13. **Heat.** Back on the bench, stop lead on, all four LEDs plugged in and pointed into the box, limit
-    0.5 A. `AMBIENT 25`, and all four at 255: about 1.0 V across each of RS1 to RS4, and the supply shows
-    0.15 to 0.2 A (calculated). 30 minutes, or until nothing rises by more than 1 °C in 5 minutes. **`OFF`
-    at 90 °C on Q2, Q4, Q6, Q8, RS1 to RS4 or U1,** which is my limit.
+13. **Heat.** Back on the bench, stop lead clipped on again as in step 6, all four LEDs plugged in and
+    pointed into the box, limit 0.5 A. `AMBIENT 25`, and all four at 255: about 1.0 V across each of RS1 to
+    RS4, and the supply shows 0.15 to 0.2 A (calculated). 30 minutes, or until nothing rises by more than
+    1 °C in 5 minutes. **`OFF` at 90 °C on Q2, Q4, Q6, Q8, RS1 to RS4 or U1,** which is my limit.
     - The room must be under 38 °C, the firmware's limit for 255. The LEDs lose light as they warm: that is
       normal.
     - In both cases switch off, and take the stop lead off again.
