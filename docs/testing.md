@@ -68,14 +68,16 @@ J7 are empty.
 
 From here on: 12 V on first, then USB. Serial at 115200, with a line end. Opening the port usually resets
 the Nano: the LEDs go off and the ambient goes back to 50 °C. A green status LED means "no stop", not "LEDs
-off". The sketch does not use I2C.
+off". The sketch does not use the slot's I2C.
 
 5. **Stop line open,** J2 to J7 empty: once a second `ST estop:1 cap:200 led:0,0,0,0 pd:…` comes, with both
    `pd` values from 8 to 13. `SET 1 50` answers `ERR: ESTOP`.
-   Meter on volts, minus on GND: A2 and A3 of the Nano read 4.8 to 5.15 V. That is all this page can say
-   about U9, the 16-bit converter: the sketch does not read it yet.
-   - `estop:0`: check U8 and R57. A `pd` of 0 to 3, or above 20: U5, U6 and their resistors. A2 or A3 low:
-     R61, R62 and U9.
+   Behind it comes `LIGHT uA 1:… 2:…`, both between -0.08 and 0.08, after at most one `wait`. That proves U9,
+   the 16-bit converter, and its bus.
+   - `LIGHT no converter`: meter on volts, minus on GND, at A2 and A3 of the Nano: 4 V or more on average.
+     Low: R61, R62 and U9. High: U9's solder, and C45.
+   - `LIGHT` over 0.08 either way: note it, it is U6's offset. Over 0.3: R45, R46 and U6.
+   - `estop:0`: check U8 and R57. A `pd` of 0 to 3, or above 20: U5, U6 and their resistors.
 6. Switch off. Clip the stop lead, closed, from the Nano's 5V pin through its 1 kΩ to J1 pin 6 ("ESTOP"),
    and check that it touches no other pin: GND is two pins from 5V. Plug one LED into J2: **its cathode is
    at pin 1, the mark.** Switch on: `estop:0`, the status LED is green, and the LED is dark on the phone.
@@ -91,12 +93,15 @@ off". The sketch does not use I2C.
    and RS4, and only that LED lights.
    - The wrong LED lights: the plugs are swapped, or a bridge at U2, U3 or U4.
 9. **Photodiodes.** Switch off. The SFH 213 FA into J6: **its anode is at pin 1, the other way round from
-   the LEDs.** Switch on. Covered, the first `pd` value is 8 to 13. Point the LED straight at it from
-   5 cm, in the box, `SET 1 50`: it goes up by about 90 (calculated; an LED that is not aimed gives much
-   less), and more as you come nearer. Light from paper barely moves it, which is right: one count is
-   0.33 µA. Switch off, and do the same in J7 with the second value.
-   - It falls to 0 to 3 in light: the photodiode is the wrong way round. It does not move at 2 cm: the
-     cable, the aim, R45 or R46, or U6. Full from paper already: R45 or R46 is 1.5 MΩ, not 15 kΩ.
+   the LEDs.** Switch on. Covered, `LIGHT` 1 is as in step 5. Point the LED straight at it from 5 cm,
+   in the box, `SET 1 50`: `LIGHT` 1 goes to about 30 (calculated; an LED that is not aimed gives much less),
+   and `pd` rises by three counts for each µA. Come nearer until it says `too bright`: the last number before
+   it is at most 273. Then point both at white paper: `LIGHT` shows a small value that follows the
+   duty, and `pd` barely moves. Switch off, and do the same in J7 with `LIGHT` 2 and the second `pd`.
+   - `LIGHT` is about -2.5 and `pd` falls to 0 to 3 in light: the photodiode is the wrong way round. Neither
+     moves at 2 cm: the cable, the aim, R45 or R46, or U6. `too bright` from paper: R45 or R46 is 1.5 MΩ,
+     not 15 kΩ. The other `LIGHT` value moves: the plugs are swapped. `pd` moves and `LIGHT` does not: R63,
+     R64, C43, C44 and U9.
 
 ## E-stop
 
@@ -123,9 +128,9 @@ off". The sketch does not use I2C.
       normal.
     - In both cases switch off, and take the stop lead off again.
 
-**A board that passes this page is still not ready for** a measurement (that needs a sketch that reads U9,
-and then a cloudy and a clear sample to compare), LEDs of another type, an ambient above 38 °C at
-full duty, or a use where the LEDs must go off when the firmware hangs: its watchdog has not been tested.
+**A board that passes this page is still not ready for** a measurement (compare a cloudy and a clear sample
+first), LEDs of another type, an ambient above 38 °C at full duty, or a use where the LEDs must go off when
+the firmware hangs: its watchdog has not been tested.
 
 ## Results
 
@@ -136,9 +141,10 @@ full duty, or a use where the LEDs must go off when the firmware hangs: its watc
 | 3: analog 5 V | 4.85 to 5.15 V | | |
 | 4: peak on +5V | under 5.5 V | | |
 | 5: `pd` with nothing plugged in | 8 to 13, both | | |
-| 5: A2 and A3 | 4.8 to 5.15 V | | |
+| 5: `LIGHT` with nothing plugged in | -0.08 to 0.08, both | | |
 | 7 and 8: RS1 to RS4 at 128 | 0.49 to 0.54 V | | |
 | 7: RS1 at 255 | 0.97 to 1.06 V | | |
-| 9: `pd` with the LED at 5 cm, duty 50, both | about 90 above dark | | |
+| 9: `LIGHT` with the LED at 5 cm, duty 50, both | about 30 | | |
+| 9: `pd` at the same time, above dark | three times that | | |
 | 13: Q2, Q4, Q6, Q8, RS1 to RS4, U1 | under 90 °C | | |
 | 6, 9, 10, 11 and 12: as written | yes | | |

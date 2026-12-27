@@ -3,9 +3,8 @@
 LEPD measures the light a sample scatters and the light that goes straight
 through it, without a change on the board: it drives up to four LEDs at a set
 constant current and reads two photodiodes through transimpedance amplifiers
-(TIAs) with a 16-bit converter: see [Range](#range). **The sketch in `firmware/`
-does not read that converter yet:** until it does, only bright, straight-through
-light shows. Each LED channel turns a filtered Nano PWM signal into a
+(TIAs) with a 16-bit converter: see [Range](#range). The sketch in `firmware/`
+prints both currents in µA. Each LED channel turns a filtered Nano PWM signal into a
 current set point for a BSS806 MOSFET with a 15.0 Ω sense resistor
 (MCP6242 loop, LM339 comparator and BC857 bypass); each photodiode feeds
 a TIA, whose output goes to the ADS1115 converter (U9) and to a Nano analog input. The parts it was drawn for are the
@@ -53,12 +52,12 @@ which is the INL-5AMIR15's limit.
 **An unplugged photodiode looks like a dark one.** With J6 or J7 open no current flows:
 `pd` stays at 10 counts (8 to 13 with the tolerances or on USB power), and U9 reads
 0 ± 1 mV. The sketch cannot tell the two apart. Before a measurement, point the LED
-straight at the photodiode, a few centimetres away, turn it on, and check that its `pd`
-value (the first is J6, the second J7) rises well above that. If it does not, check
+straight at the photodiode, a few centimetres away, turn it on, and check that its `LIGHT`
+value (1 is J6, 2 is J7) rises well above that. If it does not, check
 both the LED and the photodiode plugs.
 
-**A shorted cable** drives the output to one end: `pd` reads about 1020, or 0 to 3,
-whatever the light.
+**A shorted cable** drives the output to one end: `LIGHT` says `too bright`, or reads about
+-2 to -4 µA, and `pd` reads about 1020, or 0 to 3, whatever the light.
 
 ### Range
 
@@ -73,22 +72,29 @@ your vials give has to be measured.
 | Zero | 0, ± 67 nA from U6's offset: subtract the dark value | 10 counts |
 | Bandwidth | 1 kHz before U9; U9 averages over each conversion, 125 ms at 8 per second | about 160 Hz |
 
+- **The sketch** uses each range only up to half, which leaves room for the peaks of
+  flickering light: 0.5 nA a step up to 8.5 µA, and 8 nA from 68 µA up.
 - **Scattered light:** U9 in its ±0.256 V range. This range and ±0.512 V read 0.14 % low, the
   wider ones 0.04 % or less.
 - **Straight through the sample:** U9 in a wider range. An INL-5AMIR15 aimed at the
   photodiode saturates it nearer than about 3.3 cm at full duty, and nearer than about
   0.8 cm at the lowest duty, 11 (12 mW/sr at 20 mA, typical, and in proportion to the
   current, through clear air). Lower the duty or move the photodiode.
-- **Saturated:** a `pd` of 1023, and anything from about 970 up, as the amplifier's own 5 V
+- **Too bright:** the sketch gives no number above 273 µA with the 12 V on, the end of U9's
+  ±4.096 V range. On USB alone the amplifier ends earlier, so the limit falls to about
+  220 µA: U9 measures the amplifier's bias, which follows its supply, before and after each
+  bright value. The sketch says `too bright` instead: lower the duty or move the photodiode.
+  That makes the distances above about a tenth longer. A supply that dips for under
+  about 0.4 s can still give a value that is too low. So can flickering light, from half the
+  limit up: see [Taking a reading](#taking-a-reading).
+- **Saturated `pd`:** a value of 1023, and anything from about 970 up, as the amplifier's own 5 V
   can sit a little under the Nano's. U9's reading then stops near 4.95 V.
 - **Only faint light?** R45 and R46 can go back to 1.5 MΩ (1 %, 0603, on the same pads):
   full scale is then 3.3 µA, a step of U9 0.005 nA on paper, and the bandwidth 10.6 Hz.
-  Straight-through light then saturates at every duty.
+  Straight-through light then saturates at every duty. The sketch counts with 15 kΩ: its
+  `LIGHT` is then 100 times too high.
 
-**With today's sketch** `pd` comes from A0 and A1 only. One count is 0.33 µA of light, so
-scattered light barely moves it. The dark value is still about 10.
-
-U9 needs its own two-wire bus in software, on A2 (clock) and A3 (data): address 72 (0x48),
+U9 has its own two-wire bus in software, on A2 (clock) and A3 (data): address 72 (0x48),
 4.7 kΩ pull-ups to the analog 5 V. A sketch may only pull these pins low or let them go;
 it never drives them high and never switches their pull-ups on. U9's ALERT pin is not wired.
 
@@ -99,25 +105,28 @@ may a dirty board. For such light leave them off, clean the board and shield the
 ### Taking a reading
 
 - **Shade the sample** from room light. The board passes lamp flicker at 120 Hz almost
-  whole, and each `pd` value is a single sample. U9 at 8 conversions per second averages
-  over 15 periods of it.
+  whole, and each `pd` value is a single sample. `LIGHT` averages over 15 periods of it.
 - **Subtract the dark value.** Read with the LEDs off, and take that from the
   reading with the LED on.
-- **Leave the LED on until the reading stops moving, some minutes, and do not change the duty.** The
+- **Leave the LED on until `LIGHT` stops moving, some minutes, and do not change the duty.** The
   LED loses light as it warms: 0.5 % per °C (INL-5AMIR15 datasheet, page 4), so about 18 % at
   duty 200 and 25 % at 255. I estimate that from its power rating; it is not measured. The
   falling light then looks like a change in the sample. The electronics settle in 100 ms.
 - **Compare readings only at the same duty and room temperature,** which counts 0.5 % per °C
   as well. Better still, let the second photodiode look at the LED, dimmed so that it does not
   saturate, and use the ratio of the two.
-- **Average several readings** if lamp light gets in. U9's clock is only good to 10 %, so one reading
-  can keep up to about 3 % of a 100 or 120 Hz flicker, and subtracting the dark value does not remove it.
+- **If lamp light gets in, average several readings,** but only against the even flicker of mains
+  lamps. Short pulses, as from a dimmed LED lamp, read far too low, and no averaging repairs that.
+  U9's clock is only good to 10 %, so one reading can keep up to about 3 % of a 100 or 120 Hz
+  flicker, and subtracting the dark value does not remove it.
 - **The LED's current follows the +5V.** If that moves by 1 %, so does the light: 0.004 in
-  optical density. U9 has its own reference and shows it as light. No part is needed against
-  it: a sketch can measure the +5V against the Nano's internal 1.1 V reference and correct,
-  or take the ratio to the second photodiode. The sketch does neither yet.
+  optical density. U9 has its own reference and shows it as light. The remedy is the ratio
+  to the second photodiode. The sketch does not correct for it: it cannot know whether the
+  light comes from an LED of this board, and the Nano's 1.1 V reference moves in
+  steps of 0.4 %, so it would add noise of its own.
 - **Do not measure on USB power alone.** The analog supply then drops to about
-  3.8 V, so the output saturates early, at about 250 µA, and `pd` stops short of 1023.
+  3.8 V, so the output saturates early, at about 250 µA, and `pd` stops short of 1023. `LIGHT`
+  stays right up to its lower limit, but the LEDs are weaker.
 
 ### LED outputs (J2-J5)
 
@@ -220,9 +229,27 @@ and what is left can join up into a duty or an ambient that was never sent. A
 warmer `AMBIENT` may be lost too, so the ambient goes back to the default 50 °C,
 or stays if it was warmer. Send `AMBIENT` and the duties again after one.
 
-Every second it prints `ST estop:0 cap:200 led:128,0,0,0 pd:312,10`: the duties
-as driven, and the two photodiode inputs A0 and A1 in the Nano's ADC counts, 0.33 µA each.
-It does not read U9.
+Every second it prints two lines:
+
+```
+ST estop:0 cap:200 led:128,0,0,0 pd:312,10
+LIGHT uA 1:98.4417 2:0.0031
+```
+
+`ST` has the duties as driven, and the two photodiode inputs A0 and A1 in the Nano's ADC
+counts, 0.33 µA each.
+
+- **`LIGHT`** is the current of photodiode 1 (J6) and 2 (J7) in µA, from U9. Each is one
+  conversion of 125 ms in the range that fits: no setting is needed. It is at most 0.6 s old, or
+  up to 1.5 s if either photodiode is above 137 µA, where each value takes four conversions. The
+  last digits are finer than U9, whose step is 0.5 nA up to 8.5 µA and
+  8 nA from 68 µA up. R45 and R46 make the value right within about 1 %. Below 17 µA the
+  filter in front of U9 takes up to another 0.14 %.
+- Instead of a number it says `too bright` above 273 µA, or about 220 µA on USB
+  alone, `wait` until there is a first value, and `LIGHT no converter` if U9 does not answer: no analog 5 V, or a fault at R61, R62
+  or U9. It tries again every half second. After the 12 V returns it sets U9 up by itself.
+- A small negative value is dark. About -2.5 µA in light means the photodiode is the
+  wrong way round.
 
 - **Duty cap.** The board has no temperature sensor, so tell it the ambient. It
   assumes 50 °C after a reset, a cap of 200 (about 53 mA). Full scale is allowed
@@ -239,7 +266,7 @@ It does not read U9.
   `OFF` always counts, however old it is, and at the end of any line, also behind half a
   line that was cut: `SET 1 1OFF` turns all LEDs off. A `SET <1-4> 0` does not. The firmware
   is the only thing that turns the LEDs off: the board has no hardware cut, and a stop
-  shorter than a loop pass, up to about 1.5 ms, can be missed. The status
+  shorter than a loop pass, up to about 1.7 ms, can be missed. The status
   LED is red during a stop, green otherwise, and blue for the first second.
 - **Cut lines.** A line that stops for 5 s before its end is dropped then, with the
   answer `ERR: line cut, send it again`, so half a `SET` cannot light an LED later. An
